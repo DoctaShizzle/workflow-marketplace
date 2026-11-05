@@ -24,11 +24,11 @@ Install this if you:
 | Asset | Type | Install To | How Used |
 |-------|------|-----------|----------|
 | `SKILL-workflow-orchestrator` | skill | `.agents/skills/` | **Hybrid** — auto-detected for any multi-step task. Main entry point. |
-| chunk-processor | agent | `.agents/` | Orchestrated — used by phased-planner and AGT-014 only |
+| chunk-processor | agent | `.agents/` | Orchestrated |
 | phased-planner | agent | `.agents/` | **Hybrid** — auto-detected + invokable for complex planning |
 | context-preservation | agent | `.agents/` | Orchestrated — used during phased execution |
 | incremental-refactorer | agent | `.agents/` | **Hybrid** — auto-detected + invokable for refactoring |
-| design-chunker | agent | `.agents/` | Orchestrated — used by AGT-011 only |
+| design-chunker | agent | `.agents/` | Orchestrated |
 | refining-gate | agent | `.agents/` | Orchestrated — validation gate before coding |
 | chunking-strategy | skill | `.agents/skills/` | **Hybrid** — auto-detected + invokable |
 | checkpoint-pattern | skill | `.agents/skills/` | **Hybrid** — auto-detected + invokable |

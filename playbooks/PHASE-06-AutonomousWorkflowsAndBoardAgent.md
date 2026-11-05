@@ -1,5 +1,5 @@
 ---
-description: "Define reusable workflows (WF-issue-lifecycle + WF-adr-lifecycle + WF-doc-refactor + WF-repo-onboarding) that chain agents together. Create AGT-project-board-manager for GitHub Projects board management. Add self-improvement protocol."
+description: "Define reusable workflows (WF-issue-lifecycle + WF-adr-lifecycle + WF-doc-refactor + WF-repo-onboarding) that chain agents together. Create project-board-manager for GitHub Projects board management. Add self-improvement protocol."
 usage: orchestrated
 status: ready
 created: 2026-11-05
@@ -18,15 +18,15 @@ created: 2026-11-05
 
 ## Roadmap Alignment Notes
 
-The roadmap's Issue Lifecycle, Architecture, and Documentation Refactor workflows match our WF-002/003/004 exactly:
+The roadmap's Issue Lifecycle, Architecture, and Documentation Refactor workflows match our issue-lifecycle/003/004 exactly:
 
 | Roadmap Workflow | Our Workflow | Match |
 |-----------------|--------------|-------|
-| Triage → Architecture → Planning → Implementation → Review → Coverage → PR → Update | WF-002 IssueLifecycle | ✓ exact chain |
-| Requirements → Constraints → ADR Creation → Architecture Review → Plan | WF-003 ADRLifecycle | ✓ same stages |
-| Discovery → Coverage Mapping → Migration → Execution → Audit → Link Audit | WF-004 DocRefactor | ✓ same stages |
+| Triage → Architecture → Planning → Implementation → Review → Coverage → PR → Update | issue-lifecycle IssueLifecycle | ✓ exact chain |
+| Requirements → Constraints → ADR Creation → Architecture Review → Plan | adr-lifecycle ADRLifecycle | ✓ same stages |
+| Discovery → Coverage Mapping → Migration → Execution → Audit → Link Audit | doc-refactor DocRefactor | ✓ same stages |
 
-### AGT-016-ProjectBoardAgent (unchanged, confirmed by roadmap)
+### project-board-manager-ProjectBoardAgent (unchanged, confirmed by roadmap)
 The roadmap confirms "Manage GitHub Projects / Update issue status / Track workflow progress" as a single agent concern. No changes needed to the spec we drafted.
 
 ### Self-Improvement protocol (NEW — add during Phase 6 execution)
@@ -45,7 +45,7 @@ This maps to marketplace-contributor-MarketplaceContributor's "extending convent
 
 ## Objective
 
-Define reusable workflows that chain agents together, and create AGT-016 (ProjectBoardAgent) for GitHub Projects board management. This is where individual agents become an "engineering organization" that processes issues end-to-end.
+Define reusable workflows that chain agents together, and create project-board-manager (ProjectBoardAgent) for GitHub Projects board management. This is where individual agents become an "engineering organization" that processes issues end-to-end.
 
 ## Prerequisites
 
@@ -55,9 +55,9 @@ Define reusable workflows that chain agents together, and create AGT-016 (Projec
 
 ## Artifacts to Create/Modify
 
-### 1. WF-002-IssueLifecycle Workflow (`orchestration/workflows/WF-issue-lifecycle.md`)
+### 1. issue-lifecycle-IssueLifecycle Workflow (`orchestration/workflows/WF-issue-lifecycle.md`)
 
-> **Naming convention from Phase 9:** Use `WF-issue-lifecycle.md`, NOT `WF-002-IssueLifecycle.md`.
+> **Naming convention from Phase 9:** Use `WF-issue-lifecycle.md`, NOT `issue-lifecycle-IssueLifecycle.md`.
 
 ```markdown
 # Workflow: Issue Lifecycle (Auto-Mode Pipeline)
@@ -66,18 +66,18 @@ End-to-end pipeline for processing GitHub issues in auto mode.
 
 ## Trigger Conditions
 - Auto mode activated with linked GitHub repo
-- Issue triaged by AGT-010 and approved for auto execution
+- Issue triaged by issue-triage and approved for auto execution
 
 ## Agent Chain
 
 | Step | Agent | Input | Output | Gate Before Next |
 |------|-------|-------|--------|------------------|
-| 1 | AGT-010-Triage | GitHub issue | Triage form | Complexity ≤ medium OR user approves high-complexity triage |
-| 2 | AGT-011-Architect | Triage form | Design doc + ADR(s) | CHK-010 safety check passes; if auto mode and confidence ≥ threshold, proceed |
-| 3 | AGT-012-Planner | Design docs | Implementation plan + branch strategy | Same design scope? Yes → continue |
-| 4 | AGT-013-Implementer | Implementation plan | Code in feature branch + PR | CHK-010 before every file write; re-chunk if needed |
-| 5 | AGT-014-Reviewer | PR diff + design doc | Review report (pass/fail) | All review checks pass OR reviewer approved with known issues documented |
-| 6 | AGT-015-Coverage | Original requirements + PR diff | Coverage report | No unaddressed requirement gaps OR user acknowledged gaps |
+| 1 | issue-triage-Triage | GitHub issue | Triage form | Complexity ≤ medium OR user approves high-complexity triage |
+| 2 | architect-and-adrs-Architect | Triage form | Design doc + ADR(s) | CHK-010 safety check passes; if auto mode and confidence ≥ threshold, proceed |
+| 3 | implementation-planner-Planner | Design docs | Implementation plan + branch strategy | Same design scope? Yes → continue |
+| 4 | code-implementer-Implementer | Implementation plan | Code in feature branch + PR | CHK-010 before every file write; re-chunk if needed |
+| 5 | pr-reviewer-Reviewer | PR diff + design doc | Review report (pass/fail) | All review checks pass OR reviewer approved with known issues documented |
+| 6 | coverage-agent-Coverage | Original requirements + PR diff | Coverage report | No unaddressed requirement gaps OR user acknowledged gaps |
 | 7 | GH Integration | All artifacts | Created PR + updated issue status | CHK-010 passes before any GitHub operation |
 
 ## Manual Mode Equivalent
@@ -90,9 +90,9 @@ Same agent chain, but each step outputs to workspace MD files. You review and ap
 - If agent encounters unexpected state at ANY step → stop and report to user, do not guess
 ```
 
-### 2. WF-003-ADRLifecycle Workflow (`orchestration/workflows/WF-adr-lifecycle.md`)
+### 2. adr-lifecycle-ADRLifecycle Workflow (`orchestration/workflows/WF-adr-lifecycle.md`)
 
-> **Naming convention from Phase 9:** Use `WF-adr-lifecycle.md`, NOT `WF-003-ADRLifecycle.md`.
+> **Naming convention from Phase 9:** Use `WF-adr-lifecycle.md`, NOT `adr-lifecycle-ADRLifecycle.md`.
 
 ```markdown
 # Workflow: Architecture Decision Record Lifecycle
@@ -103,9 +103,9 @@ For when a design decision needs formal documentation and approval.
 
 | Step | Agent | Input | Output |
 |------|-------|-------|--------|
-| 1 | AGT-011-Architect | Problem statement / triage form | ADR draft (TPL format) |
-| 2 | AGT-014-Reviewer | ADR draft | Review comments on decision quality |
-| 3 | AGT-011-Architect | Review comments | Revised ADR (if needed) |
+| 1 | architect-and-adrs-Architect | Problem statement / triage form | ADR draft (TPL format) |
+| 2 | pr-reviewer-Reviewer | ADR draft | Review comments on decision quality |
+| 3 | architect-and-adrs-Architect | Review comments | Revised ADR (if needed) |
 | 4 | GH Integration | Approved ADR | Commit to repo, update project board if linked |
 
 ## Safety Gates
@@ -113,9 +113,9 @@ For when a design decision needs formal documentation and approval.
 - No automatic status changes — humans set status to accepted/deferred/rejected
 ```
 
-### 3. WF-004-DocRefactor Workflow (`orchestration/workflows/WF-doc-refactor.md`)
+### 3. doc-refactor-DocRefactor Workflow (`orchestration/workflows/WF-doc-refactor.md`)
 
-> **Naming convention from Phase 9:** Use `WF-doc-refactor.md`, NOT `WF-004-DocRefactor.md`.
+> **Naming convention from Phase 9:** Use `WF-doc-refactor.md`, NOT `doc-refactor-DocRefactor.md`.
 
 ```markdown
 # Workflow: Documentation Refactoring Pipeline
@@ -126,17 +126,17 @@ For when documentation needs review, expansion, or restructuring.
 
 | Step | Agent | Input | Output |
 |------|-------|-------|--------|
-| 1 | AGT-015-Coverage | Target docs + requirements/ADR docs | Coverage gap analysis |
-| 2 | AGT-013-Implementer | Gap analysis | Documentation updates in feature branch |
-| 3 | AGT-014-Reviewer | Updated docs vs standards | Review report |
+| 1 | coverage-agent-Coverage | Target docs + requirements/ADR docs | Coverage gap analysis |
+| 2 | code-implementer-Implementer | Gap analysis | Documentation updates in feature branch |
+| 3 | pr-reviewer-Reviewer | Updated docs vs standards | Review report |
 
 ## Manual Mode Equivalent
-CoverageAgent produces gap list. You write documentation changes manually or review AGT-013's draft diffs.
+CoverageAgent produces gap list. You write documentation changes manually or review code-implementer's draft diffs.
 ```
 
-### 4. WF-005-RepoOnboarding Workflow (`orchestration/workflows/WF-repo-onboarding.md`)
+### 4. repo-onboarding-RepoOnboarding Workflow (`orchestration/workflows/WF-repo-onboarding.md`)
 
-> **Naming convention from Phase 9:** Use `WF-repo-onboarding.md`, NOT `WF-005-RepoOnboarding.md`.
+> **Naming convention from Phase 9:** Use `WF-repo-onboarding.md`, NOT `repo-onboarding-RepoOnboarding.md`.
 
 ```markdown
 # Workflow: Marketplace Repository Onboarding
@@ -152,16 +152,16 @@ Activates marketplace hooks in any repository so it can receive agent-driven wor
 | Step | Agent | Input | Output |
 |------|-------|-------|--------|
 | 1 | marketplace-contributor | Target repo path | .marketplace-hooks.md + activation config |
-| 2 | AGT-016-ProjectBoardAgent | GH integration link | Project board sync if board exists |
+| 2 | project-board-manager-ProjectBoardAgent | GH integration link | Project board sync if board exists |
 
 ## Output Artifacts (in target repo root)
 - `.marketplace-hooks.md` — declares which marketplace capabilities are active
 - `.agent.md` — auto-mode behavior declarations for this workspace
 ```
 
-### 5. AGT-016-ProjectBoardAgent Spec (`orchestration/subagents/AGT-project-board-manager.agent.md`)
+### 5. project-board-manager-ProjectBoardAgent Spec (`orchestration/subagents/project-board-manager.agent.md`)
 
-> **Naming convention from Phase 9:** Use `AGT-project-board-manager.agent.md`, NOT `AGT-016-ProjectBoardAgent.md`.
+> **Naming convention from Phase 9:** Use `project-board-manager.agent.md`, NOT `project-board-manager-ProjectBoardAgent.md`.
 
 ```markdown
 ## Purpose
@@ -172,7 +172,7 @@ Maintains GitHub Projects board awareness and synchronization with marketplace w
 ### Manual Mode
 - Reads project board via GH integration layer
 - Reports status of marketplace items vs board cards in chat
-- User manually updates board or approves AGT-016's suggested updates
+- User manually updates board or approves project-board-manager's suggested updates
 
 ### Auto Mode
 - Syncs workflow artifact status to board cards (issues marked "in review" when PR created, etc.)
@@ -181,19 +181,19 @@ Maintains GitHub Projects board awareness and synchronization with marketplace w
 
 ## Safety Rules
 - NEVER create/delete project board columns or workflows — only move cards within existing structure
-- Board sync is read-first: AGT-016 reads state before any write operation
+- Board sync is read-first: project-board-manager reads state before any write operation
 - Conflicts between marketplace state and board state must be reported to user, never resolved silently
 ```
 
 ### 6. Update catalog.json
 
-Add WF-002 through WF-005 workflow entries and AGT-016 agent entry with id, type, name, packagePath, sourcePath, usage, installTo, howUsed.
+Add issue-lifecycle through repo-onboarding workflow entries and project-board-manager agent entry with id, type, name, packagePath, sourcePath, usage, installTo, howUsed.
 
 ## Acceptance Criteria
 
-- [ ] WF-002 through WF-005 defined with clear agent chains
+- [ ] issue-lifecycle through repo-onboarding defined with clear agent chains
 - [ ] Each workflow declares its gate conditions between phases
-- [ ] AGT-016 spec defines board sync behavior in both modes
+- [ ] project-board-manager spec defines board sync behavior in both modes
 - [ ] All workflows reference CHK-010 for safety gates
 - [ ] Manual mode equivalents documented for each workflow
 - [ ] No auto-merge, no silent state resolution
@@ -201,6 +201,6 @@ Add WF-002 through WF-005 workflow entries and AGT-016 agent entry with id, type
 ## Notes for Future Phases
 
 - These workflows are most valuable when agents have been validated individually first
-- AGT-016 (ProjectBoardAgent) is the simplest to build first — reads + reports board status
-- WF-005 (RepoOnboarding) can be built independently using marketplace-contributor's existing scaffold capability
+- project-board-manager (ProjectBoardAgent) is the simplest to build first — reads + reports board status
+- repo-onboarding (RepoOnboarding) can be built independently using marketplace-contributor's existing scaffold capability
 - Consider adding a "confidence" scale to auto-mode: none, review-only, delegated-approve, full-autonomy-with-checks

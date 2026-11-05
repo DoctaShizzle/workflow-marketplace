@@ -1,5 +1,5 @@
 ---
-description: "Create AGT-code-implementer + AGT-pr-reviewer + AGT-coverage-agent + AGT-consistency-auditor agent specs — execution agents that implement code, perform reviews, and verify coverage."
+description: "Create code-implementer + pr-reviewer + coverage-agent + consistency-auditor agent specs — execution agents that implement code, perform reviews, and verify coverage."
 usage: orchestrated
 status: ready
 created: 2026-11-05
@@ -13,28 +13,28 @@ created: 2026-11-05
 |-------|-------|
 | Phase | 5 |
 | Status | Ready to execute |
-| Patched by | Marketplace-Evolution-Roadmap review: adds AGT-018 ConsistencyAuditor |
-| Depends On | PHASE-03 (data contracts from AGT-011/AGT-012), PHASE-04 (GH integration layer must exist) |
+| Patched by | Marketplace-Evolution-Roadmap review: adds consistency-auditor ConsistencyAuditor |
+| Depends On | PHASE-03 (data contracts from architect-and-adrs/implementation-planner), PHASE-04 (GH integration layer must exist) |
 
 ## Roadmap Alignment Notes
 
-### AGT-018-ConsistencyAuditor (new — create in Phase 5 alongside existing agents)
+### consistency-auditor-ConsistencyAuditor (new — create in Phase 5 alongside existing agents)
 
 The roadmap identifies detecting contradictions and duplication as a distinct capability. This is different from CoverageAgent (which finds omissions). 
 
 **CoverageAgent vs ConsistencyAuditor:**
 | Concern | Who handles it | How |
 |---------|---------------|-----|
-| Missing requirements | AGT-015 Coverage | Requirement → artifact traceability |
-| Contradictions between files | AGT-018 ConsistencyAuditor | Cross-file diff analysis |
-| Duplicated content | AGT-018 ConsistencyAuditor | Detect overlapping sections across docs |
-| Broken cross-references | AGT-018 ConsistencyAuditor | Verify links/imports/resolves |
+| Missing requirements | coverage-agent Coverage | Requirement → artifact traceability |
+| Contradictions between files | consistency-auditor ConsistencyAuditor | Cross-file diff analysis |
+| Duplicated content | consistency-auditor ConsistencyAuditor | Detect overlapping sections across docs |
+| Broken cross-references | consistency-auditor ConsistencyAuditor | Verify links/imports/resolves |
 
 **Updated artifact list for Phase 5:**
-1. AGT-013-Implementer spec
-2. AGT-014-Reviewer spec (extends refining-gate)  
-3. AGT-015-CoverageAgent spec
-4. **AGT-018-ConsistencyAuditor spec** (new — companion to CoverageAgent)
+1. code-implementer-Implementer spec
+2. pr-reviewer-Reviewer spec (extends refining-gate)  
+3. coverage-agent-CoverageAgent spec
+4. **consistency-auditor-ConsistencyAuditor spec** (new — companion to CoverageAgent)
 
 ### Consistency Auditor behavior in both modes
 | Mode | Trigger | Output |
@@ -43,7 +43,7 @@ The roadmap identifies detecting contradictions and duplication as a distinct ca
 | Auto | Before PR creation, or periodic during implementation | Consistency report posted as comment on feature branch/PR |
 
 ### Safety gate for both modes
-AGT-018 must run CHK-010 before reading any files in auto mode. In manual mode, it has the same bounded context constraints as all other methods (max 5 files, chunk by section).
+consistency-auditor must run CHK-010 before reading any files in auto mode. In manual mode, it has the same bounded context constraints as all other methods (max 5 files, chunk by section).
 
 ## Objective
 
@@ -53,15 +53,15 @@ Create the execution agents that implement code, perform reviews, and verify cov
 
 - PHASE-04 validated: all four provider interfaces working with both MCP and CLI backends
 - CHK-010-AutonomySafetyChecklist exists (from Phase 1)
-- AGT-011/AGT-012 specs exist (from Phase 3)
+- architect-and-adrs/implementation-planner specs exist (from Phase 3)
 
 > **Phase 9 note:** This phase creates agents in orchestration/subagents/. All new agent file names follow the convention defined in Phase 9.
 
 ## Artifacts to Create/Modify
 
-### 1. AGT-013-Implementer Agent Spec (`orchestration/subagents/AGT-code-implementer.agent.md`)
+### 1. code-implementer-Implementer Agent Spec (`orchestration/subagents/code-implementer.agent.md`)
 
-\u003e **Naming convention from Phase 9:** Use `AGT-code-implementer.agent.md`, NOT `AGT-013-Implementer.md`.
+\u003e **Naming convention from Phase 9:** Use `code-implementer.agent.md`, NOT `code-implementer-Implementer.md`.
 
 The execution agent — transforms implementation plans into actual code changes via the GH integration layer.
 
@@ -70,7 +70,7 @@ The execution agent — transforms implementation plans into actual code changes
 
 | Field | Value |
 |-------|-------|
-| ID | AGT-013 |
+| ID | code-implementer |
 | Category | Execution Agent |
 | Complexity | High |
 | Status | Draft |
@@ -79,10 +79,10 @@ The execution agent — transforms implementation plans into actual code changes
 
 ## Purpose
 Perform implementation work: code changes, file creation, commit messages, PR descriptions.
-Reads implementation plans from AGT-012 and executes against a linked GitHub repository.
+Reads implementation plans from implementation-planner and executes against a linked GitHub repository.
 
 ## Trigger Conditions
-- Auto mode: receives approved implementation plan from AGT-012
+- Auto mode: receives approved implementation plan from implementation-planner
 - Manual mode: "implement this plan" / user asks to execute chunk N of a phased plan
 
 ## Dual Mode Behavior
@@ -95,7 +95,7 @@ Reads implementation plans from AGT-012 and executes against a linked GitHub rep
 5. Same pacing, same iteration — no automation of anything that matters
 
 ### Auto Mode (extension of existing agents)
-1. Receives approved implementation plan from AGT-012
+1. Receives approved implementation plan from implementation-planner
 2. Creates or checks out feature branch via GH integration layer
 3. Executes chunks using existing patterns:
    - context-preservation ContextPreservation: maintains state between file edits
@@ -113,7 +113,7 @@ Reads implementation plans from AGT-012 and executes against a linked GitHub rep
 5. If confidence drops below threshold mid-stream → stop and create PR for review
 6. Commit messages follow conventional commits: type(scope): description
 
-## Input Data Contract (from AGT-012)
+## Input Data Contract (from implementation-planner)
 ```yaml
 implementation_plan:
   branch_name: string           # e.g., feature/issue-42-add-auth
@@ -138,9 +138,9 @@ implementation_plan:
 - Implementation status report (completed/remaining/pending review)
 ```
 
-### 2. AGT-014-Reviewer Agent Spec (`orchestration/subagents/AGT-pr-reviewer.agent.md`)
+### 2. pr-reviewer-Reviewer Agent Spec (`orchestration/subagents/pr-reviewer.agent.md`)
 
-\u003e **Naming convention from Phase 9:** Use `AGT-pr-reviewer.agent.md`, NOT `AGT-014-Reviewer.md`.
+\u003e **Naming convention from Phase 9:** Use `pr-reviewer.agent.md`, NOT `pr-reviewer-Reviewer.md`.
 
 Extends refining-gate-RefiningGate with GitHub awareness and design-doc comparison.
 
@@ -158,7 +158,7 @@ Review implementation artifacts (PRs, diffs, code changes) against the approved 
 5. User decides what to fix
 
 ### Auto Mode
-1. Receives PR number from AGT-013
+1. Receives PR number from code-implementer
 2. Fetches PR diff via GH integration layer (PullRequestProvider.getPR)
 3. Loads corresponding ADR/design doc from repo
 4. Runs automated review:
@@ -177,7 +177,7 @@ Review implementation artifacts (PRs, diffs, code changes) against the approved 
 - [ ] Changes are bounded (≤5 files per logical chunk)
 ```
 
-### 3. AGT-015-CoverageAgent Spec (`orchestration/subagents/AGT-015-Coverage.md`)
+### 3. coverage-agent-CoverageAgent Spec (`orchestration/subagents/coverage-agent-Coverage.md`)
 
 New capability — traces requirements to implementation.
 
@@ -199,7 +199,7 @@ Verify that all requirements from the triaged issue map to implementation artifa
 ### Auto Mode
 1. Fetches original issue requirements via GH integration layer
 2. Loads approved ADR/design doc  
-3. Fetches PR diff from AGT-013's work
+3. Fetches PR diff from code-implementer's work
 4. Produces coverage report:
    | Requirement ID | Description | Implementation Status | Artifact(s) | Gap? |
    |---------------|-------------|----------------------|-------------|------|
@@ -211,20 +211,20 @@ Coverage gaps are NOT fatal errors — they're warnings that must be reviewed by
 
 ### 4. Update catalog.json
 
-Add AGT-013, AGT-014, AGT-015, and AGT-018 entries with id, type, name, packagePath, sourcePath, usage, installTo, howUsed.
+Add code-implementer, pr-reviewer, coverage-agent, and consistency-auditor entries with id, type, name, packagePath, sourcePath, usage, installTo, howUsed.
 
 ## Acceptance Criteria
 
-- [ ] AGT-013 spec defines dual-mode behavior clearly
-- [ ] AGT-013 input data contract matches AGT-012 output format exactly
-- [ ] AGT-014 extends refining-gate without duplicating its logic
-- [ ] AGT-015 has explicit coverage gap handling strategy for both modes
+- [ ] code-implementer spec defines dual-mode behavior clearly
+- [ ] code-implementer input data contract matches implementation-planner output format exactly
+- [ ] pr-reviewer extends refining-gate without duplicating its logic
+- [ ] coverage-agent has explicit coverage gap handling strategy for both modes
 - [ ] All three agents declare safety rules that reference CHK-010
 - [ ] Manual mode behavior is unchanged from existing patterns
 
 ## Notes for Future Phases
 
-- These agents are where the marketplace truly gains autonomy: AGT-013 writes real code to real repos
+- These agents are where the marketplace truly gains autonomy: code-implementer writes real code to real repos
 - Start by using these agents in manual mode first (same as today) before activating auto mode
-- Coverage agent (AGT-015) may be the most immediately useful even in manual mode — helps you catch missed requirements
+- Coverage agent (coverage-agent) may be the most immediately useful even in manual mode — helps you catch missed requirements
 - PR creation/update workflow needs its own automation spec — add to Phase 6

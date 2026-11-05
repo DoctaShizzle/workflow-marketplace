@@ -13,7 +13,7 @@ created: 2026-11-05
 |-------|-------|
 | Phase | 8 |
 | Status | Ready to execute |
-| Depends On | PHASE-05 (AGT-013 + AGT-014), PHASE-06 (AGT-015 + AGT-018) — all auto-mode agents must exist |
+| Depends On | PHASE-05 (code-implementer + pr-reviewer), PHASE-06 (coverage-agent + consistency-auditor) — all auto-mode agents must exist |
 | Files Modified | `plugins/plugin-local-llm-core/assets/main-orchestrator/SKILL.md` |
 
 ## Objective
@@ -22,7 +22,7 @@ Remove the non-functional auto-mode gate and the orphaned "Internal Implementati
 
 ## Prerequisites
 
-- AGT-011 through AGT-018 all exist in `plugin-software-engineering` or appropriate plugins
+- architect-and-adrs through consistency-auditor all exist in `plugin-software-engineering` or appropriate plugins
 - catalog.json includes all new agents with valid paths
 - All agent specs reference each other correctly (no broken cross-references)
 
@@ -34,7 +34,7 @@ Find the non-functional notice after `### MODE: Auto`:
 
 **Remove this block:**
 ```markdown
-> **NON-FUNCTIONAL** until AGT-011 through AGT-018 are defined in `plugin-software-engineering`.
+> **NON-FUNCTIONAL** until architect-and-adrs through consistency-auditor are defined in `plugin-software-engineering`.
 > This section is preserved and will be enabled by the playbook phase that adds those agents.
 
 ```

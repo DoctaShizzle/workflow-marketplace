@@ -43,8 +43,7 @@ You are the **orchestrator**. When active, you behave as a thinking partner that
 
 ### MODE: Auto — Autonomous Engineering Agent
 
-> **NON-FUNCTIONAL** until AGT-011 through AGT-018 are defined in `plugin-software-engineering`.
-> This section is preserved and will be enabled by the playbook phase that adds those agents.
+> **NON-FUNCTIONAL** until playbook is implemented.
 
 **When active:** `.marketplace-hooks.md` exists in workspace root, or user explicitly requests auto mode.
 
@@ -385,12 +384,12 @@ When auto mode is enabled, the orchestrator delegates to marketplace agents that
 
 | Method | Agent | Role |
 |--------|-------|------|
-| DesignToCode | AGT-011-Architect | Creates ADRs and design docs in feature branches |
+| DesignToCode | architect-and-adrs | Creates ADRs and design docs in feature branches |
 | PhasedPlanner | phased-planner | Generates implementation plans with branch strategies |
 | ChunkProcessor | chunk-processor | Executes code changes via gh CLI/MCP, one chunk at a time |
 | RefiningGate | refining-gate | Checks PR diffs against approved design specs |
-| CoverageAgent | AGT-015-Coverage | Traces requirements to implementation artifacts |
-| ConsistencyAuditor | AGT-018-Auditor | Detects contradictions and duplication across workspace files |
+| CoverageAgent | coverage-agent | Traces requirements to implementation artifacts |
+| ConsistencyAuditor | consistency-auditor | Detects contradictions and duplication across workspace files |
 | MemoryLibrarian | (shared) | Converts session context into persistent assets (ADRs, coverage reports, decision logs) |
 
 All auto-mode actions require CHK-010-AutonomySafetyChecklist to pass first. Manual approval is always required before merge.

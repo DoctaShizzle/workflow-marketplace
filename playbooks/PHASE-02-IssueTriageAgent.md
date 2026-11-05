@@ -1,5 +1,5 @@
 ---
-description: "Create AGT-issue-triage agent spec — classifies issues, estimates complexity, identifies dependencies, recommends workflows. Entry point for any GitHub-connected marketplace activation."
+description: "Create issue-triage agent spec — classifies issues, estimates complexity, identifies dependencies, recommends workflows. Entry point for any GitHub-connected marketplace activation."
 usage: orchestrated
 status: ready
 created: 2026-11-05
@@ -24,13 +24,13 @@ The attached Marketplace-Evolution-Roadmap confirms:
 
 ### What to watch for during execution
 
-When you create AGT-010, ensure it supports both:
+When you create **issue-triage** agent, ensure it supports both:
 - Manual mode: produces triage form in workspace (for your design-to-code flow)
 - Auto mode: reads from GitHub, creates PRs (for autonomous operation)
 
 The roadmap's Principle 3 (Context Is Not Memory) means this agent MUST output a persistent triage asset, not just a chat response. Store the triage as an MD file that survives session boundaries.
 
-Create AGT-010 (IssueTriageAgent) — the agent that classifies issues, estimates complexity, identifies dependencies, and determines which workflow to run. This is the first "execution" agent because it's the entry point for any GitHub-connected marketplace activation.
+Create **issue-triage** — the agent that classifies issues, estimates complexity, identifies dependencies, and determines which workflow to run. This is the first "execution" agent because it's the entry point for any GitHub-connected marketplace activation.
 
 ## Prerequisites
 
@@ -40,9 +40,7 @@ Create AGT-010 (IssueTriageAgent) — the agent that classifies issues, estimate
 
 ## Artifacts to Create/Modify
 
-### 1. AGT-010-IssueTriage Agent Spec (`orchestration/subagents/AGT-issue-triage.agent.md`)
-
-> **Naming convention from Phase 9:** Use `AGT-issue-triage.agent.md`, NOT `AGT-010-IssueTriage.md`. Descriptive functional names, not sequential numbers.
+### 1. issue-triage Agent Spec (`orchestration/subagents/issue-triage.agent.md`)
 
 Dual-mode behavior:
 - **Manual:** Reads issue text (copied or linked), produces triage form as MD file in workspace
@@ -61,7 +59,7 @@ Each triage produces a structured form with:
 - Classification: feature, bug, refactor, docs, task, epik
 - Complexity Estimate: low/smedium/high/xhigh
 - Dependencies: list of affected components or other issues
-- Recommended Workflow: WF-002 (IssueLifecycle), WF-003 (ADR), WF-004 (DocRefactor), etc.
+- Recommended Workflow: issue-lifecycle, adr-lifecycle, doc-refactor, etc.
 - Risk Assessment: high/medium/low with justification
 - Suggested Branch Strategy: feature/fix/docs/etc + naming convention
 
@@ -78,19 +76,19 @@ The triage agent needs a decision matrix mapping issue characteristics to workfl
 
 | If Issue Is | And Has | Then | Output |
 |-------------|---------|------|--------|
-| Feature request | Design decisions needed | WF-002 (IssueLifecycle) | Architecture → Planning → Implementation |
-| Bug report | Specific error message, stack trace | Workflow-006 (Debugging) | Root cause analysis → Fix → Test |
-| Documentation gap | Vague description, "how to" language | Workflow-005 (DocRefactor) | Discovery → Content plan → Write |
-| Architectural change | Cross-cutting concerns | WF-003 (ADR Creation) | ADR draft → Review gate → Approval |
-| Task/small fix | Single component | WF-002 (IssueLifecycle, trimmed) | Implementation → Coverage check → PR |
+| Feature request | Design decisions needed | issue-lifecycle | Architecture → Planning → Implementation |
+| Bug report | Specific error message, stack trace | debugging | Root cause analysis → Fix → Test |
+| Documentation gap | Vague description, "how to" language | doc-refactor | Discovery → Content plan → Write |
+| Architectural change | Cross-cutting concerns | adr-lifecycle | ADR draft → Review gate → Approval |
+| Task/small fix | Single component | issue-lifecycle (trimmed) | Implementation → Coverage check → PR |
 
 ### 3. Update catalog.json
 
-Add AGT-010 entry with id, type, name, packagePath, sourcePath, usage, installTo, howUsed.
+Add issue-triage entry with id, type, name, packagePath, sourcePath, usage, installTo, howUsed.
 
 ## Acceptance Criteria
 
-- [ ] AGT-010 spec declares dual-mode behavior explicitly
+- [ ] issue-triage spec declares dual-mode behavior explicitly
 - [ ] Manual mode: produces triage form that a human can review and edit
 - [ ] Auto mode: reads from GitHub, writes to PR/branch (never directly to main)
 - [ ] Complexity estimation grounded in KP-001 constraints (not guesses)
@@ -99,6 +97,6 @@ Add AGT-010 entry with id, type, name, packagePath, sourcePath, usage, installTo
 
 ## Notes for Future Phases
 
-- This agent's complexity estimates feed into AGT-012 (Planner) — shared data contract needed
-- Auto-mode output from triage can trigger AGT-011/AGT-012 automatically if mode is "auto" and user has confidence set to "delegate"
+- This agent's complexity estimates feed into implementation-planner — shared data contract needed
+- Auto-mode output from triage can trigger architect-and-adrs / implementation-planner automatically if mode is "auto" and user has confidence set to "delegate"
 - The triage form itself becomes the artifact that bridges manual and auto modes
