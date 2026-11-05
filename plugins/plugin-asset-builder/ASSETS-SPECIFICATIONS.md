@@ -34,36 +34,25 @@ Every plugin MUST have a `plugin.json` at its root. This is the ONLY file VS Cod
 
 ```json
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "plugin-name",       // kebab-case identifier
+  "name": "plugin-name",
   "version": "0.1.0",
   "description": "What this plugin does in one sentence.",
-  "homepage": "https://github.com/...",
   "repository": "https://github.com/...",
   "publisher": "workflow-marketplace",
-  "extensions": {
-    "com.github.copilot": {
-      "agents": [
-        { "name": "chunk-processor", "path": "agents/chunk-processor.agent.md" },
-        { "name": "phased-planner", "path": "agents/phased-planner.agent.md" }
-      ],
-      "skills": [
-        { "name": "skill-name", "path": "skills/skill-folder/SKILL.md" }
-      ]
-    }
-  }
+  "agents": "agents/",
+  "skills": "skills/"
 }
 ```
 
 **Key rules:**
-- **`$schema` is required** — without it VS Code won't recognize the plugin format as Agent Plugins 1.0
+- **No `$schema` field** — this format is the simplified plugin manifest
 - Use kebab-case for `name` (lowercase, hyphens only) — no underscores or capital letters
-- **Only two native components exist**: agents and skills — both must be registered here to be discoverable
-- Agent files go under `extensions.com.github.copilot.agents` as arrays of `{name, path}` objects
-- Skill entries go under `extensions.com.github.copilot.skills` as arrays of `{name, path}` objects
-- **Remove** `id`, `displayName`, `category`, `engines.vscode`, and `contributes` — these are VS Code extension fields that agent plugins do NOT use
-- All paths are relative to the plugin root (e.g., `agents/chunk-processor.agent.md`, NOT `assets/...`)
-- Include only components that actually exist — use empty arrays for unused component types (`agents: []`)
+- **Two flat keys register native components**: `agents` and `skills` — both must point to directories
+- Agent files go under the path specified by `"agents"` key (e.g., `agents/chunk-processor.agent.md`)
+- Skill files go under the path specified by `"skills"` key (e.g., `skills/skill-folder/SKILL.md`)
+- All paths are relative to the plugin root — values are directory strings, not arrays
+- **Remove** `id`, `displayName`, `category`, `engines.vscode`, `homepage`, and `contributes` — these fields are NOT used
+- Include both `agents` and `skills` keys even if empty (use `""` for no components)
 - **Always bump version on every change.** Without version bumps, VS Code's update system won't detect changes:
   - PATCH (0.1.0 → 0.1.1): Asset additions, minor docs
   - MINOR (0.1.0 → 0.2.0): New plugins, new asset types, structural changes
