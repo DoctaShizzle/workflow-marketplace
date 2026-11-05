@@ -3,7 +3,6 @@ description: "Split large tasks into bounded chunks that fit within local LLM co
 usage: hybrid
 status: ready
 created: 2026-11-05
-id: AGT-001
 type: agent
 category: Task Decomposition
 ---
@@ -14,7 +13,6 @@ category: Task Decomposition
 
 | Field | Value |
 |-------|-------|
-| ID | AGT-001 |
 | Category | Orchestration |
 | Complexity | Medium |
 | Status | Ready |

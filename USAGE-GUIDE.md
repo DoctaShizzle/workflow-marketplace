@@ -99,8 +99,8 @@ Every asset has a usage type that determines how you interact with it:
 
 | Usage | Meaning | Example |
 |-------|---------|---------|
-| **Direct** | You invoke explicitly by name/command | marketplace-contributor (create new assets), AGT-010 (triage an issue) |
-| **Hybrid** | Auto-detected for you, OR invokable directly | SKILL-workflow-orchestrator, phased-planner (plan projects) |
+| **Direct** | You invoke explicitly by name/command | marketplace-contributor (create new assets), triage-agent (triage an issue) |
+| **Hybrid** | Auto-detected for you, OR invokable directly | main-orchestrator skill, phased-planner (plan projects) |
 | **Orchestrated** | Only used by other agents — never invoked directly | chunk-processor (chunking), CHK-010 (safety checks) |
 
 The plugin `README.md` files specify the usage type for every asset they contain.
@@ -109,15 +109,15 @@ The plugin `README.md` files specify the usage type for every asset they contain
 
 ## Creating New Plugins or Assets
 
-To create or update marketplace assets, invoke **MarketplaceContributor** directly:
+To create or update marketplace assets, invoke **marketplace-contributor** directly:
 
 ```
 "create a new agent spec for X"
-"update AGT-010 with new triage rules"
-"scaffold plugin-local-llm-core to add AGT-017"
+"update triage-agent with new triage rules"
+"scaffold plugin-local-llm-core to add agent X"
 ```
 
-Read `CONTRIBUTING.md` for full conventions. MarketplaceContributor follows these standards automatically.
+Read `CONTRIBUTING.md` for full conventions. marketplace-contributor follows these standards automatically.
 
 ---
 

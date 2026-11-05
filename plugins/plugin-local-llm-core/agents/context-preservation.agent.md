@@ -1,9 +1,8 @@
 ---
-description: "Maintain state tracking and checkpoint files across phases and sessions so decisions are not lost. Orchestrated-only — invoked by PhasedPlanner or ChunkProcessor when multi-session work is detected."
+description: "Maintain state tracking and checkpoint files across phases and sessions so decisions are not lost. Orchestrated-only — invoked by phased-planner or chunk-processor when multi-session work is detected."
 usage: orchestrated
 status: draft
 created: 2026-11-05
-id: AGT-003
 type: agent
 category: Memory
 ---
@@ -14,7 +13,6 @@ category: Memory
 
 | Field | Value |
 |-------|-------|
-| ID | AGT-003 |
 | Category | Memory |
 | Complexity | Low |
 | Status | Draft |

@@ -15,30 +15,6 @@ description: "Define clear boundaries for what the local LLM can reliably work o
 | Model shows context degradation signals | Reduce active scope, establish anchor |
 
 **Keywords:** `bounded`, `scope limit`, `context window`, "working memory", `section lock`, `anchor`
-id: SKL-003
-name: BoundedContext
-type: skill
-usage: hybrid
-category: Constraints
-created: 2026-11-05
-status: ready
-description: "Define clear boundaries for what the local LLM can reliably work on in a single context window. Prevents model losing-track by enforcing explicit scope limits."
-dependencies: [SKL-001]
-knowledgePacks: [KP-001]
----
-
-# Skill: BoundedContext
-
-### Trigger Conditions
-
-| Condition | Behavior |
-|-----------|----------|
-| Starting any new work session | Declare working memory budget and max files |
-| Expanding on existing design docs | Apply context anchor pattern |
-| Writing or reviewing code beyond simple changes | Set section lock with scope boundaries |
-| Model shows context degradation signals | Reduce active scope, establish anchor |
-
-**Keywords:** `bounded`, `scope limit`, `context window`, "working memory", `section lock`, `anchor`
 
 ## Purpose
 Define clear boundaries for what the local LLM can reliably work on in a single context window. Prevents the "model loses track" failure mode by enforcing explicit scope limits.

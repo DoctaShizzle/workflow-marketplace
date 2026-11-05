@@ -12,17 +12,13 @@ This workspace is an **agent plugin marketplace** — a collection of reusable a
 
 The only plugin you need for basic workflow orchestration. It provides:
 
-- **chunk-processor** (AGT-001): Splits large tasks into bounded chunks
-- **phased-planner** (AGT-002): Decomposes tasks into phased execution plans with checkpoints
-- **context-preservation** (AGT-003): Manages checkpoint files between phases
-- **incremental-refactorer** (AGT-004): Multi-file refactors with safety gates
-- **design-chunker** (AGT-005): Splits large design docs into bounded chunks
-- **refining-gate** (AGT-006): Validation gate before coding phase
+- **chunk-processor**: Splits large tasks into bounded chunks
+- **phased-planner**: Decomposes tasks into phased execution plans with checkpoints
+- **context-preservation**: Manages checkpoint files between phases
+- **incremental-refactorer**: Multi-file refactors with safety gates
+- **design-chunker**: Splits large design docs into bounded chunks
+- **refining-gate**: Validation gate before coding phase
 - **WorkflowOrchestrator** (main orchestrator SKILL.md): Auto-detects mode, routes to agents, applies constraints
-
-### Knowledge Packs
-- **KP-001** — LocalLLMConstraints: Context overflow mitigation patterns
-- **KP-002** — SafeRefactoringPatterns: Incremental refactoring strategies
 
 ## MarketplaceContributor
 
@@ -49,5 +45,3 @@ plugins/
 ├── plugin-github-integration/     # GitHub integration (draft)
 └── plugin-safety-gates/         # Safety checklists (ready)
 ```
-
-Assets reference each other by ID in `catalog.json`. The orchestrator uses catalog.json to resolve dependencies and route work.

@@ -1,4 +1,4 @@
-# Agent: MarketplaceContributor (AGT-009)
+# Agent: MarketplaceContributor
 
 ## Metadata
 

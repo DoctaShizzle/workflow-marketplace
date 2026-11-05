@@ -3,7 +3,6 @@ description: "Safely refactor large codebases through bounded incremental passes
 usage: hybrid
 status: draft
 created: 2026-11-05
-id: AGT-004
 type: agent
 category: Execution
 ---
@@ -14,7 +13,6 @@ category: Execution
 
 | Field | Value |
 |-------|-------|
-| ID | AGT-004 |
 | Category | Refactoring |
 | Complexity | High |
 | Status | Draft |

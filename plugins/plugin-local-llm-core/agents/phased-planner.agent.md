@@ -3,7 +3,6 @@ description: "Decompose tasks into phased execution plans with checkpoints, stat
 usage: hybrid
 status: ready
 created: 2026-11-05
-id: AGT-002
 type: agent
 category: Planning
 ---
@@ -14,7 +13,6 @@ category: Planning
 
 | Field | Value |
 |-------|-------|
-| ID | AGT-002 |
 | Category | Planning |
 | Complexity | Medium |
 | Status | Ready |
@@ -68,7 +66,7 @@ OUTPUT structured execution plan
 ## Inputs
 
 ```yaml
-chunk_plan: object        # From ChunkProcessor AGT-001
+chunk_plan: object        # From chunk-processor
 task_description: string
 requirements: [string]    # Explicit requirements list
 constraints: object       # Known constraints
