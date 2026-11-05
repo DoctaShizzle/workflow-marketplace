@@ -7,7 +7,7 @@
 | Phase | 3 |
 | Status | Ready to execute |
 | Patched by | Marketplace-Evolution-Roadmap review |
-| Depends On | PHASE-02, KP-001 constraints, AGT-005-DesignChunker already exists |
+| Depends On | PHASE-02, KP-001 constraints, design-chunker-DesignChunker already exists |
 
 ## Roadmap Alignment Notes
 
@@ -41,13 +41,13 @@ ThreadHandoff = "give me text to paste into my next thread"
 MemoryLibrarian = "convert this context into files that become persistent memory"
 The orchestrator must prefer MemoryLibrarian over ThreadHandoff whenever workspace files can be written.
 
-Create AGT-011 (Architect) and AGT-012 (Planner) — the two agents that transform triaged issues into actionable implementation plans. These extend existing marketplace patterns (AGT-002 PhasedPlanner, AGT-005 DesignChunker, TPL-001 DesignDoc) rather than inventing new patterns from scratch.
+Create AGT-011 (Architect) and AGT-012 (Planner) — the two agents that transform triaged issues into actionable implementation plans. These extend existing marketplace patterns (phased-planner PhasedPlanner, design-chunker DesignChunker, TPL-001 DesignDoc) rather than inventing new patterns from scratch.
 
 ## Prerequisites
 
 - PHASE-02 validated: AGT-010 works in both modes
-- AGT-002-PhasedPlanner spec exists (already in marketplace — will be reused, not recreated)
-- AGT-005-DesignChunker spec exists (already in marketplace)
+- phased-planner-PhasedPlanner spec exists (already in marketplace — will be reused, not recreated)
+- design-chunker-DesignChunker spec exists (already in marketplace)
 - TPL-015 ADR template (created during this phase)
 
 > **Phase 9 note:** When Phase 9 executes, it will rename all existing files to descriptive names. You only need to create files with the correct new convention for your artifacts.
@@ -58,12 +58,12 @@ Create AGT-011 (Architect) and AGT-012 (Planner) — the two agents that transfo
 
 > **Naming convention from Phase 9:** Use `AGT-architect-and-adrs.agent.md`, NOT `AGT-011-Architect.md`.
 
-Extends AGT-005-DesignChunker with GitHub output capability and ADR generation.
+Extends design-chunker-DesignChunker with GitHub output capability and ADR generation.
 
 ```markdown
 ## Purpose
 Create solution designs, ADRs, and technical specifications from triaged requirements.
-Grounded in AGT-005 (design chunking) + TPL-001 (design doc structure).
+Grounded in design-chunker (design chunking) + TPL-001 (design doc structure).
 
 ## Dual Mode Behavior
 
@@ -89,13 +89,13 @@ Grounded in AGT-005 (design chunking) + TPL-001 (design doc structure).
 
 > **Naming convention from Phase 9:** Use `AGT-implementation-planner.agent.md`, NOT `AGT-012-Planner.md`.
 
-Extends AGT-002-PhasedPlanner + AGT-001-ChunkProcessor with Git strategy.
+Extends phased-planner-PhasedPlanner + chunk-processor-ChunkProcessor with Git strategy.
 
 ```markdown
 ## Purpose
 Create implementation plans from approved designs. Reuses existing patterns:
-- AGT-002 PhasedPlanner: multi-phase planning with checkpoints
-- AGT-001 ChunkProcessor: bounded chunk decomposition
+- phased-planner PhasedPlanner: multi-phase planning with checkpoints
+- chunk-processor ChunkProcessor: bounded chunk decomposition
 - Adds: branch strategy, PR creation workflow, success criteria definition
 
 ## Dual Mode Behavior

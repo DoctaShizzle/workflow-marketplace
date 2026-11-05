@@ -25,7 +25,7 @@ The roadmap identifies detecting contradictions and duplication as a distinct ca
 
 **Updated artifact list for Phase 5:**
 1. AGT-013-Implementer spec
-2. AGT-014-Reviewer spec (extends AGT-006)  
+2. AGT-014-Reviewer spec (extends refining-gate)  
 3. AGT-015-CoverageAgent spec
 4. **AGT-018-ConsistencyAuditor spec** (new — companion to CoverageAgent)
 
@@ -40,7 +40,7 @@ AGT-018 must run CHK-010 before reading any files in auto mode. In manual mode, 
 
 ## Objective
 
-Create the execution agents that implement code, perform reviews, and verify coverage. These are where autonomous mode diverges most from manual mode — in manual mode these ARE your existing agents (AGT-003 through AGT-006), but they gain GitHub output capabilities here.
+Create the execution agents that implement code, perform reviews, and verify coverage. These are where autonomous mode diverges most from manual mode — in manual mode these ARE your existing agents (context-preservation through refining-gate), but they gain GitHub output capabilities here.
 
 ## Prerequisites
 
@@ -82,7 +82,7 @@ Reads implementation plans from AGT-012 and executes against a linked GitHub rep
 
 ### Manual Mode (primary — extends existing workflow)
 1. Receives implementation plan or phase chunk specification
-2. Works through the chunk within bounded context (same rules as AGT-001)
+2. Works through the chunk within bounded context (same rules as chunk-processor)
 3. Outputs changes as suggested diffs in chat
 4. User reviews, copies to files, commits manually
 5. Same pacing, same iteration — no automation of anything that matters
@@ -91,9 +91,9 @@ Reads implementation plans from AGT-012 and executes against a linked GitHub rep
 1. Receives approved implementation plan from AGT-012
 2. Creates or checks out feature branch via GH integration layer
 3. Executes chunks using existing patterns:
-   - AGT-003 ContextPreservation: maintains state between file edits
-   - AGT-004 IncrementalRefactorer: safe multi-file changes in passes
-   - AGT-005 DesignChunker: if chunk is too large, re-chunks internally
+   - context-preservation ContextPreservation: maintains state between file edits
+   - incremental-refactorer IncrementalRefactorer: safe multi-file changes in passes
+   - design-chunker DesignChunker: if chunk is too large, re-chunks internally
 - Commits to feature branch with conventional commit message (one commit per logical chunk)
 - Creates one PR at end covering all chunks; opens intermediate PRs only if human review is needed mid-stream
 6. Never commits directly to main/master/production
@@ -135,7 +135,7 @@ implementation_plan:
 
 \u003e **Naming convention from Phase 9:** Use `AGT-pr-reviewer.agent.md`, NOT `AGT-014-Reviewer.md`.
 
-Extends AGT-006-RefiningGate with GitHub awareness and design-doc comparison.
+Extends refining-gate-RefiningGate with GitHub awareness and design-doc comparison.
 
 ```markdown
 ## Purpose
@@ -161,7 +161,7 @@ Review implementation artifacts (PRs, diffs, code changes) against the approved 
 5. Posts review comments to PR via GH integration layer
 6. Reports pass/fail to orchestrator
 
-## Review Checklist Items (extends AGT-006)
+## Review Checklist Items (extends refining-gate)
 - [ ] Implementation matches approved design specification
 - [ ] All acceptance criteria from implementation plan are addressed
 - [ ] No scope creep beyond what was approved
@@ -210,7 +210,7 @@ Add AGT-013, AGT-014, AGT-015, and AGT-018 entries with id, type, name, packageP
 
 - [ ] AGT-013 spec defines dual-mode behavior clearly
 - [ ] AGT-013 input data contract matches AGT-012 output format exactly
-- [ ] AGT-014 extends AGT-006 without duplicating its logic
+- [ ] AGT-014 extends refining-gate without duplicating its logic
 - [ ] AGT-015 has explicit coverage gap handling strategy for both modes
 - [ ] All three agents declare safety rules that reference CHK-010
 - [ ] Manual mode behavior is unchanged from existing patterns

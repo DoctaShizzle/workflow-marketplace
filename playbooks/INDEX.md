@@ -15,7 +15,6 @@ This directory contains the phased implementation roadmap for growing the Workfl
 | — | ConsistencyAuditor (AGT-018) | Patch into Phase 5+ — detect contradictions/duplication across session artifacts | TBD |
 | 6 | AutonomousWorkflows | Define WF-002 through WF-005 (agent chains); create AGT-016 (ProjectBoardAgent) | TBD |
 | 8 | CleanupAutoModeGate | Remove non-functional gate and orphaned internal details from SKILL.md; enable auto mode | TBD |
-| 9 | NamingConventionReform | Rename all agent, checklist, workflow, knowledge pack, and skill pack files to descriptive functional names (AGT-001 → AGT-chunk-processor); keep ID prefix but drop numbers | TBD |
 
 ## Phase Dependencies
 

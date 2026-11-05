@@ -62,7 +62,7 @@ Each triage produces a structured form with:
 Use existing KP-001 constraints to ground estimates:
 - 1-2 files, <200 lines → low
 - 3-5 files, <500 lines → medium  
-- >5 files or >500 lines → high (requires chunking via AGT-001)
+- >5 files or >500 lines → high (requires chunking via chunk-processor)
 ```
 
 ### 2. Workflow Classification Logic
