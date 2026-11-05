@@ -6,7 +6,7 @@
   "metadata": {
     "description": "Agent plugin marketplace for bounded design-to-code workflows with local LLMs.",
     "author": "Stijn Taelman",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "pluginRoot": "plugins"
   },
   "plugins": [
