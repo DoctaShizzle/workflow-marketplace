@@ -98,15 +98,19 @@ Every marketplace repository MUST have a `marketplace.json` at its root. Without
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/marketplace.schema.json",
   "name": "workflow-marketplace",
-  "version": "0.1.0",
-  "description": "Agent plugin marketplace for bounded design-to-code workflows.",
-  "repository": "https://github.com/stijn/workflow-marketplace",
   "publisher": "workflow-marketplace",
+  "repository": "https://github.com/stijn/workflow-marketplace",
+  "metadata": {
+    "description": "Agent plugin marketplace for bounded design-to-code workflows.",
+    "author": "Stijn Taelman",
+    "version": "0.1.0",
+    "pluginRoot": "plugins"
+  },
   "plugins": [
     {
       "name": "local-llm-core",
-      "version": "0.2.0",
-      "path": "plugins/plugin-local-llm-core",
+      "version": "0.1.0",
+      "source": "./plugins/plugin-local-llm-core",
       "readme": "README.md"
     }
   ]
@@ -115,8 +119,10 @@ Every marketplace repository MUST have a `marketplace.json` at its root. Without
 
 **Rules:**
 - `$schema` is required — points to the marketplace schema
+- **Top-level metadata** (not flat fields): `name`, `publisher`, `repository` go at top level; `description`, `version`, `author`, and `pluginRoot` go inside a `metadata` object
+- Each plugin entry uses **`source`** (not `path`) — the relative path to the plugin folder, prefixed with `./`
 - Each plugin entry uses a **simple name only** (kebab-case, no `@publisher` suffix) — the qualified `<name>@<publisher>` identity is derived automatically from the marketplace context when installed
-- Each plugin entry maps to a folder under `plugins/`
+- Each plugin entry maps to a folder under `pluginRoot` (default: `plugins/`)
 - **`readme` is required on every plugin entry** — tells VS Code which README to show when browsing or viewing the plugin's details. Use `"README.md"` to point to the plugin root's README file. Without it, VS Code cannot find or display the plugin's README.
 - **Update version in both the plugin's `plugin.json` AND here** when it changes
 - Add new plugin entries to `plugins[]` array
