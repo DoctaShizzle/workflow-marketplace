@@ -5,7 +5,41 @@
 | Field | Value |
 |-------|-------|
 | Phase | 3 |
-| Status | TBD (after Phase 2 validated) |
+| Status | Ready to execute |
+| Patched by | Marketplace-Evolution-Roadmap review |
+| Depends On | PHASE-02, KP-001 constraints, AGT-005-DesignChunker already exists |
+
+## Roadmap Alignment Notes
+
+The roadmap adds TWO agents not in the original plan:
+
+### AGT-017-MemoryLibrarian (new — create during Phase 3)
+Converts conversation context into persistent assets when compaction is needed.
+Triggers: thread handoff, session boundary, or explicit "compact this".
+Behavior: **NOT a summary.** Converts context into ADRs, Coverage Reports, Architecture Graphs, Decision Logs, Project State files.
+This is Principle 3 in action: compaction = asset creation.
+
+### AGT-018-ConsistencyAuditor (new — create during Phase 5)
+Detects contradictions and duplication across workspace files.
+The #1 failure mode when local LLMs work over multiple sessions.
+Companion to AGT-015-CoverageAgent: Coverage finds omissions, Consistency finds errors.
+
+### Updated artifact list for Phase 3 (adds AGT-017):
+1. AGT-011-Architect spec
+2. AGT-012-Planner spec
+3. **AGT-017-MemoryLibrarian spec** (new)
+4. TPL-015-ADR template
+
+### MemoryLibrarian triggers in both modes
+| Mode | Trigger | Behavior |
+|------|---------|----------|
+| Manual | ThreadHandoff context filling up | Convert current conversation into: ProjectState file + any ADRs/DecisionLogs that can be extracted. NOT a chat summary.
+| Auto | Session boundary or explicit compact request | Create/update assets in feature branch, then PR for human review |
+
+### Key distinction from ThreadHandoff method
+ThreadHandoff = "give me text to paste into my next thread"
+MemoryLibrarian = "convert this context into files that become persistent memory"
+The orchestrator must prefer MemoryLibrarian over ThreadHandoff whenever workspace files can be written.
 | Created | 2026-11-05 |
 | Depends On | PHASE-02, KP-001 constraints, AGT-005-DesignChunker already exists |
 

@@ -200,12 +200,68 @@ PHASE 3 - TARGETED IMPROVEMENTS
 OUTPUT: Specific feedback + targeted improvements (not a full rewrite)
 ```
 
+## Method: MemoryLibrarian
+
+Use when: session boundary approaching, compaction needed, or user says "compact", "save state to files".
+
+**This is NOT ThreadHandoff.** ThreadHandoff = text summary for pasting into another thread. MemoryLibrarian = convert context into persistent assets that survive across sessions and repos.
+
+```
+1. Scan current session context for actionable knowledge:
+   - Design decisions → create/update ADR(s)
+   - Requirements discussed → update CoverageReport.md
+   - Architecture discovered → update ComponentMap.md or architecture graph
+   - Risks identified → add to OpenRisks list in CurrentProjectState.md
+   - Lessons learned → append to knowledge/LessonsLearned.md
+   
+2. Convert each finding into its proper asset file (not a summary of the session)
+   
+3. Update CurrentProjectState.md with:
+   - What changed this session
+   - What's blocking progress
+   - What's the next step
+
+4. Report what was saved as assets:
+   "Saved: ADR-012 (auth strategy), Updated CoverageReport.md (+3 requirements addressed), Updated CurrentProjectState.md"
+```
+
+## Method: ConsistencyCheck
+
+Use when: before "let's code", or user says "check for consistency", or multi-session work detected.
+
+Detects contradictions, duplication, and broken cross-references across workspace files.
+
+```
+1. Read the files that are relevant to the current design (bounded by KP-001 constraints)
+2. Check each section of each file against:
+   - Are there conflicting requirements? (same thing stated differently in two places?)
+   - Are there duplicated sections? (copy/paste across docs with different versions?)
+   - Do cross-references resolve? (section A references section B — does it exist?)
+3. Report findings as a prioritized list, not a narrative
+4. If contradictions found → stop development until resolved
+```
+
 ## Method: ThreadHandoff
 
 Use when: user says "save", "stop", "I'll continue later", or context is filling up
 
-```
-1. Generate checkpoint summary containing:
+### Compaction Rule (Critical)
+
+**Bad compaction:** Summarize previous context.
+**Good compaction:** Convert context into persistent assets.
+
+Before generating any checkpoint, ask: "What knowledge should become a file?"
+Prioritize asset creation over text summaries:
+
+1. **ADRs** — for design decisions made in this session (write to workspace)
+2. **Coverage Reports** — what requirements were addressed, what remains open
+3. **Architecture Graphs** — component maps, dependency relationships discovered
+4. **Decision Logs** — choices made with their rationale and rejected alternatives
+5. **Project State** — current milestone, open risks, blocked tasks, recent changes
+
+Only if no assets can be created → produce a text checkpoint for the next thread.
+
+```1. Generate checkpoint summary containing:
    - What was accomplished in this thread
    - Current state of any active work
    - Open decisions/questions
@@ -248,6 +304,17 @@ When operating in auto mode, the orchestrator delegates to marketplace agents th
 - **ChunkProcessor** → AGT-013-Implementer executes code changes via gh CLI/MCP, one chunk at a time
 - **RefiningGate** → AGT-014-Reviewer checks PR diffs against approved design specs
 - **CoverageAgent** → AGT-015 traces requirements to implementation artifacts
+- **ConsistencyAuditor** → AGT-018 detects contradictions and duplication across workspace files
+- **MemoryLibrarian** → converts session context into persistent assets (ADRs, coverage reports, decision logs)
 
 All auto-mode actions require CHK-010-AutonomySafetyChecklist to pass first. Manual approval is always required before merge.
+
+### Self-Improvement Trigger
+
+When any agent encounters an unresolvable scenario in auto mode:
+1. Record failure + root cause in `playbooks/LESSONS-{date}.md`
+2. Identify which asset/agent/workflow/validation is missing
+3. Create proposed improvement using AGT-009 scaffolding
+4. In manual mode: inform user what happened + proposed fix
+5. In auto mode: create PR with the marketplace improvement (never silently self-modify)
 

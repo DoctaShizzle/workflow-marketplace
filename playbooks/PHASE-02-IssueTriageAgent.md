@@ -5,7 +5,23 @@
 | Field | Value |
 |-------|-------|
 | Phase | 2 |
-| Status | TBD (after Phase 1 validated) |
+| Status | Ready to execute |
+| Patched by | Marketplace-Evolution-Roadmap review: adds MemoryLibrarian/ConsistencyAuditor to later phases |
+| Depends On | PHASE-01-DualModeSystem, GH integration layer (Phase 4 can be concurrent) |
+
+## Roadmap Alignment Notes
+
+The attached Marketplace-Evolution-Roadmap confirms:
+- Triage = issue triage capability in the roadmap's agent ecosystem
+- Issue Lifecycle Workflow matches exactly: Triage → Architecture → Planning → Implementation → Review → Coverage Audit → PR Creation → Issue Update
+
+### What to watch for during execution
+
+When you create AGT-010, ensure it supports both:
+- Manual mode: produces triage form in workspace (for your design-to-code flow)
+- Auto mode: reads from GitHub, creates PRs (for autonomous operation)
+
+The roadmap's Principle 3 (Context Is Not Memory) means this agent MUST output a persistent triage asset, not just a chat response. Store the triage as an MD file that survives session boundaries.
 | Created | 2026-11-05 |
 | Depends On | PHASE-01-DualModeSystem, GH integration layer (Phase 4 can be concurrent) |
 

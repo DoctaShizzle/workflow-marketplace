@@ -5,9 +5,38 @@
 | Field | Value |
 |-------|-------|
 | Phase | 5 |
-| Status | TBD (after Phase 4 validated) |
-| Created | 2026-11-05 |
+| Status | Ready to execute |
+| Patched by | Marketplace-Evolution-Roadmap review: adds AGT-018 ConsistencyAuditor |
 | Depends On | PHASE-03 (data contracts from AGT-011/AGT-012), PHASE-04 (GH integration layer must exist) |
+
+## Roadmap Alignment Notes
+
+### AGT-018-ConsistencyAuditor (new — create in Phase 5 alongside existing agents)
+
+The roadmap identifies detecting contradictions and duplication as a distinct capability. This is different from CoverageAgent (which finds omissions). 
+
+**CoverageAgent vs ConsistencyAuditor:**
+| Concern | Who handles it | How |
+|---------|---------------|-----|
+| Missing requirements | AGT-015 Coverage | Requirement → artifact traceability |
+| Contradictions between files | AGT-018 ConsistencyAuditor | Cross-file diff analysis |
+| Duplicated content | AGT-018 ConsistencyAuditor | Detect overlapping sections across docs |
+| Broken cross-references | AGT-018 ConsistencyAuditor | Verify links/imports/resolves |
+
+**Updated artifact list for Phase 5:**
+1. AGT-013-Implementer spec
+2. AGT-014-Reviewer spec (extends AGT-006)  
+3. AGT-015-CoverageAgent spec
+4. **AGT-018-ConsistencyAuditor spec** (new — companion to CoverageAgent)
+
+### Consistency Auditor behavior in both modes
+| Mode | Trigger | Output |
+|------|---------|--------|
+| Manual | "check for consistency" or before "let's code" | List of contradictions, duplications, broken refs in workspace files |
+| Auto | Before PR creation, or periodic during implementation | Consistency report posted as comment on feature branch/PR |
+
+### Safety gate for both modes
+AGT-018 must run CHK-010 before reading any files in auto mode. In manual mode, it has the same bounded context constraints as all other methods (max 5 files, chunk by section).
 
 ## Objective
 

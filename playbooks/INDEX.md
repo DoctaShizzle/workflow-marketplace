@@ -6,11 +6,13 @@ This directory contains the phased implementation roadmap for growing the Workfl
 
 | # | Phase | Goal | Status |
 |---|-------|------|--------|
-| 1 | DualModeSystem | Add explicit manual/auto mode to SKILL-workflow-orchestrator.md; create safety gate checklist | **ACTIVE** |
+| 1 | DualModeSystem | Add explicit manual/auto mode to SKILL-workflow-orchestrator.md; create safety gate checklist | **DONE** |
 | 2 | IssueTriageAgent | Create AGT-010 — classifies GitHub issues, estimates complexity, recommends workflows | TBD |
 | 3 | ArchitectAndPlannerAgents | Create AGT-011 + AGT-012 — design docs, ADRs, implementation plans; adds TPL-015 (ADR template) | TBD |
 | 4 | GitHubIntegrationLayer | Build GH integration abstraction: Issue/Project/Repo/PR providers with MCP primary + CLI fallback | TBD |
 | 5 | ImplementationAndReviewAgents | Create AGT-013 + AGT-014 + AGT-015 — code execution, review, coverage verification | TBD |
+| — | MemoryLibrarian (AGT-017) | Patch into Phase 3+ — compaction must create assets (ADRs, decision logs), not summaries | TBD |
+| — | ConsistencyAuditor (AGT-018) | Patch into Phase 5+ — detect contradictions/duplication across session artifacts | TBD |
 | 6 | AutonomousWorkflows | Define WF-002 through WF-005 (agent chains); create AGT-016 (ProjectBoardAgent) | TBD |
 | 7 | DirectoryRestructureAndSelfImprovement | Organize marketplace for discoverability; codify self-improvement protocol | TBD |
 

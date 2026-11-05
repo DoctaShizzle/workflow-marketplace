@@ -5,9 +5,25 @@
 | Field | Value |
 |-------|-------|
 | Phase | 4 |
-| Status | TBD (after Phase 3 validated) |
-| Created | 2026-11-05 |
+| Status | Ready to execute |
+| Patched by | Marketplace-Evolution-Roadmap review: confirms MCP/CLI distinction |
 | Depends On | None — can run in parallel with Phase 2-3 if desired, but must complete before any auto-mode execution agent |
+
+## Roadmap Alignment Notes
+
+The roadmap confirms the exact architecture we designed:
+- **GitHub MCP = preferred** (matches our primary implementation)
+- **GitHub CLI = fallback** (matches our gh-cli-fallback implementation)
+
+This is not optional — the roadmap explicitly states "The marketplace must never depend on a single implementation." Our abstraction layer approach satisfies this.
+
+### What to watch for during execution
+
+When building PHASE-04, ensure:
+1. The abstraction layer defines interfaces BEFORE implementations (what we have in GH-ABSTRACTION.md)
+2. Both MCP and CLI support the same four provider interfaces (Issue/Project/Repo/PR)
+3. Error messages are clear when gh CLI is not installed (we've seen exit code 1 issues with `gh auth login`)
+4. Rate limiting is handled at the abstraction layer, not per-agent
 
 ## Objective
 

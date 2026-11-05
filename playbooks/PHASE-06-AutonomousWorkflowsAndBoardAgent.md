@@ -5,9 +5,36 @@
 | Field | Value |
 |-------|-------|
 | Phase | 6 |
-| Status | TBD (after Phases 2-5 validated) |
-| Created | 2026-11-05 |
+| Status | Ready to execute |
+| Patched by | Marketplace-Evolution-Roadmap review: confirms workflow chains + adds SelfImprovement protocol |
 | Depends On | PHASE-02 through PHASE-05: all agent specs must exist before workflow orchestration can be defined |
+
+## Roadmap Alignment Notes
+
+The roadmap's Issue Lifecycle, Architecture, and Documentation Refactor workflows match our WF-002/003/004 exactly:
+
+| Roadmap Workflow | Our Workflow | Match |
+|-----------------|--------------|-------|
+| Triage → Architecture → Planning → Implementation → Review → Coverage → PR → Update | WF-002 IssueLifecycle | ✓ exact chain |
+| Requirements → Constraints → ADR Creation → Architecture Review → Plan | WF-003 ADRLifecycle | ✓ same stages |
+| Discovery → Coverage Mapping → Migration → Execution → Audit → Link Audit | WF-004 DocRefactor | ✓ same stages |
+
+### AGT-016-ProjectBoardAgent (unchanged, confirmed by roadmap)
+The roadmap confirms "Manage GitHub Projects / Update issue status / Track workflow progress" as a single agent concern. No changes needed to the spec we drafted.
+
+### Self-Improvement protocol (NEW — add during Phase 6 execution)
+The roadmap defines a distinct self-improvement loop that must be codified:
+
+```text
+Failure → Root Cause → Missing Asset? Missing Agent? Missing Workflow? Missing Validation? → Improve Marketplace → Document lessons learned
+```
+
+This maps to AGT-009-MarketplaceContributor's "extending conventions" capability. We need to add this as a formal workflow trigger — when any auto-mode agent encounters an unresolvable scenario, it MUST:
+1. Record the failure in `playbooks/LESSONS-{date}.md`
+2. Identify which asset/agent/workflow is missing
+3. Propose the change (using AGT-009 scaffolding)
+4. In manual mode: inform user with what happened + proposed fix
+5. In auto mode: create PR with the marketplace improvement (never silently self-modify)
 
 ## Objective
 
