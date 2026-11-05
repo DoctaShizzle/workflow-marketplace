@@ -35,7 +35,7 @@ workflow-marketplace/
 │   │   ├── AGT-004-IncrementalRefactorer.md   ← keep existing
 │   │   ├── AGT-005-DesignChunker.md           ← keep existing
 │   │   ├── AGT-006-RefiningGate.md            ← keep existing
-│   │   ├── AGT-007-WorkflowOrchestrator.md    ← keep existing
+│   │   ├── (removed � content merged into main-orchestrator/SKILL.md)
 │   │   ├── AGT-008-WebResearcher.md           ← keep existing
 │   │   ├── AGT-009-MarketplaceContributor.md  ← keep existing
 │   │   ├── AGT-010-IssueTriage.md            ← NEW (Phase 2)

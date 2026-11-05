@@ -19,8 +19,9 @@
         {
           "id": "SKILL-workflow-orchestrator",
           "type": "skill",
+          "name": "WorkflowOrchestrator",
           "packagePath": "main-orchestrator/SKILL.md",
-          "sourcePath": "orchestration/detectable-skills/SKILL-workflow-orchestrator.md",
+          "sourcePath": "plugin-local-llm-core/assets/main-orchestrator/SKILL.md",
           "usage": "hybrid",
           "installTo": ".agents/skills/",
           "howUsed": "Auto-detected as main entry point for any multi-step task. Handles mode switching (manual/auto), skill routing, and safety gates. Can also be invoked directly."
@@ -30,17 +31,17 @@
           "type": "agent",
           "name": "ChunkProcessor",
           "packagePath": "chunk-processor/AGT-001.agent.md",
-          "sourcePath": "orchestration/subagents/AGT-001-ChunkProcessor.md",
+          "sourcePath": "plugin-local-llm-core/assets/chunk-processor/AGT-001.agent.md",
           "usage": "orchestrated",
           "installTo": ".agents/",
-          "howUsed": "Used by AGT-002 and AGT-007 to split large tasks into bounded chunks. Never invoked directly."
+          "howUsed": "Used by the orchestrator to split large tasks into bounded chunks. Never invoked directly."
         },
         {
           "id": "AGT-002",
           "type": "agent",
           "name": "PhasedPlanner",
           "packagePath": "phased-planner/AGT-002.agent.md",
-          "sourcePath": "orchestration/subagents/AGT-002-PhasedPlanner.md",
+          "sourcePath": "plugin-local-llm-core/assets/phased-planner/AGT-002.agent.md",
           "usage": "hybrid",
           "installTo": ".agents/",
           "howUsed": "Auto-detected for multi-phase work. Can be invoked directly to plan complex projects."
@@ -50,17 +51,17 @@
           "type": "agent",
           "name": "ContextPreservation",
           "packagePath": "context-preservation/AGT-003.agent.md",
-          "sourcePath": "orchestration/subagents/AGT-003-ContextPreservation.md",
+          "sourcePath": "plugin-local-llm-core/assets/context-preservation/AGT-003.agent.md",
           "usage": "orchestrated",
           "installTo": ".agents/",
-          "howUsed": "Used by AGT-002 and AGT-007 during phased execution. Manages checkpoint files between phases."
+          "howUsed": "Used by the orchestrator and AGT-014 during phased execution. Manages checkpoint files between phases."
         },
         {
           "id": "AGT-004",
           "type": "agent",
           "name": "IncrementalRefactorer",
           "packagePath": "incremental-refactorer/AGT-004.agent.md",
-          "sourcePath": "orchestration/subagents/AGT-004-IncrementalRefactorer.md",
+          "sourcePath": "plugin-local-llm-core/assets/incremental-refactorer/AGT-004.agent.md",
           "usage": "hybrid",
           "installTo": ".agents/",
           "howUsed": "Auto-detected when safe refactoring is needed. Can be invoked directly for multi-file refactors."
@@ -70,7 +71,7 @@
           "type": "agent",
           "name": "DesignChunker",
           "packagePath": "design-chunker/AGT-005.agent.md",
-          "sourcePath": "orchestration/subagents/AGT-005-DesignChunker.md",
+          "sourcePath": "plugin-local-llm-core/assets/design-chunker/AGT-005.agent.md",
           "usage": "orchestrated",
           "installTo": ".agents/",
           "howUsed": "Used by AGT-011 to split large design docs into bounded chunks. Never invoked directly."
@@ -80,20 +81,10 @@
           "type": "agent",
           "name": "RefiningGate",
           "packagePath": "refining-gate/AGT-006.agent.md",
-          "sourcePath": "orchestration/subagents/AGT-006-RefiningGate.md",
+          "sourcePath": "plugin-local-llm-core/assets/refining-gate/AGT-006.agent.md",
           "usage": "orchestrated",
           "installTo": ".agents/",
-          "howUsed": "Validation gate used by AGT-007 and AGT-014 before coding phase. Never invoked directly."
-        },
-        {
-          "id": "AGT-007",
-          "type": "agent",
-          "name": "WorkflowOrchestrator",
-          "packagePath": "workflow-orchestrator/AGT-007.agent.md",
-          "sourcePath": "orchestration/subagents/AGT-007-WorkflowOrchestrator.md",
-          "usage": "hybrid",
-          "installTo": ".agents/",
-          "howUsed": "Core orchestrator logic, runs silently in background. Can be invoked directly for complex coordination scenarios."
+          "howUsed": "Validation gate used by the orchestrator and AGT-014 before coding phase. Never invoked directly."
         },
         {
           "id": "AGT-009",
@@ -110,7 +101,7 @@
           "type": "knowledge-pack",
           "name": "LocalLLMConstraints",
           "packagePath": "knowledge-packs/KP-001.md",
-          "sourcePath": "constraints/KP-001-LocalLLMConstraints.md",
+          "sourcePath": "plugin-local-llm-core/assets/knowledge-packs/KP-001.md",
           "usage": "hybrid",
           "installTo": ".agents/knowledge-packs/",
           "howUsed": "Auto-loaded as context for any local LLM work. Referenced directly when you need constraint guidance."
@@ -120,7 +111,7 @@
           "type": "knowledge-pack",
           "name": "SafeRefactoringPatterns",
           "packagePath": "knowledge-packs/KP-002.md",
-          "sourcePath": "constraints/KP-002-SafeRefactoringPatterns.md",
+          "sourcePath": "plugin-local-llm-core/assets/knowledge-packs/KP-002.md",
           "usage": "orchestrated",
           "installTo": ".agents/knowledge-packs/",
           "howUsed": "Referenced by AGT-004 during refactoring operations. Never invoked directly."
@@ -130,7 +121,7 @@
           "type": "skill",
           "name": "ChunkingStrategy",
           "packagePath": "skills/SKL-001-Skill.md",
-          "sourcePath": "practices/SKL-001-ChunkingStrategy.md",
+          "sourcePath": "plugin-local-llm-core/assets/skills/SKL-001-Skill.md",
           "usage": "hybrid",
           "installTo": ".agents/skills/",
           "howUsed": "Auto-detected when chunking patterns are needed. Referenced directly for specific techniques."
@@ -140,7 +131,7 @@
           "type": "skill",
           "name": "CheckpointPattern",
           "packagePath": "skills/SKL-002-Skill.md",
-          "sourcePath": "practices/SKL-002-CheckpointPattern.md",
+          "sourcePath": "plugin-local-llm-core/assets/skills/SKL-002-Skill.md",
           "usage": "hybrid",
           "installTo": ".agents/skills/",
           "howUsed": "Auto-detected when checkpoint patterns are needed. Referenced directly."
@@ -150,7 +141,7 @@
           "type": "skill",
           "name": "BoundedContext",
           "packagePath": "skills/SKL-003-Skill.md",
-          "sourcePath": "practices/SKL-003-BoundedContext.md",
+          "sourcePath": "plugin-local-llm-core/assets/skills/SKL-003-Skill.md",
           "usage": "hybrid",
           "installTo": ".agents/skills/",
           "howUsed": "Auto-detected when bounded context patterns are needed. Referenced directly."
@@ -160,7 +151,7 @@
           "type": "skill",
           "name": "DiffBasedEdit",
           "packagePath": "skills/SKL-004-Skill.md",
-          "sourcePath": "practices/SKL-004-DiffBasedEdit.md",
+          "sourcePath": "plugin-local-llm-core/assets/skills/SKL-004-Skill.md",
           "usage": "hybrid",
           "installTo": ".agents/skills/",
           "howUsed": "Auto-detected when diff-based edits are needed. Referenced directly."
@@ -170,7 +161,7 @@
           "type": "workflow",
           "name": "DesignToCode",
           "packagePath": "workflows/WF-001-Skill.md",
-          "sourcePath": "constraints/WF-001-DesignToCode.md",
+          "sourcePath": "plugin-local-llm-core/assets/workflows/WF-001-Skill.md",
           "usage": "hybrid",
           "installTo": ".agents/workflows/",
           "howUsed": "Auto-detected when design-to-code work is needed. Can be invoked directly as a workflow guide."
@@ -316,7 +307,7 @@
           "type": "checklist",
           "name": "AutonomySafetyChecklist",
           "packagePath": "checklists/CHK-010.md",
-          "sourcePath": "orchestration/checklists/CHK-010-AutonomySafetyChecklist.md",
+          "sourcePath": "plugin-safety-gates/assets/checklists/CHK-010.md",
           "usage": "orchestrated",
           "installTo": ".agents/checklists/",
           "howUsed": "Auto-loaded by all auto-mode agents before execution. Silent pre-check, not an action."

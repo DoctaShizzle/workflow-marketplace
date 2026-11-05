@@ -28,7 +28,7 @@
       "sourcePath": "chunk-processor/AGT-001.agent.md",
       "usage": "orchestrated",
       "installTo": ".agents/",
-      "howUsed": "Used by AGT-002 and AGT-007 to split large tasks into bounded chunks. Never invoked directly."
+      "howUsed": "Used by the orchestrator and AGT-002 to split large tasks into bounded chunks. Never invoked directly."
     },
     {
       "id": "AGT-002",
@@ -48,7 +48,7 @@
       "sourcePath": "context-preservation/AGT-003.agent.md",
       "usage": "orchestrated",
       "installTo": ".agents/",
-      "howUsed": "Used by AGT-002 and AGT-007 during phased execution. Manages checkpoint files between phases."
+      "howUsed": "Used by the orchestrator and AGT-002 during phased execution. Manages checkpoint files between phases."
     },
     {
       "id": "AGT-004",
@@ -78,17 +78,7 @@
       "sourcePath": "refining-gate/AGT-006.agent.md",
       "usage": "orchestrated",
       "installTo": ".agents/",
-      "howUsed": "Validation gate used by AGT-007 and AGT-014 before coding phase. Never invoked directly."
-    },
-    {
-      "id": "AGT-007",
-      "type": "agent",
-      "name": "WorkflowOrchestrator",
-      "packagePath": "workflow-orchestrator/AGT-007.agent.md",
-      "sourcePath": "workflow-orchestrator/AGT-007.agent.md",
-      "usage": "hybrid",
-      "installTo": ".agents/",
-      "howUsed": "Core orchestrator logic, runs silently in background. Can be invoked directly for complex coordination scenarios."
+      "howUsed": "Validation gate used by the orchestrator and AGT-014 before coding phase. Never invoked directly."
     },
     {
       "id": "AGT-009",
@@ -105,7 +95,7 @@
       "type": "knowledge-pack",
       "name": "LocalLLMConstraints",
       "packagePath": "knowledge-packs/KP-001.md",
-      "sourcePath": "constraints/KP-001-LocalLLMConstraints.md",
+      "sourcePath": "knowledge-packs/KP-001.md",
       "usage": "hybrid",
       "installTo": ".agents/knowledge-packs/",
       "howUsed": "Auto-loaded as context for any local LLM work. Referenced directly when you need constraint guidance."
@@ -115,7 +105,7 @@
       "type": "knowledge-pack",
       "name": "SafeRefactoringPatterns",
       "packagePath": "knowledge-packs/KP-002.md",
-      "sourcePath": "constraints/KP-002-SafeRefactoringPatterns.md",
+      "sourcePath": "knowledge-packs/KP-002.md",
       "usage": "orchestrated",
       "installTo": ".agents/knowledge-packs/",
       "howUsed": "Referenced by AGT-004 during refactoring operations. Never invoked directly."
@@ -125,7 +115,7 @@
       "type": "skill",
       "name": "ChunkingStrategy",
       "packagePath": "skills/SKL-001-Skill.md",
-      "sourcePath": "practices/SKL-001-ChunkingStrategy.md",
+      "sourcePath": "skills/SKL-001-Skill.md",
       "usage": "hybrid",
       "installTo": ".agents/skills/",
       "howUsed": "Auto-detected when chunking patterns are needed. Referenced directly for specific techniques."
@@ -135,7 +125,7 @@
       "type": "skill",
       "name": "CheckpointPattern",
       "packagePath": "skills/SKL-002-Skill.md",
-      "sourcePath": "practices/SKL-002-CheckpointPattern.md",
+      "sourcePath": "skills/SKL-002-Skill.md",
       "usage": "hybrid",
       "installTo": ".agents/skills/",
       "howUsed": "Auto-detected when checkpoint patterns are needed. Referenced directly."
@@ -145,7 +135,7 @@
       "type": "skill",
       "name": "BoundedContext",
       "packagePath": "skills/SKL-003-Skill.md",
-      "sourcePath": "practices/SKL-003-BoundedContext.md",
+      "sourcePath": "skills/SKL-003-Skill.md",
       "usage": "hybrid",
       "installTo": ".agents/skills/",
       "howUsed": "Auto-detected when bounded context patterns are needed. Referenced directly."
@@ -155,7 +145,7 @@
       "type": "skill",
       "name": "DiffBasedEdit",
       "packagePath": "skills/SKL-004-Skill.md",
-      "sourcePath": "practices/SKL-004-DiffBasedEdit.md",
+      "sourcePath": "skills/SKL-004-Skill.md",
       "usage": "hybrid",
       "installTo": ".agents/skills/",
       "howUsed": "Auto-detected when diff-based edits are needed. Referenced directly."
@@ -165,7 +155,7 @@
       "type": "workflow",
       "name": "DesignToCode",
       "packagePath": "workflows/WF-001-Skill.md",
-      "sourcePath": "constraints/WF-001-DesignToCode.md",
+      "sourcePath": "workflows/WF-001-Skill.md",
       "usage": "hybrid",
       "installTo": ".agents/workflows/",
       "howUsed": "Auto-detected when design-to-code work is needed. Can be invoked directly as a workflow guide."

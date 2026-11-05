@@ -1,4 +1,4 @@
-# Skill: WorkflowOrchestrator
+﻿# Skill: WorkflowOrchestrator
 
 **A local-LLM-friendly orchestrator skill that handles design, research, and development workflows within bounded context windows.**
 
@@ -317,4 +317,111 @@ When any agent encounters an unresolvable scenario in auto mode:
 3. Create proposed improvement using AGT-009 scaffolding
 4. In manual mode: inform user what happened + proposed fix
 5. In auto mode: create PR with the marketplace improvement (never silently self-modify)
+
+---
+
+## Internal Implementation Details
+
+This section documents the internal implementation of the orchestrator. Users do not need to reference it directly — the skill above handles all public-facing behavior.
+
+### Metadata
+
+| Field | Value |
+|-------|-------|
+| Origin | Merged from old AGT-007 agent spec (now deleted) |
+
+This section documents how the orchestrator works internally: intent classification, marketplace search, and execution planning.
+
+### Trigger Conditions
+
+**ALWAYS runs first, on every request.** No conditions needed — it is the default entry point.
+
+### Internal Workflow
+
+```
+PHASE 1 - INTENT ANALYSIS (uses KP-001)
+1. Parse user request for:
+   - Task type (design, code, research, refactor, review, plan)
+   - Scope size (small/medium/large — based on expected file count)
+   - Implicit requirements (common patterns from user history)
+2. Classify intent into a workflow category
+
+PHASE 2 - MARKETPLACE SEARCH
+3. Read catalog.json to get current agent/skill/workflow inventory
+4. Score each agent against the request:
+   - Relevance: how well does this agent match the intent?
+   - Availability: is this agent already defined?
+5. Rank by relevance, top matches identified
+
+PHASE 3 - DEPENDENCY RESOLUTION
+6. Build dependency graph between matched agents
+7. Determine execution order (respecting dependencies)
+8. Identify mandatory safety agents (ChunkProcessor, ContextPreservation)
+
+PHASE 4 - PLAN GENERATION
+9. Generate structured execution plan
+10. Select appropriate workflow template from workflows/
+11. Design checkpoint placement for the plan
+12. Estimate expected output and artifacts
+
+PHASE 5 - RETURN TO USER
+13. Present: intent, agents chained, workflow used, expected output
+14. Ask user to confirm or adjust (optional)
+15. Execute plan or wait for confirmation
+```
+
+### Inputs
+
+```yaml
+request:
+  natural_language: string       # User's exact words
+  known_context:                 # Optional prior state
+    session_state: object
+    active_checkpoints: [string]
+    recent_decisions: [object]
+  workspace_path: string         # Current working directory
+```
+
+### Outputs
+
+```yaml
+execution_plan:
+  intent_classified: string      # e.g., "architecture_design"
+  workflow_selected: string      # e.g., "WF-001-DesignToCode"
+  agents_chained:                # Auto-selected sub-agents
+    - id: string                 # e.g., "AGT-005"
+      name: string               # e.g., "DesignChunker"
+      order: int                 # Execution order
+      reason: string             # Why this agent was selected
+  checkpoints:                    # Where state will be saved
+    - phase: string
+      location: string           # File path for checkpoint
+  expected_artifacts: [string]   # What files/outputs to expect
+  estimated_complexity: enum     # low | medium | high
+  safety_measures: [string]      # Constraints applied
+```
+
+### Marketplace Search Algorithm
+
+```
+1. Load catalog.json agent inventory
+2. For each agent in inventory:
+   a. Match against request intent keywords
+   b. Score relevance (0-10) based on:
+      - Purpose alignment with task type
+      - Trigger conditions match
+      - Known constraints from user's context
+3. Return top 5 matching agents
+4. Mandatory inclusions:
+   - ChunkProcessor always included for medium+ scope
+   - ContextPreservation always included for multi-phase work
+```
+
+### Quality Metrics
+
+- Correct intent classified every time (>95% accuracy)
+- All mandatory safety agents included for appropriate scope
+- No circular agent dependencies in chain
+- At least one checkpoint for plans >3 agents
+- User can verify the plan before execution starts
 
