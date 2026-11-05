@@ -95,8 +95,24 @@ When MarketplaceContributor creates or modifies any asset, it MUST update ALL of
 |------|---------------|------|
 | `plugin.json` (target plugin) | Add/remove file paths in correct `contributes` array **AND bump version** (required for VS Code detection) | Every change |
 | `README.md` (target plugin) | Assets inventory table, status column | Every structural change |
+| `marketplace.json` | Update plugin entry version; add `readme` field if missing | Every plugin creation or version change |
 
 **CRITICAL:** A stale or un-versioned `plugin.json` breaks the marketplace discovery flow for VS Code and future MarketplaceContributor sessions. Always update both files together — check, create/modify, then verify. Version bumps are **mandatory**, not optional.
+
+### `readme` Field Requirement
+
+When creating or updating plugin entries in `marketplace.json`, **always include a `readme` field**:
+
+```json
+{
+  "name": "plugin-name@publisher",
+  "version": "0.1.0",
+  "path": "plugins/plugin-name",
+  "readme": "README.md"
+}
+```
+
+The `readme` field tells VS Code which file to display when browsing or viewing the plugin's details in the marketplace UI. Without it, VS Code cannot find the plugin's README and will fall back to the repository root README (or show nothing). Use `"README.md"` to point to the plugin root's README file.
 
 ### Version Bumping Rules (MarketplaceContributor only)
 

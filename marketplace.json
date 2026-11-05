@@ -9,17 +9,20 @@
     {
       "name": "local-llm-core@workflow-marketplace",
       "version": "0.3.0",
-      "path": "plugins/plugin-local-llm-core"
+      "path": "plugins/plugin-local-llm-core",
+      "readme": "README.md"
     },
     {
       "name": "asset-builder@workflow-marketplace",
       "version": "0.1.0",
-      "path": "plugins/plugin-asset-builder"
+      "path": "plugins/plugin-asset-builder",
+      "readme": "README.md"
     },
     {
       "name": "safety-gates@workflow-marketplace",
       "version": "0.1.0",
-      "path": "plugins/plugin-safety-gates"
+      "path": "plugins/plugin-safety-gates",
+      "readme": "README.md"
     }
   ]
 }
