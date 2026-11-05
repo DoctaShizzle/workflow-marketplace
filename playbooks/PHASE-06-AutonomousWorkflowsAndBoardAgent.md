@@ -29,10 +29,10 @@ The roadmap defines a distinct self-improvement loop that must be codified:
 Failure → Root Cause → Missing Asset? Missing Agent? Missing Workflow? Missing Validation? → Improve Marketplace → Document lessons learned
 ```
 
-This maps to AGT-009-MarketplaceContributor's "extending conventions" capability. We need to add this as a formal workflow trigger — when any auto-mode agent encounters an unresolvable scenario, it MUST:
+This maps to marketplace-contributor-MarketplaceContributor's "extending conventions" capability. We need to add this as a formal workflow trigger — when any auto-mode agent encounters an unresolvable scenario, it MUST:
 1. Record the failure in `playbooks/LESSONS-{date}.md`
 2. Identify which asset/agent/workflow is missing
-3. Propose the change (using AGT-009 scaffolding)
+3. Propose the change (using marketplace-contributor scaffolding)
 4. In manual mode: inform user with what happened + proposed fix
 5. In auto mode: create PR with the marketplace improvement (never silently self-modify)
 
@@ -144,7 +144,7 @@ Activates marketplace hooks in any repository so it can receive agent-driven wor
 
 | Step | Agent | Input | Output |
 |------|-------|-------|--------|
-| 1 | AGT-009-MarketplaceContributor | Target repo path | .marketplace-hooks.md + activation config |
+| 1 | marketplace-contributor | Target repo path | .marketplace-hooks.md + activation config |
 | 2 | AGT-016-ProjectBoardAgent | GH integration link | Project board sync if board exists |
 
 ## Output Artifacts (in target repo root)
@@ -195,5 +195,5 @@ Add WF-002 through WF-005 workflow entries and AGT-016 agent entry with id, type
 
 - These workflows are most valuable when agents have been validated individually first
 - AGT-016 (ProjectBoardAgent) is the simplest to build first — reads + reports board status
-- WF-005 (RepoOnboarding) can be built independently using AGT-009's existing scaffold capability
+- WF-005 (RepoOnboarding) can be built independently using marketplace-contributor's existing scaffold capability
 - Consider adding a "confidence" scale to auto-mode: none, review-only, delegated-approve, full-autonomy-with-checks

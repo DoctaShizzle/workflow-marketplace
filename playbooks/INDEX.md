@@ -48,4 +48,4 @@ PHASE 1 ────────────────────────
 - Each playbook is self-contained: objectives, prerequisites, artifacts, acceptance criteria, notes
 - Execute phases sequentially — validate each before starting the next
 - Phases 2-4 can run in parallel after Phase 1 since they don't depend on each other
-- AGT-009-MarketplaceContributor can read and execute any playbook file
+- marketplace-contributor can read and execute any playbook file

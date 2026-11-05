@@ -46,8 +46,6 @@ Once you can see the command, continue with the installation methods below.
 
 **5. Click "Install" on any plugin** to install it into your workspace
 
-> The marketplace reads the `catalog.json` from this repository and dynamically lists all available plugins with their descriptions, dependencies, and status (ready/draft).
-
 **6. Verify installation:**
    - Open a new Copilot Chat session
    - Ask "what agents do you have?" — installed agents should appear in the list

@@ -154,7 +154,7 @@ What did we decide to do? Clear, unambiguous statement.
 - [ ] Task 1
 - [ ] Task 2
 
-**Created by:** AGT-011-Architect | AGT-009 or human  
+**Created by:** AGT-011-Architect | marketplace-contributor or human  
 **Approved by:** {human|AGT-014-Reviewer} on YYYY-MM-DD  
 ```
 

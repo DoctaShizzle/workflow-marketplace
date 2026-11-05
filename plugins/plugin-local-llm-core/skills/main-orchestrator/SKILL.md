@@ -386,9 +386,9 @@ When auto mode is enabled, the orchestrator delegates to marketplace agents that
 | Method | Agent | Role |
 |--------|-------|------|
 | DesignToCode | AGT-011-Architect | Creates ADRs and design docs in feature branches |
-| PhasedPlanner | AGT-012-Planner | Generates implementation plans with branch strategies |
-| ChunkProcessor | AGT-013-Implementer | Executes code changes via gh CLI/MCP, one chunk at a time |
-| RefiningGate | AGT-014-Reviewer | Checks PR diffs against approved design specs |
+| PhasedPlanner | phased-planner | Generates implementation plans with branch strategies |
+| ChunkProcessor | chunk-processor | Executes code changes via gh CLI/MCP, one chunk at a time |
+| RefiningGate | refining-gate | Checks PR diffs against approved design specs |
 | CoverageAgent | AGT-015-Coverage | Traces requirements to implementation artifacts |
 | ConsistencyAuditor | AGT-018-Auditor | Detects contradictions and duplication across workspace files |
 | MemoryLibrarian | (shared) | Converts session context into persistent assets (ADRs, coverage reports, decision logs) |

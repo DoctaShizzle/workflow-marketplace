@@ -4,7 +4,6 @@
 
 | Field | Value |
 |-------|-------|
-| ID | AGT-009 |
 | Category | Marketplace Operations |
 | Complexity | High |
 | Status | Draft |
@@ -71,7 +70,7 @@ All artifact schemas are defined authoritatively in `ASSETS-SPECIFICATIONS.md`. 
 | Agent Spec | `{functional-name}.agent.md` (kebab-case) | Plugin's `agents/` |
 | Skill | `SKILL.md` | `skills/<name>/SKILL.md` |
 
-> ⚠️ **Agent frontmatter ID stays numeric** (e.g. `id: AGT-001`) for catalog.json identity. **Filename uses kebab-case functional name**.
+> ⚠️ **Filename uses kebab-case functional name** (e.g., `chunk-processor.agent.md`).
 
 ### Repo Hook (.instructions.md, .agent.md, etc.) — goes in TARGET WORKSPACE root
 **Required fields:** Clear scope of which marketplace conventions to activate, any overrides

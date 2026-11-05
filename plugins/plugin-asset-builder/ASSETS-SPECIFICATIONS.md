@@ -131,7 +131,6 @@ description: "Required. What this agent does and when to use it."    # For picke
 usage: hybrid | direct | orchestrated                                # Required: how the agent is invoked
 status: draft | ready                                                # Required: readiness state
 created: YYYY-MM-DD                                                  # Required: creation date
-id: AGT-NNN                                                          # Internal tracking ID
 name: "Agent Name"                                                   # Optional, defaults to filename
 tools: [search, web, read]                                           # Optional: tool aliases or MCP references
 model: "Claude Sonnet 4"                                             # Optional: model name or array for fallback
@@ -241,7 +240,6 @@ description: "One-line purpose visible in agent picker."
 usage: hybrid | direct | orchestrated
 status: draft | ready
 created: YYYY-MM-DD
-id: AGT-NNN
 ---
 
 # {Functional Name}
@@ -250,7 +248,6 @@ id: AGT-NNN
 
 | Field | Value |
 |-------|-------|
-| ID | AGT-NNN |
 | Category | Task Decomposition\|Planning\|etc. |
 | Status | draft | ready |
 
