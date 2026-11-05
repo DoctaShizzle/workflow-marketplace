@@ -1,0 +1,162 @@
+# Playbook: PHASE-06-AutonomousWorkflowsAndBoardAgent
+
+## Metadata
+
+| Field | Value |
+|-------|-------|
+| Phase | 6 |
+| Status | TBD (after Phases 2-5 validated) |
+| Created | 2026-11-05 |
+| Depends On | PHASE-02 through PHASE-05: all agent specs must exist before workflow orchestration can be defined |
+
+## Objective
+
+Define reusable workflows that chain agents together, and create AGT-016 (ProjectBoardAgent) for GitHub Projects board management. This is where individual agents become an "engineering organization" that processes issues end-to-end.
+
+## Prerequisites
+
+- PHASE-04 validated: GH integration layer fully working
+- All agent specs from Phases 2-5 exist and tested in manual mode first
+- CHK-010-AutonomySafetyChecklist exists (from Phase 1)
+
+## Artifacts to Create/Modify
+
+### 1. WF-002-IssueLifecycle Workflow (`orchestration/workflows/WF-002-IssueLifecycle.md`)
+
+```markdown
+# Workflow: Issue Lifecycle (Auto-Mode Pipeline)
+
+End-to-end pipeline for processing GitHub issues in auto mode.
+
+## Trigger Conditions
+- Auto mode activated with linked GitHub repo
+- Issue triaged by AGT-010 and approved for auto execution
+
+## Agent Chain
+
+| Step | Agent | Input | Output | Gate Before Next |
+|------|-------|-------|--------|------------------|
+| 1 | AGT-010-Triage | GitHub issue | Triage form | Complexity ≤ medium OR user approves high-complexity triage |
+| 2 | AGT-011-Architect | Triage form | Design doc + ADR(s) | CHK-010 safety check passes; if auto mode and confidence ≥ threshold, proceed |
+| 3 | AGT-012-Planner | Design docs | Implementation plan + branch strategy | Same design scope? Yes → continue |
+| 4 | AGT-013-Implementer | Implementation plan | Code in feature branch + PR | CHK-010 before every file write; re-chunk if needed |
+| 5 | AGT-014-Reviewer | PR diff + design doc | Review report (pass/fail) | All review checks pass OR reviewer approved with known issues documented |
+| 6 | AGT-015-Coverage | Original requirements + PR diff | Coverage report | No unaddressed requirement gaps OR user acknowledged gaps |
+| 7 | GH Integration | All artifacts | Created PR + updated issue status | CHK-010 passes before any GitHub operation |
+
+## Manual Mode Equivalent
+Same agent chain, but each step outputs to workspace MD files. You review and approve between steps before manually copying work into the repo.
+
+## Safety Gates
+- No auto-merge under any circumstances
+- All changes go through PRs (never direct commits to protected branches)
+- CHK-010 loaded before step 4+ (first execution agent action)
+- If agent encounters unexpected state at ANY step → stop and report to user, do not guess
+```
+
+### 2. WF-003-ADRLifecycle Workflow (`orchestration/workflows/WF-003-ADRLifecycle.md`)
+
+```markdown
+# Workflow: Architecture Decision Record Lifecycle
+
+For when a design decision needs formal documentation and approval.
+
+## Agent Chain
+
+| Step | Agent | Input | Output |
+|------|-------|-------|--------|
+| 1 | AGT-011-Architect | Problem statement / triage form | ADR draft (TPL format) |
+| 2 | AGT-014-Reviewer | ADR draft | Review comments on decision quality |
+| 3 | AGT-011-Architect | Review comments | Revised ADR (if needed) |
+| 4 | GH Integration | Approved ADR | Commit to repo, update project board if linked |
+
+## Safety Gates
+- ADR status must be "proposed" until human approves
+- No automatic status changes — humans set status to accepted/deferred/rejected
+```
+
+### 3. WF-004-DocRefactor Workflow (`orchestration/workflows/WF-004-DocRefactor.md`)
+
+```markdown
+# Workflow: Documentation Refactoring Pipeline
+
+For when documentation needs review, expansion, or restructuring.
+
+## Agent Chain
+
+| Step | Agent | Input | Output |
+|------|-------|-------|--------|
+| 1 | AGT-015-Coverage | Target docs + requirements/ADR docs | Coverage gap analysis |
+| 2 | AGT-013-Implementer | Gap analysis | Documentation updates in feature branch |
+| 3 | AGT-014-Reviewer | Updated docs vs standards | Review report |
+
+## Manual Mode Equivalent
+CoverageAgent produces gap list. You write documentation changes manually or review AGT-013's draft diffs.
+```
+
+### 4. WF-005-RepoOnboarding Workflow (`orchestration/workflows/WF-005-RepoOnboarding.md`)
+
+```markdown
+# Workflow: Marketplace Repository Onboarding
+
+Activates marketplace hooks in any repository so it can receive agent-driven work.
+
+## Trigger Conditions
+- User wants to link a repo to the marketplace (manual or auto mode)
+- User says "activate marketplace on this repo" / "enable marketplace hooks"
+
+## Agent Chain
+
+| Step | Agent | Input | Output |
+|------|-------|-------|--------|
+| 1 | AGT-009-MarketplaceContributor | Target repo path | .marketplace-hooks.md + activation config |
+| 2 | AGT-016-ProjectBoardAgent | GH integration link | Project board sync if board exists |
+
+## Output Artifacts (in target repo root)
+- `.marketplace-hooks.md` — declares which marketplace capabilities are active
+- `.agent.md` — auto-mode behavior declarations for this workspace
+```
+
+### 5. AGT-016-ProjectBoardAgent Spec (`orchestration/subagents/AGT-016-ProjectBoardAgent.md`)
+
+```markdown
+## Purpose
+Maintains GitHub Projects board awareness and synchronization with marketplace workflow state.
+
+## Dual Mode Behavior
+
+### Manual Mode
+- Reads project board via GH integration layer
+- Reports status of marketplace items vs board cards in chat
+- User manually updates board or approves AGT-016's suggested updates
+
+### Auto Mode
+- Syncs workflow artifact status to board cards (issues marked "in review" when PR created, etc.)
+- NEVER creates or deletes board items without user confirmation
+- Card moves are logged and reportable but not auto-executed in manual mode
+
+## Safety Rules
+- NEVER create/delete project board columns or workflows — only move cards within existing structure
+- Board sync is read-first: AGT-016 reads state before any write operation
+- Conflicts between marketplace state and board state must be reported to user, never resolved silently
+```
+
+### 6. Update MARKETPLACE.md
+
+Add Workflows section and new agents (AGT-013 through AGT-016).
+
+## Acceptance Criteria
+
+- [ ] WF-002 through WF-005 defined with clear agent chains
+- [ ] Each workflow declares its gate conditions between phases
+- [ ] AGT-016 spec defines board sync behavior in both modes
+- [ ] All workflows reference CHK-010 for safety gates
+- [ ] Manual mode equivalents documented for each workflow
+- [ ] No auto-merge, no silent state resolution
+
+## Notes for Future Phases
+
+- These workflows are most valuable when agents have been validated individually first
+- AGT-016 (ProjectBoardAgent) is the simplest to build first — reads + reports board status
+- WF-005 (RepoOnboarding) can be built independently using AGT-009's existing scaffold capability
+- Consider adding a "confidence" scale to auto-mode: none, review-only, delegated-approve, full-autonomy-with-checks

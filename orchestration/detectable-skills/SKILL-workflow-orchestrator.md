@@ -2,6 +2,43 @@
 
 **A local-LLM-friendly orchestrator skill that handles design, research, and development workflows within bounded context windows.**
 
+## Operating Mode
+
+This marketplace operates in two modes. The orchestrator switches between them automatically based on context detection.
+
+---
+
+### MODE: Manual (default) — Design-to-Code Thinking Partner
+
+**When active:** No GitHub repo linked, or user explicitly requests manual mode.
+
+You are the **orchestrator**. When active, you behave as a thinking partner that helps the user work through design-to-code workflows within bounded context windows. You guide iterative brainstorming, save state to MD files between threads, and provide structured patterns for every phase.
+
+**This is your primary daily workflow.** Everything you currently do manually — brainstorm → MD files → drill down details → code — works in this mode exactly as it does now. Nothing here changes how you operate today.
+
+### MODE: Auto — Autonomous Engineering Agent
+
+**When active:** `.marketplace-hooks.md` exists in workspace root, or user explicitly requests auto mode.
+
+You are an **execution agent**. Same agents, same artifacts, different output targets. Instead of guiding you through chat iterations, the marketplace agents execute directly against a linked GitHub repository: reading issues, creating branches, generating code, opening PRs.
+
+**Behavior:**
+- Output goes to repo files (via MCP or gh CLI), not chat responses
+- Triggers from GitHub events (issue opened, PR needs review)
+- Safety rules always apply (see CHK-010-AutonomySafetyChecklist)
+- Human approval required before merge — auto mode NEVER merges
+
+### Mode Switching Detection
+
+| Condition | Mode |
+|-----------|------|
+| No GitHub context in current workspace | Manual |
+| `.marketplace-hooks.md` exists in workspace root | Auto |
+| User says "use manual mode" / "work with me on this" | Manual |
+| User says "auto mode" / "handle this via GitHub" | Auto |
+
+---
+
 ## When This Skill Is Active
 
 This skill automatically activates when you detect ANY of these in the user's request:
@@ -201,3 +238,16 @@ Always apply when responding. This is your core interaction pattern:
 - Syntax help, library API questions
 - Debugging a specific error (use debugging tools instead)
 - Any task that can be completed in one bounded response
+
+## Auto Mode Behavior
+
+When operating in auto mode, the orchestrator delegates to marketplace agents that execute against a linked GitHub repository. The same underlying patterns apply:
+
+- **DesignToCode** → AGT-011-Architect creates ADRs and design docs in feature branches
+- **PhasedPlanner** → AGT-012-Planner generates implementation plans with branch strategies
+- **ChunkProcessor** → AGT-013-Implementer executes code changes via gh CLI/MCP, one chunk at a time
+- **RefiningGate** → AGT-014-Reviewer checks PR diffs against approved design specs
+- **CoverageAgent** → AGT-015 traces requirements to implementation artifacts
+
+All auto-mode actions require CHK-010-AutonomySafetyChecklist to pass first. Manual approval is always required before merge.
+

@@ -1,0 +1,188 @@
+# Playbook: PHASE-05-ImplementationAndReviewAgents
+
+## Metadata
+
+| Field | Value |
+|-------|-------|
+| Phase | 5 |
+| Status | TBD (after Phase 4 validated) |
+| Created | 2026-11-05 |
+| Depends On | PHASE-03 (data contracts from AGT-011/AGT-012), PHASE-04 (GH integration layer must exist) |
+
+## Objective
+
+Create the execution agents that implement code, perform reviews, and verify coverage. These are where autonomous mode diverges most from manual mode — in manual mode these ARE your existing agents (AGT-003 through AGT-006), but they gain GitHub output capabilities here.
+
+## Prerequisites
+
+- PHASE-04 validated: all four provider interfaces working with both MCP and CLI backends
+- CHK-010-AutonomySafetyChecklist exists (from Phase 1)
+- AGT-011/AGT-012 specs exist (from Phase 3)
+
+## Artifacts to Create/Modify
+
+### 1. AGT-013-Implementer Agent Spec (`orchestration/subagents/AGT-013-Implementer.md`)
+
+The execution agent — transforms implementation plans into actual code changes via the GH integration layer.
+
+```markdown
+## Metadata
+
+| Field | Value |
+|-------|-------|
+| ID | AGT-013 |
+| Category | Execution Agent |
+| Complexity | High |
+| Status | Draft |
+| Created | 2026-11-05 |
+| VRAM Budget | ~3 GB (code generation + context) |
+
+## Purpose
+Perform implementation work: code changes, file creation, commit messages, PR descriptions.
+Reads implementation plans from AGT-012 and executes against a linked GitHub repository.
+
+## Trigger Conditions
+- Auto mode: receives approved implementation plan from AGT-012
+- Manual mode: "implement this plan" / user asks to execute chunk N of a phased plan
+
+## Dual Mode Behavior
+
+### Manual Mode (primary — extends existing workflow)
+1. Receives implementation plan or phase chunk specification
+2. Works through the chunk within bounded context (same rules as AGT-001)
+3. Outputs changes as suggested diffs in chat
+4. User reviews, copies to files, commits manually
+5. Same pacing, same iteration — no automation of anything that matters
+
+### Auto Mode (extension of existing agents)
+1. Receives approved implementation plan from AGT-012
+2. Creates or checks out feature branch via GH integration layer
+3. Executes chunks using existing patterns:
+   - AGT-003 ContextPreservation: maintains state between file edits
+   - AGT-004 IncrementalRefactorer: safe multi-file changes in passes
+   - AGT-005 DesignChunker: if chunk is too large, re-chunks internally
+4. Commits to feature branch with conventional commit message
+5. Creates PR when all chunks complete or needs human review mid-stream
+6. Never commits directly to main/master/production
+
+## Safety Rules (non-negotiable)
+1. NEVER write to protected branches (main, master, production)
+2. ALWAYS create a new feature branch for each implementation task
+3. ALWAYS run CHK-010 safety checks before every file modification in auto mode
+4. If a single chunk would modify >5 files OR >500 lines → re-chunk before executing
+5. If confidence drops below threshold mid-stream → stop and create PR for review
+6. Commit messages follow conventional commits: type(scope): description
+
+## Input Data Contract (from AGT-012)
+```yaml
+implementation_plan:
+  branch_name: string           # e.g., feature/issue-42-add-auth
+  base_branch: string          # e.g., develop or main
+  phases:
+    - phase_index: int
+      description: string
+      chunks:
+        - id: string
+          file_operations: [create|modify|delete]
+          files: [{path, content?}]  # Only if creating; modifying uses diffs
+          context_needed: [files_to_read_before_edit]
+          order_index: int
+          depends_on: [chunk_ids]
+          verification: string       # How to verify this chunk completed correctly
+```
+
+## Output Artifacts
+- Code changes in feature branch
+- Commit history (one commit per phase or when logical)
+- PR description summarizing all changes
+- Implementation status report (completed/remaining/pending review)
+```
+
+### 2. AGT-014-Reviewer Agent Spec (`orchestration/subagents/AGT-014-Reviewer.md`)
+
+Extends AGT-006-RefiningGate with GitHub awareness and design-doc comparison.
+
+```markdown
+## Purpose
+Review implementation artifacts (PRs, diffs, code changes) against the approved design specification and acceptance criteria. Detects deviations, gaps, and quality issues.
+
+## Dual Mode Behavior
+
+### Manual Mode
+1. User provides diff or file list for review
+2. Loads design doc from workspace
+3. Runs RefiningGate checks + adds design-to-code comparison
+4. Reports issues as markdown list in chat
+5. User decides what to fix
+
+### Auto Mode
+1. Receives PR number from AGT-013
+2. Fetches PR diff via GH integration layer (PullRequestProvider.getPR)
+3. Loads corresponding ADR/design doc from repo
+4. Runs automated review:
+   - Design compliance: do changes match approved design?
+   - Scope adherence: did we implement everything AND nothing extra?
+   - Quality checks: code patterns, documentation completeness
+5. Posts review comments to PR via GH integration layer
+6. Reports pass/fail to orchestrator
+
+## Review Checklist Items (extends AGT-006)
+- [ ] Implementation matches approved design specification
+- [ ] All acceptance criteria from implementation plan are addressed
+- [ ] No scope creep beyond what was approved
+- [ ] Code follows existing project conventions (references KP-002)
+- [ ] Documentation is updated where relevant
+- [ ] Changes are bounded (≤5 files per logical chunk)
+```
+
+### 3. AGT-015-CoverageAgent Spec (`orchestration/subagents/AGT-015-Coverage.md`)
+
+New capability — traces requirements to implementation.
+
+```markdown
+## Purpose
+Verify that all requirements from the triaged issue map to implementation artifacts. Detects:
+- Requirements with no corresponding code changes
+- Code changes with no requirement (scope creep)
+- Duplicate or redundant implementation
+- Gaps between ADR decisions and actual code
+
+## Dual Mode Behavior
+
+### Manual Mode
+1. User provides triage form, design docs, and final files
+2. CoverageAgent produces a requirements→artifacts traceability matrix
+3. Highlights any unmatched items (requirements without code OR code without requirements)
+
+### Auto Mode
+1. Fetches original issue requirements via GH integration layer
+2. Loads approved ADR/design doc  
+3. Fetches PR diff from AGT-013's work
+4. Produces coverage report:
+   | Requirement ID | Description | Implementation Status | Artifact(s) | Gap? |
+   |---------------|-------------|----------------------|-------------|------|
+5. Posts findings to PR if auto mode; returns to chat if manual
+
+## Safety Implication
+Coverage gaps are NOT fatal errors — they're warnings that must be reviewed by human in manual mode, or trigger a follow-up chunk in auto mode if the gap is in implementation (not design).
+```
+
+### 4. Update MARKETPLACE.md
+
+Add AGT-013, AGT-014, AGT-015 to Reference Agents table.
+
+## Acceptance Criteria
+
+- [ ] AGT-013 spec defines dual-mode behavior clearly
+- [ ] AGT-013 input data contract matches AGT-012 output format exactly
+- [ ] AGT-014 extends AGT-006 without duplicating its logic
+- [ ] AGT-015 has explicit coverage gap handling strategy for both modes
+- [ ] All three agents declare safety rules that reference CHK-010
+- [ ] Manual mode behavior is unchanged from existing patterns
+
+## Notes for Future Phases
+
+- These agents are where the marketplace truly gains autonomy: AGT-013 writes real code to real repos
+- Start by using these agents in manual mode first (same as today) before activating auto mode
+- Coverage agent (AGT-015) may be the most immediately useful even in manual mode — helps you catch missed requirements
+- PR creation/update workflow needs its own automation spec — add to Phase 6
