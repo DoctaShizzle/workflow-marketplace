@@ -4,12 +4,11 @@ A plugin-based marketplace for VS Code Copilot agent customizations. Install age
 
 ## Quick Start
 
-```
-1. Browse the plugins below to find what you need
-2. Read each plugin's README.md for installation instructions
-3. Install assets to your workspace's `.agents/` directory (see USAGE-GUIDE.md)
+1. Ensure you have the latest GitHub Copilot extension installed (see [USAGE-GUIDE.md — Prerequisites](./USAGE-GUIDE.md#prerequisites-enabling-the-agent-plugin-marketplace))
+2. Browse plugins below to find what you need
+3. Install using **Agent Plugin Marketplace** (`Ctrl+Shift+P` → "Browse Agent Plugins") or **manual copy** (see [USAGE-GUIDE.md](./USAGE-GUIDE.md))
 4. Open a new Copilot Chat session — agents load automatically
-```
+
 
 ### Recommended Install Order
 
@@ -126,6 +125,17 @@ workflow-marketplace/                    ← this repository (the marketplace)
 ├── catalog.json                         ← machine-readable registry of all plugins + assets
 └── CONTRIBUTING.md                      ← how MarketplaceContributor creates/maintains assets
 ```
+
+## Install Plugins
+
+Two methods for installing marketplace plugins:
+
+| Method | Best For | Instructions |
+|--------|----------|-------------|
+| **VS Code Agent Plugin Marketplace (UI)** | Interactive browsing, one-click install | See [USAGE-GUIDE.md — Method 1](./USAGE-GUIDE.md) |
+| **Manual file copy** | Reproducible installs, CI/CD, offline use | See [USAGE-GUIDE.md — Method 2](./USAGE-GUIDE.md) |
+
+The VS Code Agent Plugin Marketplace reads `catalog.json` from this repository and dynamically lists all available plugins with descriptions, dependencies, and status. For manual installation, copy asset files to your workspace's `.agents/` directory structure.
 
 ## Getting Started as a Developer
 

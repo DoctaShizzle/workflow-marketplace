@@ -1,6 +1,30 @@
 # Workflow Marketplace - Installation Guide
 
-This guide covers two ways to install marketplace plugins: **via VS Code Agent Plugin Marketplace UI** (primary) and **manual file copy** (fallback for local/offline use).
+This guide covers three topics in order:
+1. **Prerequisites** — ensuring the Agent Plugin Marketplace UI is available
+2. Installing marketplace plugins from this repo (**via VS Code Agent Plugin Marketplace UI** or **manual file copy**)
+3. Verifying your installation worked
+
+---
+
+## Prerequisites: Enabling the Agent Plugin Marketplace
+
+The "Browse Agent Plugins" command in this guide requires the latest GitHub Copilot extension. Install or update it first:
+
+**1. Open VS Code and press `Ctrl+Shift+X` (Extensions)**
+
+**2. Search for "GitHub Copilot"** — look for the official Microsoft extension by GitHub
+
+**3. Click "Update" if an update is available, or "Install" if not installed**
+
+> The Agent Plugin Marketplace UI ships with the GitHub Copilot extension. If you see an older version, update to the latest — newer versions include the agent plugin marketplace features.
+
+**4. Verify the command is available:**
+- Press `Ctrl+Shift+P` and search for "Browse Agent Plugins"
+- You should see `Agent: Browse Agent Plugins` in the results
+- If it does not appear, ensure your Copilot extension is updated and signed into your GitHub account
+
+Once you can see the command, continue with the installation methods below.
 
 ---
 
