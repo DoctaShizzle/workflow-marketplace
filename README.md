@@ -25,64 +25,37 @@ A plugin-based marketplace for VS Code Copilot agent customizations. Install age
 ### 🌟 `plugin-local-llm-core` — Install First
 
 **Category:** Core constraint mitigation  
-**Description:** Installs everything that fixes local LLM flaws (context overflow, lost state, dropped requirements). The only plugin you need for basic workflow orchestration with a local LLM.
+**Description:** Fixes local LLM flaws (context overflow, lost state, dropped requirements). The only plugin you need for basic workflow orchestration with a local LLM.
 
-Contains:
-- Main orchestrator skill (`SKILL-workflow-orchestrator`) — dual-mode (manual design-to-code + auto execution)
-- 8 agents: chunking, planning, refactoring, context preservation, and more
-- Knowledge packs for your hardware constraints (RTX 3090 24GB VRAM, Qwen3 35B)
-- Chunking strategy, checkpoint pattern, bounded context, diff-based edit skills
-- Design-to-code workflow definition
-
-See `plugins/plugin-local-llm-core/` for details.
+[Full details](plugins/plugin-local-llm-core/README.md)
 
 ### `plugin-software-engineering` — Issue Lifecycle Pipeline
 
 **Category:** Full software engineering pipeline  
 **Description:** End-to-end processing of GitHub issues into code changes: triage → architecture → planning → implementation → review → coverage → consistency audit → PR creation.
 
-Contains:
-- AGT-010 IssueTriage (classify, estimate complexity)
-- AGT-011 Architect (design docs + ADRs)
-- AGT-012 Planner (implementation plans)
-- AGT-013 Implementer (code changes via GitHub)
-- AGT-014 Reviewer (PR diff review)
-- AGT-015 CoverageAgent (requirement traceability)
-- AGT-018 ConsistencyAuditor (contradictions + duplication detection)
-- TPL-015 ADR template
-
-See `plugins/plugin-software-engineering/` for details.
+[Full details](plugins/plugin-software-engineering/README.md)
 
 ### `plugin-github-integration` — GitHub Bridge
 
 **Category:** GitHub integration layer  
 **Description:** Abstraction layer connecting all marketplace agents to real GitHub resources. MCP primary + CLI fallback architecture.
 
-Contains:
-- GH-ABSTRACTION.md (provider interfaces: Issue, Project, Repo, PR)
-- AGT-016 ProjectBoardAgent (GitHub Projects board management)
-
-See `plugins/plugin-github-integration/` for details.
+[Full details](plugins/plugin-github-integration/README.md)
 
 ### `plugin-safety-gates` — Pre-Execution Checks
 
 **Category:** Safety layer  
-**Description:** The CHK-010 autonomy safety gate that loads before any auto-mode action. Small and independent — install even without the full core stack.
+**Description:** Autonomy safety gate that loads before any auto-mode action. Small and independent — install even without the full core stack.
 
-Contains:
-- CHK-010 AutonomySafetyChecklist (pre-execution scope, writes, deletion, design verification)
-
-See `plugins/plugin-safety-gates/` for details.
+[Full details](plugins/plugin-safety-gates/README.md)
 
 ### 🌟 `plugin-asset-builder` — Asset Creation Agent
 
 **Category:** Marketplace operations  
 **Description:** The agent that creates and maintains all marketplace assets (agents, skills, templates, checklists). Use it to grow the marketplace — add new plugins, update specs, or generate documentation.
 
-Contains:
-- AGT-009 MarketplaceContributor (harness for creating/updating marketplace artifacts)
-
-See `plugins/plugin-asset-builder/` for details.
+[Full details](plugins/plugin-asset-builder/README.md)
 
 ## Asset Types
 
@@ -155,9 +128,10 @@ The VS Code Agent Plugin Marketplace reads `catalog.json` from this repository a
 
 ## Status
 
-| Plugin | Status | Assets Installed |
-|--------|--------|-----------------|
-| `plugin-local-llm-core` | **Ready** | 16 current assets (all existing marketplace files) |
-| `plugin-software-engineering` | **Draft** | 0 current, 7 planned (future playbooks Phase 2-5) |
-| `plugin-github-integration` | **Draft** | 0 current, 2 planned (future playbook Phase 4) |
-| `plugin-safety-gates` | **Ready** | 1 current (CHK-010 checklist) |
+| Plugin | Status |
+|--------|--------|
+| `plugin-local-llm-core` | **Ready** — orchestrator, 6 agents, knowledge packs |
+| `plugin-safety-gates` | **Ready** — autonomy safety gates |
+| `plugin-software-engineering` | **Draft** — agent specs in catalog.json, implementation pending playbook execution |
+| `plugin-github-integration` | **Draft** — provider spec + agent in catalog.json, implementation pending |
+| `plugin-asset-builder` | **Ready** — AGT-009 for growing the marketplace |
