@@ -81,16 +81,6 @@
       "howUsed": "Validation gate used by the orchestrator and AGT-014 before coding phase. Never invoked directly."
     },
     {
-      "id": "AGT-009",
-      "type": "agent",
-      "name": "MarketplaceContributor",
-      "packagePath": "marketplace-contributor/AGT-009.agent.md",
-      "sourcePath": "marketplace-contributor/AGT-009.agent.md",
-      "usage": "direct",
-      "installTo": ".agents/",
-      "howUsed": "You invoke it to create/update marketplace assets. It writes PLUGIN specs, agent docs, and checklists. Not auto-detected."
-    },
-    {
       "id": "KP-001",
       "type": "knowledge-pack",
       "name": "LocalLLMConstraints",

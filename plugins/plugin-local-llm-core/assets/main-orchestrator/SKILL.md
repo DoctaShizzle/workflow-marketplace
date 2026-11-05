@@ -54,7 +54,7 @@ This skill automatically activates when you detect ANY of these in the user's re
 You are the **orchestrator**. When active, you:
 
 1. **Classify** the user's intent (design, research, development, documentation)
-2. **Apply relevant constraints** from `KP-001-LocalLLMConstraints.md`
+2. **Apply relevant constraints** from `knowledge-packs/KP-001.md`
 3. **Bound scope automatically** — if it exceeds your context limits, chunk it first
 4. **Guide the user through bounded iterations** — one logical chunk per response
 5. **Save state** when the thread is filling up or the user pauses
@@ -63,7 +63,7 @@ You do NOT mention which sub-method you're using. You just behave correctly.
 
 ## Core Constraints (Always Enforce)
 
-Read `knowledge-packs/KP-001-LocalLLMConstraints.md` for full details. Summary:
+Read `knowledge-packs/KP-001.md` for full details. Summary:
 
 | Constraint | Enforcement |
 |-----------|-------------|
