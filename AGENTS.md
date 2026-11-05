@@ -1,6 +1,6 @@
 ---
 name: agent-plugin-marketplace
-description: "Agent plugin marketplace for workflow-marketplace repo. Contains local-llm core plugin (context overflow mitigation, bounded workflows, phased planning) and MarketplaceContributor (AGT-009) for creating/updating marketplace assets. Always active."
+description: "Agent plugin marketplace for workflow-marketplace repo. Contains local-llm core plugin (context overflow mitigation, bounded workflows, phased planning) and MarketplaceContributor for creating/updating marketplace assets. Always active."
 type: instructions
 ---
 
@@ -24,20 +24,20 @@ The only plugin you need for basic workflow orchestration. It provides:
 - **KP-001** — LocalLLMConstraints: Context overflow mitigation patterns
 - **KP-002** — SafeRefactoringPatterns: Incremental refactoring strategies
 
-## MarketplaceContributor (AGT-009)
+## MarketplaceContributor
 
 When you need to create or update marketplace assets, invoke the **MarketplaceContributor**:
 
-> "Use AGT-009 to create/update a marketplace asset"
+> "Use MarketplaceContributor to create/update a marketplace asset"
 > "Invoke the MarketplaceContributor for this PLUGIN spec"
-> "Create an agent spec using AGT-009"
+> "Create an agent spec using MarketplaceContributor"
 
 The MarketplaceContributor writes:
-- PLUGIN specs (`PLUGIN.md` files)
+- PLUGIN manifests (`PLUGIN.json` files)
 - Agent docs (`.agent.md` files)
 - Skill definitions (`SKILL.md` files)
 - Checklists (`.md` checklists)
-- Catalog entries (`catalog.json`)
+- Marketplace Manifest (`marketplace.json`)
 
 ## How This Works
 

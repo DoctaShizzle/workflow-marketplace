@@ -64,8 +64,6 @@ Every plugin MUST have a `plugin.json` at its root. This is the ONLY file VS Cod
 | Checklist | `CHK-{descriptive-name}.md` | `plugins/plugin-safety-gates/assets/checklists/` |
 | Knowledge Pack | `KP-{descriptive-name}.md` | Plugin's `assets/knowledge-packs/` |
 
-> ⚠️ **Old conventions removed:** `catalog.json`, `PLUGIN.md`, and named `.md` skill files (e.g. `SKL-*.md`) are no longer maintained. All skills MUST use the `SKILL.md` convention inside a kebab-case folder that matches the `name` field.
-
 ## Marketplace Discovery (required for browsing)
 
 Every marketplace repository MUST have a `marketplace.json` at its root. Without it, VS Code cannot discover plugins from this source. Place it at the repo root:
