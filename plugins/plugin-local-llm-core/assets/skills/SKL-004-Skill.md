@@ -1,4 +1,76 @@
+---
+id: SKL-004
+name: DiffBasedEdit
+type: skill
+usage: hybrid
+category: Constraints
+created: 2026-11-05
+status: ready
+description: "Safe file modification strategy that works within local LLM context limits. Ensures edits are precise, verifiable, and recoverable."
+dependencies: [SKL-003]
+knowledgePacks: []
+---
+
 # Skill: DiffBasedEdit
+
+### Trigger Conditions
+
+| Condition | Behavior |
+|-----------|----------|
+| Any file edit >50 lines | Apply isolated edit zone pattern |
+| Editing files without full surrounding context | Use edit_spec with preserved_context |
+| Multiple related changes across files | Follow multiple-file edit protocol |
+| High-risk edits (config, infrastructure) | Add pre-check step before applying |
+
+**Keywords:** `diff`, `edit`, `patch`, "safe change", `isolated edit`, `rollback`
+id: SKL-004
+name: DiffBasedEdit
+type: skill
+usage: hybrid
+category: Constraints
+created: 2026-11-05
+status: ready
+description: "Safe file modification strategy that works within local LLM context limits. Ensures edits are precise, verifiable, and recoverable."
+dependencies: [SKL-003]
+knowledgePacks: []
+---
+
+# Skill: DiffBasedEdit
+
+### Trigger Conditions
+
+| Condition | Behavior |
+|-----------|----------|
+| Any file edit >50 lines | Apply isolated edit zone pattern |
+| Editing files without full surrounding context | Use edit_spec with preserved_context |
+| Multiple related changes across files | Follow multiple-file edit protocol |
+| High-risk edits (config, infrastructure) | Add pre-check step before applying |
+
+**Keywords:** `diff`, `edit`, `patch`, "safe change", `isolated edit`, `rollback`
+id: SKL-004
+name: DiffBasedEdit
+type: skill
+usage: hybrid
+category: Constraints
+created: 2026-11-05
+status: ready
+description: "Safe file modification strategy that works within local LLM context limits. Ensures edits are precise, verifiable, and recoverable."
+dependencies: [SKL-003]
+knowledgePacks: []
+---
+
+# Skill: DiffBasedEdit
+
+### Trigger Conditions
+
+| Condition | Behavior |
+|-----------|----------|
+| Any file edit >50 lines | Apply isolated edit zone pattern |
+| Editing files without full surrounding context | Use edit_spec with preserved_context |
+| Multiple related changes across files | Follow multiple-file edit protocol |
+| High-risk edits (config, infrastructure) | Add pre-check step before applying |
+
+**Keywords:** `diff`, `edit`, `patch`, "safe change", `isolated edit`, `rollback`
 
 ## Purpose
 Safe file modification strategy that works within local LLM context limits. Ensures edits are precise, verifiable, and recoverable.

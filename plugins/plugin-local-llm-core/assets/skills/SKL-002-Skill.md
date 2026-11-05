@@ -1,4 +1,76 @@
+---
+id: SKL-002
+name: CheckpointPattern
+type: skill
+usage: hybrid
+category: Constraints
+created: 2026-11-05
+status: ready
+description: "Define how to save and restore state between phases of work. Critical for surviving session boundaries when context is lost."
+dependencies: [SKL-001]
+knowledgePacks: []
+---
+
 # Skill: CheckpointPattern
+
+### Trigger Conditions
+
+| Condition | Behavior |
+|-----------|----------|
+| Before ending a work session on active task | Create checkpoint file |
+| After completing each major phase | Save state snapshot |
+| Switching between design docs (large context switch) | Record anchor point with line ranges |
+| Session boundary approaching | Save CurrentProjectState.md update |
+
+**Keywords:** `checkpoint`, `save state`, `pause`, "session end", `restore`, `resume`
+id: SKL-002
+name: CheckpointPattern
+type: skill
+usage: hybrid
+category: Constraints
+created: 2026-11-05
+status: ready
+description: "Define how to save and restore state between phases of work. Critical for surviving session boundaries when context is lost."
+dependencies: [SKL-001]
+knowledgePacks: []
+---
+
+# Skill: CheckpointPattern
+
+### Trigger Conditions
+
+| Condition | Behavior |
+|-----------|----------|
+| Before ending a work session on active task | Create checkpoint file |
+| After completing each major phase | Save state snapshot |
+| Switching between design docs (large context switch) | Record anchor point with line ranges |
+| Session boundary approaching | Save CurrentProjectState.md update |
+
+**Keywords:** `checkpoint`, `save state`, `pause`, "session end", `restore`, `resume`
+id: SKL-002
+name: CheckpointPattern
+type: skill
+usage: hybrid
+category: Constraints
+created: 2026-11-05
+status: ready
+description: "Define how to save and restore state between phases of work. Critical for surviving session boundaries when context is lost."
+dependencies: [SKL-001]
+knowledgePacks: []
+---
+
+# Skill: CheckpointPattern
+
+### Trigger Conditions
+
+| Condition | Behavior |
+|-----------|----------|
+| Before ending a work session on active task | Create checkpoint file |
+| After completing each major phase | Save state snapshot |
+| Switching between design docs (large context switch) | Record anchor point with line ranges |
+| Session boundary approaching | Save CurrentProjectState.md update |
+
+**Keywords:** `checkpoint`, `save state`, `pause`, "session end", `restore`, `resume`
 
 ## Purpose
 Define how to save and restore state between phases of work. Critical for surviving session boundaries when context is lost.

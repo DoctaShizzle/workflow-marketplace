@@ -168,6 +168,8 @@ When Phases 2–6 create AGT-010 through AGT-018, they must write to files named
 - [ ] All knowledge packs renamed from `KP-NNN.md` to `KP-{name}.md`
 - [ ] All workflows renamed from `WF-NNN-Skill.md` to `WF-{name}.md`
 - [ ] All skill packs renamed from `SKL-NNN-Skill.md` to `SKL-{name}.md`
+- [ ] All skills have machine-parseable `### Trigger Conditions` section with auto-detection tables and keyword patterns
+- [ ] Main orchestrator SKILL.md keeps its filename (no rename needed) but gets frontmatter injection too
 - [ ] All checklists renamed from `CHK-NNN.md` to `CHK-{name}.md`
 - [ ] catalog.json updated with all new paths (every packagePath + sourcePath)
 - [ ] plugin-local-llm-core/PLUGIN.md updated with all new paths

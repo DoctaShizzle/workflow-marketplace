@@ -1,10 +1,44 @@
-﻿# Skill: WorkflowOrchestrator
+﻿---
+id: SKILL-workflow-orchestrator
+name: main-orchestrator
+type: skill
+usage: hybrid
+category: Orchestration
+created: 2026-11-05
+status: ready
+description: "Main orchestrator for bounded design-to-code workflows — handles brainstorming, research, feature development, and documentation within context window limits. Supports manual (thinking partner) and auto (autonomous agent) modes."
+dependencies: []
+knowledgePacks:
+  - KP-001
+---
 
-**A local-LLM-friendly orchestrator skill that handles design, research, and development workflows within bounded context windows.**
+### Trigger Conditions
 
-## Operating Mode
+**ALWAYS runs first, on every request.** No preconditions needed — it is the default entry point for multi-step work.
 
-This marketplace operates in two modes. The orchestrator switches between them automatically based on context detection.
+#### Auto-detection rules (machine-parseable)
+
+| Condition | Triggers Mode |
+|-----------|---------------|
+| `.marketplace-hooks.md` exists in workspace root | auto |
+| User message contains "auto mode" or "handle via github" | auto |
+| No GitHub context in current workspace | manual |
+| User message contains "use manual mode", "work with me", or "brainstorm" | manual |
+| User request matches any Primary Method keyword pattern below | method routing |
+
+#### Keyword patterns (for each primary method)
+
+| Method | Trigger keywords (case-insensitive) |
+|--------|-------------------------------------|
+| DesignToCode | "design", "brainstorm architecture", "plan y", "best approach for" |
+| MarketResearch | "research", "look up opinions", "compare", "what do people say about" |
+| FeatureDevelopment | "implement", "create feature", "build end-to-end" |
+| DocumentationRefinement | "review this doc", "design complete", "expand section", "improve the docs" |
+
+
+## Operating Modes
+
+The orchestrator switches between two modes automatically based on context detection.
 
 ---
 
@@ -84,6 +118,18 @@ These are the main workflow methods used to accomplish specific tasks. Each maps
 
 ### Method: DesignToCode
 
+**Purpose:** Decompose design work into bounded chunks that fit within context limits.
+
+**Keywords:** `design`, `brainstorm architecture`, `plan y`, `best approach for`
+
+### Trigger Conditions
+
+| Condition | Behavior |
+|-----------|----------|
+| User says "design X" or "brainstorm architecture" | Activate full 4-phase DesignToCode flow |
+| User mentions architectural decisions without structure | Propose scope, then chunk |
+| Request is broad (multi-domain) | Chunk into logical sub-topics first |
+
 Use when: "design X", "brainstorm architecture", "let me plan Y", "what's the best approach for"
 
 ```
@@ -117,6 +163,18 @@ OUTPUT: A complete design document in MD format, ready for implementation
 
 ### Method: MarketResearch
 
+**Purpose:** Gather and synthesize opinions from multiple sources into structured comparison.
+
+**Keywords:** `research`, `look up opinions`, `compare y vs z`, "what do people say about"
+
+### Trigger Conditions
+
+| Condition | Behavior |
+|-----------|----------|
+| User says "research X" or "compare Y vs Z" | Activate MarketResearch flow |
+| Request mentions specific comparison items (3-5 max) | Structure per-item comparison matrix |
+| User wants consensus or contention analysis | Synthesize from multiple source categories |
+
 Use when: "research X", "look up opinions on", "compare Y vs Z", "what do people say about"
 
 ```
@@ -144,6 +202,19 @@ OUTPUT: Structured research report that fits in one response, with links to sour
 ```
 
 ### Method: FeatureDevelopment
+
+**Purpose:** Implement features end-to-end with design review, testing, and verification.
+
+**Keywords:** `implement`, "create feature", "build z end-to-end"
+
+### Trigger Conditions
+
+| Condition | Behavior |
+|-----------|----------|
+| User says "implement X" or "create feature y" | Activate FeatureDevelopment flow |
+| >5 requirements identified | Split into implementation phases before coding |
+| Design docs exist and are complete | Proceed directly to implementation |
+| No design exists | Propose minimal design first, get approval |
 
 Use when: "implement X", "create feature Y", "build Z end-to-end"
 
@@ -180,6 +251,18 @@ OUTPUT: Implemented feature with tests, verified against design
 ```
 
 ### Method: DocumentationRefinement
+
+**Purpose:** Review, expand, or restructure documentation with targeted improvements.
+
+**Keywords:** `review this doc`, "is my design complete", `expand section`, "improve the docs"
+
+### Trigger Conditions
+
+| Condition | Behavior |
+|-----------|----------|
+| User says "review this doc" or "is my design complete?" | Activate DocumentationRefinement with completeness check |
+| User requests section expansion ("expand section X") | Load only that section + manifest, expand in place |
+| Document has >50 lines | Read structure first, then targeted sections |
 
 Use when: "review this doc", "is my design complete?", "expand section X", "improve the docs"
 

@@ -1,4 +1,76 @@
+---
+id: SKL-001
+name: ChunkingStrategy
+type: skill
+usage: hybrid
+category: Constraints
+created: 2026-11-05
+status: ready
+description: "Method for splitting large tasks, documents, or codebases into bounded chunks that fit within local LLM context window limits."
+dependencies: []
+knowledgePacks: [KP-001]
+---
+
 # Skill: ChunkingStrategy
+
+### Trigger Conditions
+
+| Condition | Behavior |
+|-----------|----------|
+| Task involves >500 lines of content | Apply chunking strategies |
+| More than 3 files involved | Activate chunking before processing |
+| Work spans multiple architectural domains | Use vertical slicing approach |
+| Model shows signs of context degradation | Chunk into smaller units |
+
+**Keywords:** `chunk`, `split`, `break down`, `bounded scope`, "large task", "big task"
+id: SKL-001
+name: ChunkingStrategy
+type: skill
+usage: hybrid
+category: Constraints
+created: 2026-11-05
+status: ready
+description: "Method for splitting large tasks, documents, or codebases into bounded chunks that fit within local LLM context window limits."
+dependencies: []
+knowledgePacks: [KP-001]
+---
+
+# Skill: ChunkingStrategy
+
+### Trigger Conditions
+
+| Condition | Behavior |
+|-----------|----------|
+| Task involves >500 lines of content | Apply chunking strategies |
+| More than 3 files involved | Activate chunking before processing |
+| Work spans multiple architectural domains | Use vertical slicing approach |
+| Model shows signs of context degradation | Chunk into smaller units |
+
+**Keywords:** `chunk`, `split`, `break down`, `bounded scope`, "large task", "big task"
+id: SKL-001
+name: ChunkingStrategy
+type: skill
+usage: hybrid
+category: Constraints
+created: 2026-11-05
+status: ready
+description: "Method for splitting large tasks, documents, or codebases into bounded chunks that fit within local LLM context window limits."
+dependencies: []
+knowledgePacks: [KP-001]
+---
+
+# Skill: ChunkingStrategy
+
+### Trigger Conditions
+
+| Condition | Behavior |
+|-----------|----------|
+| Task involves >500 lines of content | Apply chunking strategies |
+| More than 3 files involved | Activate chunking before processing |
+| Work spans multiple architectural domains | Use vertical slicing approach |
+| Model shows signs of context degradation | Chunk into smaller units |
+
+**Keywords:** `chunk`, `split`, `break down`, `bounded scope`, "large task", "big task"
 
 ## Purpose
 The method for splitting large tasks, documents, or codebases into bounded chunks that fit within local LLM context window limits.

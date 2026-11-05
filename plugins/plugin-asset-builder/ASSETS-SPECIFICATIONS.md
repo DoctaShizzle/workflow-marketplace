@@ -163,3 +163,62 @@ When AGT-009 creates or modifies any asset, it MUST update ALL of these files to
 ## Dependencies Explained
 - AGT-NNN: Invoked when ... is needed
 - SKILL-NNN: Auto-detected for ...
+
+---
+
+# Skill Spec Format (SKILL-XXX / named skills)
+
+When AGT-009 creates or updates a **skill**, it MUST follow this format. Out-of-the-box agents parse YAML frontmatter and `### Trigger Conditions` tables to discover and route to skills programmatically — no frontmatter means the skill is invisible to automation.
+
+## Required Frontmatter (MUST be first in file)
+
+```yaml
+---
+id: SKILL-{descriptive-name}  # or SKL-NNN if numbered
+name: HumanReadableName
+type: skill
+usage: direct | hybrid | orchestrated
+category: Constraints | Orchestration | Safety | Integration | Harness
+created: YYYY-MM-DD
+status: draft | ready
+description: "One-sentence summary of what this skill does."
+dependencies: []  # other agents or skills this skill references
+knowledgePacks: []  # knowledge packs this skill requires
+---
+```
+
+## Required Sections (in order, after frontmatter)
+
+### 1. Title
+`# Skill: {Name}` — matches the `name` field in frontmatter
+
+### 2. Trigger Conditions (machine-parseable)
+
+```markdown
+### Trigger Conditions
+
+| Condition | Behavior |
+|-----------|----------|
+| ...       | ...      |
+```
+
+- **Auto-detection rules:** Table of `Condition → Behavior` pairs that agents parse programmatically
+- **Keywords line:** `**Keywords:** \`keyword1\`, \`keyword2\`, ...` for fuzzy matching by agents
+
+If a skill has no trigger conditions (manual activation only), set `status: reference` in frontmatter and add:
+```markdown
+> ⚠️ Manual activation only — this skill is referenced by other skills/agents but not auto-detected.
+```
+
+### 3. Core Content
+Purpose, workflow/methods, patterns — freeform Markdown with consistent heading structure (## for top-level sections, ### for subsections).
+
+## Intake: Asking About Missing Fields
+
+When creating a new skill, AGT-009 MUST ask the user about these fields during intake if not provided:
+1. **category** — which category does this skill belong to? (Constraints / Orchestration / Safety / Integration / Harness)
+2. **usage** — should it be auto-detected (`hybrid`), manually invoked only (`direct`), or orchestrated only (`orchestrated`)?
+3. **auto-detection triggers** — what conditions would cause an agent to invoke this skill? Without these, the skill cannot be auto-discovered.
+4. **dependencies** — which other agents or skills does this skill depend on?
+
+If the user provides none of these, AGT-009 MUST stop and ask before proceeding. Never guess these fields for a new skill.
