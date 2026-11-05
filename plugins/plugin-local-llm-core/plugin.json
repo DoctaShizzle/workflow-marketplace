@@ -1,5 +1,4 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "local-llm-core",
   "version": "0.1.0",
   "description": "Bounded design-to-code workflows — context overflow mitigation, phased planning, and safe refactoring for local LLMs.",

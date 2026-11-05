@@ -1,5 +1,4 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "safety-gates",
   "version": "0.1.0",
   "description": "CHK-010 autonomy safety gate that loads before any auto-mode action.",

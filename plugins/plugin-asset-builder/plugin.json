@@ -1,5 +1,4 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "asset-builder",
   "version": "0.1.0",
   "description": "marketplace-contributor — the harness for creating and updating marketplace assets (agents, skills, templates, checklists).",
