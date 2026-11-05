@@ -22,37 +22,30 @@ Every plugin MUST have a `plugin.json` at its root. This is the ONLY file VS Cod
 
 ```json
 {
-  "id": "plugin-{name}",
-  "name": "Display Name",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "plugin-name",       // kebab-case identifier
   "version": "0.1.0",
-  "displayName": "Display Name",
   "description": "What this plugin does in one sentence.",
-  "category": "Agent Plugins",
+  "homepage": "https://github.com/...",
+  "repository": "https://github.com/...",
   "publisher": "workflow-marketplace",
-  "engines": {
-    "vscode": "^1.97.0"
-  },
-  "contributes": {
-    "skills": [         // SKILL.md files that VS Code should load
-      { "path": "assets/skills/SKL-001-Skill.md" }
-    ],
-    "workflows": [      // Workflow definitions
-      { "path": "assets/workflows/WF-001-Skill.md" }
-    ],
-    "customAgents": [   // .agent.md agent specs
-      { "name": "ChunkProcessor", "path": "assets/chunk-processor/AGT-001.agent.md" }
-    ],
-    "knowledgePacks": [ // Knowledge pack markdown files
-      { "path": "assets/knowledge-packs/KP-001.md" }
-    ]
+  "extensions": {
+    "com.github.copilot": {
+      "agents": [
+        { "name": "agent-name", "path": "assets/folder/AGT-XXX.agent.md" }
+      ]
+    }
   }
 }
 ```
 
-**Rules:**
-- All `contributes` fields are arrays of paths to files within the plugin's `assets/` directory
-- Include only components that actually exist — empty arrays if none
-- Update this file whenever you add, remove, or change asset types
+**Key rules:**
+- **`$schema` is required** — without it VS Code won't recognize the plugin format as Agent Plugins 1.0
+- Use kebab-case for `name` (lowercase, hyphens only) — no underscores or capital letters
+- Agent files go under `extensions.com.github.copilot.agents` as arrays of `{name, path}` objects
+- **Remove** `id`, `displayName`, `category`, `engines.vscode`, and `contributes` — these are VS Code extension fields that agent plugins do NOT use
+- All paths are relative to the plugin root's `assets/` directory
+- Include only components that actually exist — use empty arrays for unused component types (`agents: []`)
 - **Always bump version on every change.** Without version bumps, VS Code's update system won't detect changes:
   - PATCH (0.1.0 → 0.1.1): Asset additions, minor docs
   - MINOR (0.1.0 → 0.2.0): New plugins, new asset types, structural changes
@@ -74,6 +67,35 @@ Every plugin MUST have a `plugin.json` at its root. This is the ONLY file VS Cod
 | Workflow | `WF-NNN-{Name}.md` | Plugin's `assets/workflows/` |
 
 > ⚠️ **Old conventions removed:** `catalog.json` and `PLUGIN.md` are no longer maintained. Each plugin manages its own assets in `plugin.json`. For internal tracking, maintain `catalog.json` separately but it is not required by VS Code.
+
+## Marketplace Discovery (required for browsing)
+
+Every marketplace repository MUST have a `marketplace.json` at its root. Without it, VS Code cannot discover plugins from this source. Place it at the repo root:
+
+```json
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/marketplace.schema.json",
+  "name": "workflow-marketplace",
+  "version": "0.1.0",
+  "description": "Agent plugin marketplace for bounded design-to-code workflows.",
+  "repository": "https://github.com/stijn/workflow-marketplace",
+  "publisher": "workflow-marketplace",
+  "plugins": [
+    {
+      "name": "local-llm-core@workflow-marketplace",
+      "version": "0.2.0",
+      "path": "plugins/plugin-local-llm-core"
+    }
+  ]
+}
+```
+
+**Rules:**
+- `$schema` is required — points to the marketplace schema
+- `name` must follow `<plugin>@<publisher>` format
+- Each plugin entry maps to a folder under `plugins/`
+- **Update version in both the plugin's `plugin.json` AND here** when it changes
+- Add new plugin entries to `plugins[]` array
 
 ## File Format: `.agent.md`
 

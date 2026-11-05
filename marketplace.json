@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/marketplace.schema.json",
+  "name": "workflow-marketplace",
+  "version": "0.2.0",
+  "description": "Agent plugin marketplace for bounded design-to-code workflows with local LLMs.",
+  "repository": "https://github.com/stijn/workflow-marketplace",
+  "publisher": "workflow-marketplace",
+  "plugins": [
+    {
+      "name": "local-llm-core@workflow-marketplace",
+      "version": "0.2.0",
+      "path": "plugins/plugin-local-llm-core"
+    },
+    {
+      "name": "asset-builder@workflow-marketplace",
+      "version": "0.1.0",
+      "path": "plugins/plugin-asset-builder"
+    },
+    {
+      "name": "safety-gates@workflow-marketplace",
+      "version": "0.1.0",
+      "path": "plugins/plugin-safety-gates"
+    },
+    {
+      "name": "github-integration@workflow-marketplace",
+      "version": "0.1.0",
+      "path": "plugins/plugin-github-integration"
+    },
+    {
+      "name": "software-engineering@workflow-marketplace",
+      "version": "0.1.0",
+      "path": "plugins/plugin-software-engineering"
+    }
+  ]
+}

@@ -1,15 +1,13 @@
 {
-  "id": "plugin-safety-gates",
-  "name": "Safety Gates",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "safety-gates",
   "version": "0.1.0",
-  "displayName": "Safety Gates",
-  "description": "CHK-010 autonomy safety gate that loads before any auto-mode action. Small and independent — install even without the full core stack.",
-  "category": "Agent Plugins",
+  "description": "CHK-010 autonomy safety gate that loads before any auto-mode action.",
+  "repository": "https://github.com/stijn/workflow-marketplace",
   "publisher": "workflow-marketplace",
-  "engines": {
-    "vscode": "^1.97.0"
-  },
-  "contributes": {
-    "skills": []
+  "extensions": {
+    "com.github.copilot": {
+      "agents": []
+    }
   }
 }

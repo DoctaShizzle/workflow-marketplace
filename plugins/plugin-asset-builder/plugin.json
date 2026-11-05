@@ -1,0 +1,15 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "asset-builder",
+  "version": "0.1.0",
+  "description": "AGT-009 MarketplaceContributor — the harness for creating and updating marketplace assets (agents, skills, templates, checklists).",
+  "repository": "https://github.com/stijn/workflow-marketplace",
+  "publisher": "workflow-marketplace",
+  "extensions": {
+    "com.github.copilot": {
+      "agents": [
+        { "name": "marketplace-contributor", "path": "assets/marketplace-contributor/AGT-009.agent.md" }
+      ]
+    }
+  }
+}

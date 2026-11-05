@@ -19,29 +19,33 @@ plugins/plugin-{name}/
 
 ### plugin.json Schema (required)
 
-Every `plugin.json` MUST follow this schema:
+Every `plugin.json` MUST follow the **Agent Plugins 1.0** schema:
 ```json
 {
-  "id": "plugin-{name}",
-  "name": "Display Name",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "plugin-name",       // kebab-case, no spaces or special chars
   "version": "0.1.0",
-  "displayName": "Display Name",
   "description": "What this plugin does in one sentence.",
-  "category": "Agent Plugins",
+  "homepage": "https://github.com/...",
+  "repository": "https://github.com/...",
   "publisher": "workflow-marketplace",
-  "engines": {
-    "vscode": "^1.97.0"
-  },
-  "contributes": {
-    "skills": [...],        // SKILL.md files
-    "workflows": [...],     // Workflow definitions
-    "customAgents": [...],  // .agent.md agent specs
-    "knowledgePacks": [...] // Knowledge pack markdown files
+  "extensions": {
+    "com.github.copilot": {
+      "agents": [
+        { "name": "agent-name", "path": "assets/folder/AGT-XXX.agent.md" }
+      ]
+    }
   }
 }
 ```
 
-All `contributes` fields are arrays of paths to files within the plugin's `assets/` directory. Include only the components that actually exist.
+**Key rules:**
+- **`$schema` is required** — without it VS Code won't recognize the plugin format
+- Use kebab-case for `name` (lowercase, hyphens only)
+- Agent files go under `extensions.com.github.copilot.agents` as arrays of `{name, path}`
+- No `contributes`, `engines`, or `displayName` — those are VS Code extension fields, not agent plugin fields
+- All paths are relative to the plugin root's `assets/` directory
+- Include only components that actually exist — use empty arrays for unused component types
 
 ### Assets Inventory (non-mandatory)
 
@@ -153,10 +157,15 @@ Plus:
 
 When AGT-009 creates a new plugin:
 
-1. Create the `plugins/plugin-{name}/` directory
+1. Create the `plugins/plugin-{name}/` directory (kebab-case)
 2. **Always create `README.md`** — strongly recommended, shown to users in the install dialog
-3. Create `plugin.json` with contributes arrays for all packaged components (initial version 0.1.0)
+3. Create `plugin.json` with the `$schema` field pointing to Agent Plugins 1.0 schema:
+   - `"name"`: kebab-case plugin identifier (no spaces, no capitals)
+   - `"version": "0.1.0"` — initial version
+   - `"extensions.com.github.copilot.agents"`: array of `{name, path}` for each agent
 4. Create placeholder directories in `assets/` for each asset type
+5. **Update the root `marketplace.json`** to include the new plugin entry
+6. Update `.vscode/settings.json` with the plugin's local path (for development)
 
 > ⚠️ After creating a plugin, reload VS Code or use "Plugins → Check for Updates" to make it visible.
 
@@ -166,8 +175,11 @@ When AGT-009 creates a new asset:
 
 1. Create the asset in the correct plugin's `assets/` directory
 2. Format according to the conventions above (frontmatter, sections)
-3. Update that plugin's `plugin.json` manifest with the new file path in the correct `contributes` array
+3. Update that plugin's `plugin.json` manifest under `extensions.com.github.copilot.agents`
 4. **Bump `plugin.json` version** — PATCH for asset additions (0.1.x → 0.1.y), MINOR for structural changes (0.x → y.0)
+5. If the plugin is in your `.vscode/settings.json`, VS Code will detect it immediately on next use
+
+> ⚠️ Agent `name` in `plugin.json` must be kebab-case and match the filename pattern.
 
 ## Asset Usage Types — When to Use Each
 
@@ -191,29 +203,27 @@ When AGT-009 creates a new asset:
 1. Identify the plugin (check `README.md` for assets inventory)
 2. Locate the source file in the repo (check `assets/` directory)
 3. Copy/update the source into `assets/` with correct filename convention
-4. Update `plugin.json` if the type of component changed (e.g., skill → agent)
+4. Update `plugin.json` — add/remove entries under `extensions.com.github.copilot.agents`
 5. **Bump `plugin.json` version** — PATCH for minor changes, MINOR for structural changes
 6. **Update `README.md`'s assets inventory table**
 
-### Adding a New Asset
+### Adding a New Agent to an Existing Plugin
 
-When AGT-009 creates a new asset:
-
-1. Create the asset in the correct plugin's `assets/` directory
+1. Create the agent file in the correct plugin's `assets/` directory
 2. Format according to the conventions above (frontmatter, sections)
-3. Update `plugin.json` to include the new file path in the correct `contributes` array
+3. Update `plugin.json` — add the entry under `extensions.com.github.copilot.agents` as `{ "name": "kebab-case-name", "path": "assets/folder/AGT-XXX.agent.md" }`
 4. **Bump `plugin.json` version** — PATCH for asset additions, MINOR for structural changes
-5. If the asset is ready for installation, set its sourcePath from `null` to the correct path
-6. **Update `README.md`'s assets inventory table** if a plugin's readiness changed
 
 ### Removing a Plugin or Asset
 
 1. Check dependencies first — no other plugin should depend on what you're removing
 2. Remove the asset file from `assets/`
-3. Update `plugin.json` to remove the reference from `contributes` arrays
+3. Update `plugin.json` to remove the reference from `extensions.com.github.copilot.agents` array
 4. **Bump `plugin.json` version** (MINOR for asset removals)
 5. Note the deprecation date and reason
 6. **Update `README.md`** — remove from assets inventory table, update status
+7. Remove the plugin entry from `marketplace.json` at root
+8. Update `.vscode/settings.json` to remove the plugin path (if no longer needed)
 
 ## Required Documentation Sync (AGT-009 mandates)
 
@@ -221,8 +231,12 @@ When AGT-009 creates a new asset:
 
 | File | What to update | When |
 |------|---------------|------|
-| `plugin.json` | Add/remove file paths in `contributes` arrays **AND bump version** (required for VS Code update detection) | Every change |
+| `plugin.json` | Update `extensions.com.github.copilot.agents` array **AND bump version** (required for VS Code update detection) | Every change |
 | `README.md` | Assets inventory table, status column | Every structural change |
+| `marketplace.json` | Add/remove plugin entry, **sync version** to match plugin's manifest | When adding/removing plugins or updating versions |
+| `.vscode/settings.json` | Register/unregister local plugin path | For development workflows |
+
+> ⚠️ **Version sync is mandatory.** Every plugin's `version` in its own `plugin.json` MUST match the version listed in `marketplace.json`. If they diverge, VS Code may fail to detect updates or install the wrong version. Always bump both at the same time.
 
 **Never update just one — always update both together.** A stale or un-versioned `plugin.json` breaks the marketplace discovery flow for VS Code and AGT-009 sessions.
 

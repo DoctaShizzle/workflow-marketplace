@@ -1,70 +1,21 @@
 {
-  "id": "plugin-local-llm-core",
-  "name": "Local LLM Core",
-  "version": "0.1.0",
-  "displayName": "Local LLM Core",
-  "description": "Installs everything that fixes local LLM flaws (context overflow, lost state, dropped requirements). The only plugin you need for basic workflow orchestration.",
-  "category": "Agent Plugins",
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "local-llm-core",
+  "version": "0.2.0",
+  "description": "Bounded design-to-code workflows — context overflow mitigation, phased planning, and safe refactoring for local LLMs.",
+  "homepage": "https://github.com/stijn/workflow-marketplace/blob/main/plugins/plugin-local-llm-core/README.md",
+  "repository": "https://github.com/stijn/workflow-marketplace",
   "publisher": "workflow-marketplace",
-  "engines": {
-    "vscode": "^1.97.0"
-  },
-  "contributes": {
-    "skills": [
-      {
-        "path": "assets/main-orchestrator/SKILL.md"
-      },
-      {
-        "path": "assets/skills/SKL-001-Skill.md"
-      },
-      {
-        "path": "assets/skills/SKL-002-Skill.md"
-      },
-      {
-        "path": "assets/skills/SKL-003-Skill.md"
-      },
-      {
-        "path": "assets/skills/SKL-004-Skill.md"
-      }
-    ],
-    "workflows": [
-      {
-        "path": "assets/workflows/WF-001-Skill.md"
-      }
-    ],
-    "customAgents": [
-      {
-        "name": "ChunkProcessor",
-        "path": "assets/chunk-processor/AGT-001.agent.md"
-      },
-      {
-        "name": "PhasedPlanner",
-        "path": "assets/phased-planner/AGT-002.agent.md"
-      },
-      {
-        "name": "ContextPreservation",
-        "path": "assets/context-preservation/AGT-003.agent.md"
-      },
-      {
-        "name": "IncrementalRefactorer",
-        "path": "assets/incremental-refactorer/AGT-004.agent.md"
-      },
-      {
-        "name": "DesignChunker",
-        "path": "assets/design-chunker/AGT-005.agent.md"
-      },
-      {
-        "name": "RefiningGate",
-        "path": "assets/refining-gate/AGT-006.agent.md"
-      }
-    ],
-    "knowledgePacks": [
-      {
-        "path": "assets/knowledge-packs/KP-001.md"
-      },
-      {
-        "path": "assets/knowledge-packs/KP-002.md"
-      }
-    ]
+  "extensions": {
+    "com.github.copilot": {
+      "agents": [
+        { "name": "chunk-processor", "path": "assets/chunk-processor/AGT-001.agent.md" },
+        { "name": "phased-planner", "path": "assets/phased-planner/AGT-002.agent.md" },
+        { "name": "context-preservation", "path": "assets/context-preservation/AGT-003.agent.md" },
+        { "name": "incremental-refactorer", "path": "assets/incremental-refactorer/AGT-004.agent.md" },
+        { "name": "design-chunker", "path": "assets/design-chunker/AGT-005.agent.md" },
+        { "name": "refining-gate", "path": "assets/refining-gate/AGT-006.agent.md" }
+      ]
+    }
   }
 }
