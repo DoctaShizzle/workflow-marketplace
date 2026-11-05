@@ -1,6 +1,6 @@
 {
   "name": "local-llm-core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Bounded design-to-code workflows — context overflow mitigation, phased planning, and safe refactoring for local LLMs.",
   "homepage": "https://github.com/stijn/workflow-marketplace/blob/main/plugins/plugin-local-llm-core/README.md",
   "repository": "https://github.com/stijn/workflow-marketplace",

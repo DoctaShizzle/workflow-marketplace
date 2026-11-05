@@ -14,7 +14,7 @@ This directory contains the phased implementation roadmap for growing the Workfl
 | # | Phase | Goal | Status |
 |---|-------|------|--------|
 | 1 | DualModeSystem | Add explicit manual/auto mode to SKILL-workflow-orchestrator.md; create safety gate checklist | **DONE** |
-| 2 | IssueTriageAgent | Create issue-triage — classifies GitHub issues, estimates complexity, recommends workflows | TBD |
+| 2 | IssueTriageAgent | Create issue-triage — classifies GitHub issues, estimates complexity, recommends workflows | **DONE** |
 | 3 | ArchitectAndPlannerAgents | Create architect-and-adrs + implementation-planner — design docs, ADRs, implementation plans; adds TPL-adr template |
 | 4 | GitHubIntegrationLayer | Build GH integration abstraction: Issue/Project/Repo/PR providers with MCP primary + CLI fallback | TBD |
 | 5 | ImplementationAndReviewAgents | Create code-implementer + pr-reviewer + coverage-agent + consistency-auditor — code execution, review, coverage verification |

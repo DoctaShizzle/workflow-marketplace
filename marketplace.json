@@ -6,13 +6,13 @@
   "metadata": {
     "description": "Agent plugin marketplace for bounded design-to-code workflows with local LLMs.",
     "author": "Stijn Taelman",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "pluginRoot": "plugins"
   },
   "plugins": [
     {
       "name": "local-llm-core",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "source": "./plugins/plugin-local-llm-core",
       "readme": "README.md"
     },
