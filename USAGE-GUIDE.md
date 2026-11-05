@@ -1,198 +1,180 @@
-# Workflow Marketplace - Usage Guide
+# Workflow Marketplace - Installation Guide
 
-## How This Actually Works
+This guide covers two ways to install marketplace plugins: **via VS Code UI** (primary) and **PowerShell** (batch/CI). Both copy the same files — choose whichever you prefer.
 
-You **do not manually select agents**. You just tell the orchestrator what you want to do, and it automatically chains the right sub-agents.
+---
 
-### The Flow (Your Actual Workflow)
+## Method 1: VS Code UI (Primary)
 
-**You work in multiple chat threads. The orchestrator knows this.**
+The most common way is to use VS Code's terminal panel to copy plugin assets into your workspace's `.agents/` directory.
 
-Each thread = one logical chunk. You close the thread when you hit context limits or finish a logical unit. Here's how it maps:
+### Step-by-Step: Installing via VS Code UI
 
-```
-THREAD 1: Auth Design Brainstorm
-┌───────────────────────────────────────────────┐
-│ YOU: "Brainstorm authentication architecture" │
-│ Orchestrator picks:                           │
-│   + KnowledgePack (your constraints)          │
-│   + ChunkProcessor → splits into topics       │
-│ You brainstorm, write into MD file            │
-│ Thread filled up? Write MD, CLOSE THREAD.    │
-└───────────────────────────────────────────────┘
+**1. Open a fresh workspace** (any project — the marketplace assets are workspace-scoped, not repo-scoped).
 
-THREAD 2: Data Model Design  
-┌───────────────────────────────────────────────┐
-│ YOU (fresh thread): "Design the data model"   │
-│ Orchestrator loads checkpoint from Thread 1   │
-│ to establish context anchor                    │
-│ You design, write into same MD file           │
-│ Thread filled up? Write MD, CLOSE THREAD.    │
-└───────────────────────────────────────────────┘
+**2. Install `plugin-local-llm-core` (required first):**
 
-THREAD 3: Refine Auth Section
-┌───────────────────────────────────────────────┐
-│ YOU (fresh thread): "Refine auth section"     │
-│ Orchestrator loads checkpoint + MD file       │
-│ You drill down, update the design             │
-│ Thread filled up? Write MD, CLOSE THREAD.    │
-└───────────────────────────────────────────────┘
+Open **Terminal > New Terminal** (`` Ctrl+` ``) and run:
 
-THREAD N: Feature Implementation
-┌───────────────────────────────────────────────┐
-│ YOU (fresh thread): "Implement feature X"     │
-│ Orchestrator reads the design from MD         │
-│ You code, test, iterate in bounded chunks     │
-└───────────────────────────────────────────────┘
+```powershell
+# Create the agent directories
+mkdir -Force .agents\skills,.agents\knowledge-packs,.agents\workflows,.agents\checklists,.agents\templates
+
+# Copy all plugin-local-llm-core assets, preserving directory structure
+Copy-Item "C:\path\to\workflow-marketplace\plugins\plugin-local-llm-core\assets\*" -Destination ".agents" -Recurse
 ```
 
-**The orchestrator's job is to:**
-1. **Know which checkpoint to load** when you start a new thread
-2. **Tell you what to save before closing** the thread
-3. **Chose the right sub-agents** for whatever chunk you're working on now
-4. **Not assume everything happens in one chain** — it respects your natural chunking
+> **Tip:** Replace `C:\path\to\workflow-marketplace` with the actual path on your machine. You can paste directly by right-clicking the folder in File Explorer and copying as path.
 
-### What You Actually Type (Thread-by-Thread)
+**3. Install additional plugins (optional):**
 
-| In Your Current Thread | Orchestrator Does |
-|------------------------|-------------------|
-| "Brainstorm auth architecture" | Loads constraints → guides brainstorm → tells you what sections to write into MD |
-| I'm done with this thread, saving" | Writes checkpoint → summarizes what was accomplished (for next thread) |
-| "Continue from where we left off" | Loads checkpoint → reads MD file → resumes exactly where you were |
-| "Refine section X in the design doc" | DesignChunker loads only that section → works on it independently |
-| "Is the design ready to implement?" | RefiningGate checks readiness criteria |
-| "Implement feature Y end-to-end" | Full workflow: read design MD → plan → code → test (bounded scope) |
-| "Research X online for my design" | WebResearcher conducts research → synthesizes into findings you paste into MD |
+```powershell
+# plugin-software-engineering
+Copy-Item "C:\path\to\workflow-marketplace\plugins\plugin-software-engineering\assets\*" -Destination ".agents" -Recurse
 
-### Thread Lifecycle Protocol
+# plugin-github-integration (requires integrations folder)
+mkdir -Force integrations
+Copy-Item "C:\path\to\workflow-marketplace\plugins\plugin-github-integration\assets\specs\*" -Destination "integrations" -Recurse
+Copy-Item "C:\path\to\workflow-marketplace\plugins\plugin-github-integration\assets\project-board\*" -Destination ".agents" -Recurse
 
-```
-START OF THREAD:
-  1. Orchestrator checks: does an active checkpoint exist?
-     YES → load it, summarize where you left off
-     NO  → proceed fresh (new topic)
-  
-END OF THREAD (before you close it):
-  2. Orchestrator triggers: "checkpoint this work"
-     Saves all decisions to checkpoint
-     Summarizes completed work for next thread
-     Lists what's still pending
+# plugin-safety-gates (standalone)
+Copy-Item "C:\path\to\workflow-marketplace\plugins\plugin-safety-gates\assets\checklists\CHK-010.md" -Destination ".agents\checklists\"
 ```
 
-### How Threads Connect via Checkpoints
+**4. Restart Copilot Chat:**
 
-The key to your multi-thread workflow is that **checkpoints carry state between threads**. Each thread reads the previous checkpoint, does its chunk of work, writes back to both the MD file AND the checkpoint.
+Close any open Copilot Chat sessions and start a new one. The marketplace agents will now be loaded.
 
+**5. Verify installation:**
+
+Ask Copilot: *"what agents do you have?"* — the orchestrator should list all installed agents.
+
+---
+
+### Step-by-Step: Installing via VS Code Command Palette (No Terminal)
+
+If you prefer not to use the terminal, you can copy files through VS Code's Explorer:
+
+**1. Open two explorer panes:**
+   - Left pane: your current workspace (the one where `.agents/` will live)
+   - Right pane: `workflow-marketplace` repo (`View > Open Folder` → browse to it)
+
+**2. For each plugin, copy the entire `assets/` folder:**
+   - In the right Explorer pane, navigate to `plugins\plugin-local-llm-core\assets\`
+   - Right-click the `assets` folder → **Copy** (or `Ctrl+Shift+C`)
+   - Go back to your workspace's left Explorer pane
+   - Paste into `.agents/` directory (create it first if needed: right-click in Explorer → **New Folder**)
+
+**3. Verify by checking that `.agents/` now contains:**
 ```
-Thread 1: checkpoint A → "Auth design started. Sections: Overview✓, JWT Strategy (draft)"
-           ↓ write to architecture.md
-           
-Thread 2: loads checkpoint A → continues where Thread 1 left off → checkpoint B → "JWT Strategy ✓, Refresh Tokens (draft)"
-           ↓ update architecture.md  
-           
-Thread 3: loads checkpoint B → ...
-```
-
-
-### What You Actually Type
-
-| You Say | Orchestrator Auto-Picks |
-|---------|------------------------|
-| "Brainstorm architecture for X" | DesignChunker + PhasedPlanner |
-| "Drill down on section Y" | DesignChunker (focused mode) |
-| "This design is ready, let's code" | RefiningGate → then coding agents |
-| "Search the web for opinions on Z" | WebResearcher agent |
-| "Review this doc before I proceed" | DocumentationDriller + QualityChecker |
-| "I'm refactoring X across Y files" | IncrementalRefactorer |
-| "Save my work, I'll continue later" | ContextPreservation (checkpoint) |
-| Any large task | ChunkProcessor (automatic guard) |
-
-### Checkpoints: Your Safety Net
-
-Whenever you say "stop", "save", "continue later", or switch sessions:
-- **ContextPreservation** automatically writes a checkpoint file
-- When you return, the checkpoint is loaded and summarised for you
-- You never lose your place
-
-## File Structure
-
-```
-workflow-marketplace/
-├── MARKETPLACE.md          ← Agent/skill/workflow index
-├── USAGE-GUIDE.md          ← This file
-│
-├── agents/                 ← Reusable specialist agents (the "workers")
-│   ├── AGT-001-ChunkProcessor.md
-│   ├── AGT-002-PhasedPlanner.md
-│   ├── AGT-003-ContextPreservation.md
-│   ├── AGT-004-IncrementalRefactorer.md
-│   ├── AGT-005-DesignChunker.md        ← Your #1 most-used agent
-│   ├── AGT-006-RefiningGate.md         ← Gate before coding
-│   ├── AGT-007-WorkflowOrchestrator.md  ← Always runs first
-│   └── ... (market research, documentation agents)
-│
-├── skills/                 ← Methods and patterns (HOW to do things)
-│   ├── SKL-001-ChunkingStrategy.md
-│   ├── SKL-002-CheckpointPattern.md
-│   ├── SKL-003-BoundedContext.md
-│   └── SKL-004-DiffBasedEdit.md
-│
-├── workflows/              ← Named sequences of agents (the "pipelines")
-│   ├── WF-001-DesignToCode.md          ← Your primary workflow
-│   ├── WF-002-MarketResearch.md
-│   ├── WF-003-LargeRefactor.md
-│   └── ...
-│
-├── templates/              ← Fill-in-the-blank formats
-│   ├── TPL-001-TaskPlan.md
-│   ├── TPL-002-ADR.md
-│   ├── TPL-003-CoverageReport.md
-│   └── TPL-004-PhaseCheckpoint.md
-│
-├── knowledge-packs/        ← Domain knowledge (your constraints, patterns)
-│   ├── KP-001-LocalLLMConstraints.md    ← Your hardware limits
-│   ├── KP-002-SafeRefactoringPatterns.md
-│   └── ...
+.agents/
+├── skills/
+├── knowledge-packs/
+├── workflows/
+└── AGT-*.agent.md files
 ```
 
-## Quick Reference: Which Agent Fixes Which Problem
+---
 
-| Problem You Face | Agent That Fixes It | How to Trigger |
-|-----------------|---------------------|---------------|
-| "Context cuts off / I lose the thread" | **ChunkProcessor** (auto) + **DesignChunker** | Any large request — auto-triggers. Or: "chunk this first" |
-| "I forgot what we decided earlier" | **ContextPreservation** | "save my state" or "checkpoint" before stopping |
-| "This design doc is too big to work on" | **DesignChunker** | "drill down on section X" — auto-picks |
-| "Is this design ready for coding?" | **RefiningGate** | "is this ready?" or "let's code this" |
-| "Web research on product opinions" | **WebResearcher** | "research X online" or "what do people say about Y" |
-| "Review my doc before I proceed" | **DocumentationDriller** + **QualityChecker** | "review this" |
-| "I need to refactor 10 files safely" | **IncrementalRefactorer** | "refactor X across Y files" — auto-picks |
-| "Plan this out in phases" | **PhasedPlanner** | "plan this step by step" or "phase it out" |
+### Installing Individual Agents
 
-## The Orchestrator (AGT-007) - Your Entry Point
+If you only want specific agents (not the full plugin), navigate in the right Explorer pane to `plugins\<plugin-name>\assets\<subfolder>\<agent-file>.agent.md`, copy just that file, and paste it into your workspace's `.agents/` directory.
 
-**Every request flows through the orchestrator first.** It does:
+| Agent | From | Install To |
+|-------|------|-----------|
+| All agents from one plugin | `plugins/<name>/assets/` | `.agents/` (preserving subdirs) |
+| Single agent | `plugins/<name>/assets/<subfolder>/<AGT-XXX.agent.md>` | `.agents/` (at root level) |
 
-1. **Intent classification** — what kind of work is this?
-2. **Marketplace search** — which existing agents/skills apply?
-3. **Dependency resolution** — what order do they run in?
-4. **Plan generation** — structured sequence of agent calls
-5. **Execution** — runs the plan, reports results
+---
 
-You never need to think about which agent to use. Just describe what you want.
+## Method 2: PowerShell (Batch/CI)
 
-### Orchestrator Input/Output
+Use this for reproducible installs, multiple workspaces, or CI/CD.
 
-```yaml
-# What orchestrator receives (from you)
-request:
-  natural_language: string
-  known_context: object  # optional: current state, prior decisions
-  
-# What orchestrator returns
-plan:
-  intent: string              # e.g., "architecture_design", "market_research"
-  agents_chained: [string]    # e.g., ["AGT-001", "AGT-005", "AGT-002"]
-  workflow_used: string       # e.g., "WF-001-DesignToCode"
-  expected_output: object     # what to expect when complete
-  checkpoints: [object]       # where state will be saved
+### Install All Plugins at Once
+
+```powershell
+$source = "C:\path\to\workflow-marketplace"
+$dest = "$PWD\.agents"
+
+mkdir -Force $dest\skills,$dest\knowledge-packs,$dest\workflows,$dest\checklists,$dest\templates
+
+# Copy plugin-local-llm-core (required)
+Copy-Item "$source\plugins\plugin-local-llm-core\assets\*" -Destination $dest -Recurse
+
+# Copy optional plugins
+Copy-Item "$source\plugins\plugin-software-engineering\assets\*" -Destination $dest -Recurse
+Copy-Item "$source\plugins\plugin-safety-gates\assets\checklists" -Destination "$dest" -Recurse
 ```
+
+### Verify After PowerShell Install
+
+```powershell
+Get-ChildItem -Path .agents -Recurse | Select-Object FullName
+```
+
+---
+
+## Quick Reference: Which Plugin Installs What
+
+| Plugin | Copy To | When to Use |
+|--------|---------|-------------|
+| `plugin-local-llm-core` | `.agents/` (all subdirs preserved) | Always — install first, required by others |
+| `plugin-software-engineering` | `.agents/` (all subdirs preserved) | If you process GitHub issues end-to-end |
+| `plugin-github-integration` | `.agents/` + `integrations/` | If you need auto-mode against real repos |
+| `plugin-safety-gates` | `.agents/checklists/` | Optional standalone safety layer |
+
+---
+
+## Asset Usage Types
+
+Every asset has a usage type that determines how you interact with it:
+
+| Usage | Meaning | Example |
+|-------|---------|---------|
+| **Direct** | You invoke explicitly by name/command | AGT-009 (create new assets), AGT-010 (triage an issue) |
+| **Hybrid** | Auto-detected for you, OR invokable directly | SKILL-workflow-orchestrator, AGT-002 (plan projects) |
+| **Orchestrated** | Only used by other agents — never invoked directly | AGT-001 (chunking), CHK-010 (safety checks) |
+
+The plugin `README.md` files specify the usage type for every asset they contain.
+
+---
+
+## Creating New Plugins or Assets
+
+To create or update marketplace assets, invoke **AGT-009 MarketplaceContributor** directly:
+
+```
+"create a new agent spec for X"
+"update AGT-010 with new triage rules"
+"scaffold plugin-local-llm-core to add AGT-017"
+```
+
+Read `CONTRIBUTING.md` for full conventions. AGT-009 follows these standards automatically.
+
+---
+
+## Troubleshooting
+
+| Problem | Solution |
+|---------|----------|
+| Copilot Chat doesn't show your agents | **Close all Copilot Chat sessions** and start a fresh one — agents load on session start, not while a session is active |
+| Orchestrator skill not auto-triggering | Verify `SKILL-workflow-orchestrator.md` is in `.agents/skills/` (correct subdirectory matters for auto-detection) |
+| Asset not loaded despite being installed | Check the plugin `README.md` for the exact install path — each asset type goes to a specific directory within `.agents/` |
+| Dependencies error when installing plugin 2+ | Install `plugin-local-llm-core` first — other plugins may reference its knowledge packs |
+| "The .agents folder is not visible" | `.agents` starts with a dot (hidden folder). In Explorer, enable **View > Show > Hidden items** or just type the path directly |
+
+---
+
+## Plugin Discovery
+
+Browse `plugins/` in this repo to find available plugins by category:
+
+| Category | Plugin |
+|----------|--------|
+| Core constraint mitigation | `plugin-local-llm-core` |
+| Full software engineering | `plugin-software-engineering` |
+| GitHub bridge | `plugin-github-integration` |
+| Safety layer | `plugin-safety-gates` |
+
+Each plugin's `README.md` answers: **What it does**, **When to install it**, and **Which assets it installs**.

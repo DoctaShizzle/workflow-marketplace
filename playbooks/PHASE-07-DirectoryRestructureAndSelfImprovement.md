@@ -74,7 +74,7 @@ workflow-marketplace/
 │   └── SKL-004-DiffBasedEdit.md        ← keep existing
 │
 ├── orchestration/templates/          # Documentation templates (TPL-XXX)
-│   ├── TPL-001-DesignDoc.md           ← MOVED from design-workflow/templates/
+│   ├── TPL-001-DesignDoc.md           ← NEW (future template)
 │   ├── TPL-002-ProblemStatement.md     ← keep existing
 │   ├── TPL-003-Specification.md        ← keep existing (need to verify path)
 │   └── TPL-015-ADR.md                ← NEW (Phase 3)
