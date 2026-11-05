@@ -62,21 +62,16 @@ For repo-specific hooks:
 
 ## Artifact Creation Rules
 
-All artifact schemas are defined authoritatively in `ASSETS-SPECIFICATIONS.md`. AGT-009 defers to that file for required fields, sections, and formatting rules per artifact type. Read it before creating or modifying any asset.
+All artifact schemas are defined authoritatively in `ASSETS-SPECIFICATIONS.md`. marketplace-contributor defers to that file for required fields, sections, and formatting rules per artifact type. Read it before creating or modifying any asset.
 
 **Quick reference:**
 
 | Artifact Type | File Pattern | Path |
 |---------------|-------------|------|
-| Agent Spec | `AGT-{descriptive-name}.agent.md` | Plugin's `assets/{folder}/` |
-| Orchestrator Skill | `SKILL.md` | `plugins/{plugin}/assets/main-orchestrator/` |
-| Reusable Skill Pack | `SKL-{descriptive-name}.md` | `plugins/{plugin}/assets/skills/` |
-| Template | `TPL-{descriptive-name}` | Plugin's `templates/` directory |
-| Checklist | `CHK-{descriptive-name}.md` | `plugins/plugin-safety-gates/assets/checklists/` |
-| Knowledge Pack | `KP-{descriptive-name}.md` | Plugin's `assets/knowledge-packs/` |
-| Repo Hook | `.instructions.md` / `.agent.md` | TARGET WORKSPACE root |
+| Agent Spec | `{functional-name}.agent.md` (kebab-case) | Plugin's `agents/` |
+| Skill | `SKILL.md` | `skills/<name>/SKILL.md` |
 
-> ⚠️ **Agent frontmatter ID stays numeric** (e.g. `id: AGT-001`) for catalog.json identity. **Filename uses descriptive name** (per PHASE-09).
+> ⚠️ **Agent frontmatter ID stays numeric** (e.g. `id: AGT-001`) for catalog.json identity. **Filename uses kebab-case functional name**.
 
 ### Repo Hook (.instructions.md, .agent.md, etc.) — goes in TARGET WORKSPACE root
 **Required fields:** Clear scope of which marketplace conventions to activate, any overrides

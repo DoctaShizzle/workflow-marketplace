@@ -1,3 +1,13 @@
+---
+description: "Split large design documents (MD files) into processable chunks without losing cross-references. Orchestrated-only — invoked when AGT-002 or a manual task detects design docs exceeding context limits."
+usage: orchestrated
+status: ready
+created: 2026-11-05
+id: AGT-005
+type: agent
+category: Task Decomposition
+---
+
 # Agent: DesignChunker
 
 ## Purpose

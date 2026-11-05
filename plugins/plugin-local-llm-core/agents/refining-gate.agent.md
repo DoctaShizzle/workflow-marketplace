@@ -1,3 +1,13 @@
+---
+description: "Validate design documents reach a ready-to-code state before coding begins. Orchestrated-only — auto-invoked by PhasedPlanner when a planning phase completes and the user signals readiness to code."
+usage: orchestrated
+status: ready
+created: 2026-11-05
+id: AGT-006
+type: agent
+category: Safety
+---
+
 # Agent: RefiningGate
 
 ## Purpose

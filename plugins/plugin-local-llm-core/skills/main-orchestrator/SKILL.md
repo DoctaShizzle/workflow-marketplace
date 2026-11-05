@@ -400,7 +400,7 @@ All auto-mode actions require CHK-010-AutonomySafetyChecklist to pass first. Man
 When any agent encounters an unresolvable scenario in auto mode:
 1. Record failure + root cause in `playbooks/LESSONS-{date}.md`
 2. Identify which asset/agent/workflow/validation is missing
-3. Create proposed improvement using AGT-009 scaffolding
+3. Create proposed improvement using marketplace-contributor scaffolding
 4. In manual mode: inform user what happened + proposed fix
 5. In auto mode: create PR with the marketplace improvement (never silently self-modify)
 

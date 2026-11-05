@@ -99,9 +99,9 @@ Every asset has a usage type that determines how you interact with it:
 
 | Usage | Meaning | Example |
 |-------|---------|---------|
-| **Direct** | You invoke explicitly by name/command | AGT-009 (create new assets), AGT-010 (triage an issue) |
-| **Hybrid** | Auto-detected for you, OR invokable directly | SKILL-workflow-orchestrator, AGT-002 (plan projects) |
-| **Orchestrated** | Only used by other agents — never invoked directly | AGT-001 (chunking), CHK-010 (safety checks) |
+| **Direct** | You invoke explicitly by name/command | marketplace-contributor (create new assets), AGT-010 (triage an issue) |
+| **Hybrid** | Auto-detected for you, OR invokable directly | SKILL-workflow-orchestrator, phased-planner (plan projects) |
+| **Orchestrated** | Only used by other agents — never invoked directly | chunk-processor (chunking), CHK-010 (safety checks) |
 
 The plugin `README.md` files specify the usage type for every asset they contain.
 
@@ -109,7 +109,7 @@ The plugin `README.md` files specify the usage type for every asset they contain
 
 ## Creating New Plugins or Assets
 
-To create or update marketplace assets, invoke **AGT-009 MarketplaceContributor** directly:
+To create or update marketplace assets, invoke **MarketplaceContributor** directly:
 
 ```
 "create a new agent spec for X"
@@ -117,7 +117,7 @@ To create or update marketplace assets, invoke **AGT-009 MarketplaceContributor*
 "scaffold plugin-local-llm-core to add AGT-017"
 ```
 
-Read `CONTRIBUTING.md` for full conventions. AGT-009 follows these standards automatically.
+Read `CONTRIBUTING.md` for full conventions. MarketplaceContributor follows these standards automatically.
 
 ---
 

@@ -1,6 +1,6 @@
 # Asset Creation Standards
 
-These are the conventions for creating **marketplace assets** that AGT-009 MarketplaceContributor follows when generating new artifacts. Every asset file goes through this standard to ensure consistency across plugins.
+These are the conventions for creating **marketplace assets** that marketplace-contributor follows when generating new artifacts. Every asset file goes through this standard to ensure consistency across plugins.
 
 Supported artifact types: **Agent Spec** (`.agent.md`), **Skill** (`SKILL.md`). Skills may bundle reference files (prompts, checklists, templates, knowledge packs) inside a `references/` subdirectory. Reference files have no standalone lifecycle — they only exist as artifacts attached to a skill.
 
@@ -14,8 +14,8 @@ Before creating assets, understand the required plugin directory structure. Ever
 plugins/plugin-{name}/
 ├── plugin.json          ← REQUIRED by VS Code for discovery
 ├── README.md            ← Human-readable description, installation instructions
-├── agents/              ← Agent spec files (*.agent.md)
-│   └── AGT-NNN.agent.md
+├── agents/              ← Agent spec files (*.agent.md) in kebab-case
+│   └── {functional-name}.agent.md
 ├── skills/              ← SKILL.md in kebab-case subfolders
 │   └── <skill-name>/
 │       ├── SKILL.md     ← Skill definition (registered in plugin.json)
@@ -44,7 +44,8 @@ Every plugin MUST have a `plugin.json` at its root. This is the ONLY file VS Cod
   "extensions": {
     "com.github.copilot": {
       "agents": [
-        { "name": "agent-name", "path": "agents/AGT-XXX.agent.md" }
+        { "name": "chunk-processor", "path": "agents/chunk-processor.agent.md" },
+        { "name": "phased-planner", "path": "agents/phased-planner.agent.md" }
       ],
       "skills": [
         { "name": "skill-name", "path": "skills/skill-folder/SKILL.md" }
@@ -61,7 +62,7 @@ Every plugin MUST have a `plugin.json` at its root. This is the ONLY file VS Cod
 - Agent files go under `extensions.com.github.copilot.agents` as arrays of `{name, path}` objects
 - Skill entries go under `extensions.com.github.copilot.skills` as arrays of `{name, path}` objects
 - **Remove** `id`, `displayName`, `category`, `engines.vscode`, and `contributes` — these are VS Code extension fields that agent plugins do NOT use
-- All paths are relative to the plugin root (e.g., `agents/AGT-001.agent.md`, NOT `assets/...`)
+- All paths are relative to the plugin root (e.g., `agents/chunk-processor.agent.md`, NOT `assets/...`)
 - Include only components that actually exist — use empty arrays for unused component types (`agents: []`)
 - **Always bump version on every change.** Without version bumps, VS Code's update system won't detect changes:
   - PATCH (0.1.0 → 0.1.1): Asset additions, minor docs
@@ -77,7 +78,7 @@ Every plugin MUST have a `plugin.json` at its root. This is the ONLY file VS Cod
 
 | Artifact Type | File Pattern | Path |
 |---------------|-------------|------|
-| Agent Spec | `AGT-{descriptive-name}.agent.md` | Plugin's `agents/` |
+| Agent Spec | `{functional-name}.agent.md` (kebab-case) | Plugin's `agents/` |
 | Skill | `SKILL.md` | `skills/<skill-name>/SKILL.md` |
 
 **Reference files** (bundled inside skill's `references/`, not independently registered):
@@ -120,37 +121,34 @@ Every marketplace repository MUST have a `marketplace.json` at its root. Without
 
 ## File Format: `.agent.md`
 
-Every agent spec is a single Markdown file with YAML frontmatter followed by sections. The filename MUST follow: `AGT-{NNN}-{Name}.agent.md`.
+Every agent spec is a single Markdown file with YAML frontmatter followed by sections. The filename MUST follow kebab-case convention: `{functional-name}.agent.md` (e.g., `chunk-processor.agent.md`).
 
-### Frontmatter
-
-#### Standard Fields (VS Code recognized)
+**Required frontmatter** — these fields are mandatory for VS Code discovery:
 
 ```yaml
 ---
 description: "Required. What this agent does and when to use it."    # For picker and discovery
-name: "Agent Name"                                                     # Optional, defaults to filename
-tools: [search, web, read]                                             # Optional: tool aliases or MCP references
-model: "Claude Sonnet 4"                                               # Optional: model name or array for fallback
-reasoning-effort: "high"                                               # Optional: low | medium | high | xhigh | max
-argument-hint: "Describe the input..."                                 # Optional: hint for user invocation
-user-invocable: true                                                   # Optional: show in agent picker (default: true)
-disable-model-invocation: false                                        # Optional: prevent subagent use (default: false)
+usage: hybrid | direct | orchestrated                                # Required: how the agent is invoked
+status: draft | ready                                                # Required: readiness state
+created: YYYY-MM-DD                                                  # Required: creation date
+id: AGT-NNN                                                          # Internal tracking ID
+name: "Agent Name"                                                   # Optional, defaults to filename
+tools: [search, web, read]                                           # Optional: tool aliases or MCP references
+model: "Claude Sonnet 4"                                             # Optional: model name or array for fallback
+reasoning-effort: "high"                                             # Optional: low | medium | high | xhigh | max
+argument-hint: "Describe the input..."                               # Optional: hint for user invocation
+user-invocable: true                                                 # Optional: show in agent picker (default: true)
+disable-model-invocation: false                                      # Optional: prevent subagent use (default: false)
 ---
 ```
 
-> ⚠️ Only `description` is required. All other fields above are optional and supported by VS Code.
+> ⚠️ **`description`, `usage`, `status`, and `created` are all required** — without them, the agent is invisible or ambiguous in the VS Code picker. All other fields above are optional.
 
-#### Internal Fields (AGT-009 conventions — store in body, not frontmatter)
+#### Internal Fields (store in Markdown body only)
 
 | Field | Purpose | Where to store |
 |---|---|---|
-| `id: AGT-NNN` | Internal agent identifier | Markdown body table or heading |
-| `type: agent` | Type classifier | Markdown body only |
-| `usage: direct\|hybrid\|orchestrated` | Invocation mode | Markdown body table |
-| `category: Task Decomposition\|Planning\|etc.` | Agent category | Markdown body table |
-| `created: YYYY-MM-DD` | Creation date | Markdown body metadata table |
-| `status: draft\|ready` | Readiness state | Markdown body metadata table |
+| `category: Task Decomposition\|Planning\|etc.` | Agent category | Markdown body metadata table |
 | `dependencies: [...]` | Other agents this agent depends on | Markdown body "Dependencies" section |
 | `skills: [...]` | Skills this agent auto-invokes | Markdown body "Dependencies" section |
 | `knowledgePacks: [...]` | Knowledge packs required | Markdown body "Dependencies" section |
@@ -199,12 +197,12 @@ Steps for autonomous operation...
 
 | Category | Purpose | Examples |
 |----------|---------|----------|
-| **Task Decomposition** | Split large work into manageable pieces | AGT-001 ChunkProcessor, AGT-005 DesignChunker |
-| **Planning** | Create structured plans from requirements | AGT-002 PhasedPlanner, AGT-012 Planner |
+| **Task Decomposition** | Split large work into manageable pieces | chunk-processor, design-chunker |
+| **Planning** | Create structured plans from requirements | phased-planner |
 | **Execution** | Perform actual work (code, review, etc.) | AGT-013 Implementer, AGT-014 Reviewer |
-| **Safety** | Validation and guardrails | AGT-006 RefiningGate, CHK-010 |
+| **Safety** | Validation and guardrails | refining-gate, CHK-010 |
 | **Integration** | Connect to external systems | AGT-016 ProjectBoardAgent |
-| **Harness** | Meta-agents for marketplace management | AGT-009 MarketplaceContributor |
+| **Harness** | Meta-agents for marketplace management | marketplace-contributor |
 
 ## When Usage = Direct
 
@@ -223,7 +221,7 @@ Use `hybrid` when the agent should be auto-detected AND invokable by name. This 
 
 Use `orchestrated` when the agent is ONLY used by other agents, never directly. It MUST be referenced by its parent agent(s) in the `dependencies` or `skills` frontmatter fields. Include a note:
 ```markdown
-> ⚠️ This agent is orchestrated only — it is invoked by AGT-XXX and should not be called directly.
+> ⚠️ This agent is orchestrated only — it is invoked by another agent and should not be called directly.
 ```
 
 ## Agent-to-Agent Communication Protocol
@@ -239,22 +237,25 @@ When agents call other agents, they follow this contract:
 
 ```markdown
 ---
-id: AGT-NNN
-name: AgentName
-type: agent
+description: "One-line purpose visible in agent picker."
 usage: hybrid | direct | orchestrated
-created: YYYY-MM-DD
-category: Category
-description: "What this agent does."
 status: draft | ready
-dependencies: []
-skills: []
-knowledgePacks: []
+created: YYYY-MM-DD
+id: AGT-NNN
 ---
 
-# AGT-NNN: Agent Name
+# {Functional Name}
 
-## Trigger Conditions
+## Metadata
+
+| Field | Value |
+|-------|-------|
+| ID | AGT-NNN |
+| Category | Task Decomposition\|Planning\|etc. |
+| Status | draft | ready |
+
+## Purpose
+What this agent does and when to use it.
 - Explicit: "..."
 - Auto-detect: when ... is needed or ... condition matches
 
@@ -286,7 +287,7 @@ knowledgePacks: []
 
 # Skill Spec Format (SKILL-XXX / named skills)
 
-When AGT-009 creates or updates a **skill**, it MUST follow this format. Out-of-the-box agents parse YAML frontmatter and `### Trigger Conditions` tables to discover and route to skills programmatically — no frontmatter means the skill is invisible to automation.
+When marketplace-contributor creates or updates a **skill**, it MUST follow this format. Out-of-the-box agents parse YAML frontmatter and `### Trigger Conditions` tables to discover and route to skills programmatically — no frontmatter means the skill is invisible to automation.
 
 ## Required Frontmatter (MUST be first in file)
 
@@ -294,7 +295,7 @@ When AGT-009 creates or updates a **skill**, it MUST follow this format. Out-of-
 
 ```yaml
 ---
-id: SKILL-{descriptive-name}  # or SKL-NNN if numbered
+id: SKILL-{descriptive-name}
 name: matching-folder-name  # kebab-case, MUST match directory name
 type: skill
 usage: direct | hybrid | orchestrated
@@ -335,10 +336,10 @@ Purpose, workflow/methods, patterns — freeform Markdown with consistent headin
 
 ## Intake: Asking About Missing Fields
 
-When creating a new skill, AGT-009 MUST ask the user about these fields during intake if not provided:
+When creating a new skill, marketplace-contributor MUST ask the user about these fields during intake if not provided:
 1. **category** — which category does this skill belong to? (Constraints / Orchestration / Safety / Integration / Harness)
 2. **usage** — should it be auto-detected (`hybrid`), manually invoked only (`direct`), or orchestrated only (`orchestrated`)?
 3. **auto-detection triggers** — what conditions would cause an agent to invoke this skill? Without these, the skill cannot be auto-discovered.
 4. **dependencies** — which other agents or skills does this skill depend on?
 
-If the user provides none of these, AGT-009 MUST stop and ask before proceeding. Never guess these fields for a new skill.
+If the user provides none of these, marketplace-contributor MUST stop and ask before proceeding. Never guess these fields for a new skill.

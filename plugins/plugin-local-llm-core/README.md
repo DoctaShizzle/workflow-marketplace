@@ -24,20 +24,16 @@ Install this if you:
 | Asset | Type | Install To | How Used |
 |-------|------|-----------|----------|
 | `SKILL-workflow-orchestrator` | skill | `.agents/skills/` | **Hybrid** — auto-detected for any multi-step task. Main entry point. |
-| AGT-001 ChunkProcessor | agent | `.agents/` | Orchestrated — used by the orchestrator and AGT-014 only |
-| AGT-002 PhasedPlanner | agent | `.agents/` | **Hybrid** — auto-detected + invokable for complex planning |
-| AGT-003 ContextPreservation | agent | `.agents/` | Orchestrated — used during phased execution |
-| AGT-004 IncrementalRefactorer | agent | `.agents/` | **Hybrid** — auto-detected + invokable for refactoring |
-| AGT-005 DesignChunker | agent | `.agents/` | Orchestrated — used by AGT-011 only |
-| AGT-006 RefiningGate | agent | `.agents/` | Orchestrated — validation gate before coding |
- AGT-009 MarketplaceContributor | agent | `.agents/` | **Direct** — invoked to create/update marketplace assets |
-| KP-001 LocalLLMConstraints | knowledge-pack | `.agents/knowledge-packs/` | Hybrid — auto-loaded for local LLM context |
-| KP-002 SafeRefactoringPatterns | knowledge-pack | `.agents/knowledge-packs/` | Orchestrated — referenced by AGT-004 |
-| SKL-001 ChunkingStrategy | skill | `.agents/skills/` | **Hybrid** — auto-detected + invokable |
-| SKL-002 CheckpointPattern | skill | `.agents/skills/` | **Hybrid** — auto-detected + invokable |
-| SKL-003 BoundedContext | skill | `.agents/skills/` | **Hybrid** — auto-detected + invokable |
-| SKL-004 DiffBasedEdit | skill | `.agents/skills/` | **Hybrid** — auto-detected + invokable |
-| WF-001 DesignToCode | workflow | `.agents/workflows/` | **Hybrid** — auto-detected + invokable |
+| chunk-processor | agent | `.agents/` | Orchestrated — used by phased-planner and AGT-014 only |
+| phased-planner | agent | `.agents/` | **Hybrid** — auto-detected + invokable for complex planning |
+| context-preservation | agent | `.agents/` | Orchestrated — used during phased execution |
+| incremental-refactorer | agent | `.agents/` | **Hybrid** — auto-detected + invokable for refactoring |
+| design-chunker | agent | `.agents/` | Orchestrated — used by AGT-011 only |
+| refining-gate | agent | `.agents/` | Orchestrated — validation gate before coding |
+| chunking-strategy | skill | `.agents/skills/` | **Hybrid** — auto-detected + invokable |
+| checkpoint-pattern | skill | `.agents/skills/` | **Hybrid** — auto-detected + invokable |
+| bounded-context | skill | `.agents/skills/` | **Hybrid** — auto-detected + invokable |
+| diff-based-edit | skill | `.agents/skills/` | **Hybrid** — auto-detected + invokable |
 
 ## Usage Type Legend
 

@@ -22,9 +22,9 @@ A plugin marketplace for VS Code Copilot agent customizations. Install agents an
 
 | Mode | Meaning | Example |
 |------|---------|---------|
-| **Direct** | You invoke explicitly | AGT-009 MarketplaceContributor — "create a new agent spec" |
+| **Direct** | You invoke explicitly | marketplace-contributor — "create a new agent spec" |
 | **Hybrid** | Invoked directly OR auto-detected by orchestrator | main-orchestrator skill — handles any multi-step task automatically |
-| **Orchestrated** | Only used by other agents — never called directly | AGT-001 ChunkProcessor — called by AGT-002 during phased planning |
+| **Orchestrated** | Only used by other agents — never called directly | chunk-processor — called by phased-planner during phased planning |
 
 ## Developer Resources
 

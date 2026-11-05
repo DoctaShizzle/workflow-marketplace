@@ -9,7 +9,7 @@
 
 ## Purpose
 
-AGT-009 **MarketplaceContributor** is the harness for growing the Workflow Marketplace. It enables:
+MarketplaceContributor is the harness for growing the Workflow Marketplace. It enables:
 
 - Creating new assets (agents, skills, templates, checklists, knowledge packs)
 - Extending marketplace conventions (adding new artifact types or schemas)
@@ -28,12 +28,11 @@ Install this if you:
 
 | Asset | Type | Install To | How Used |
 |-------|------|-----------|----------|
-| AGT-009 MarketplaceContributor | agent | `.agents/` | **Direct** — invoked to create/update marketplace assets. Not auto-detected. |
-| ASSETS-SPECIFICATIONS (SPEC-001) | specification | `.agents/` | **Hybrid** — auto-loaded as context for asset creation; referenced directly when you need to understand the agent spec format. |
+| marketplace-contributor | agent | `.agents/` | **Direct** — invoked to create/update marketplace assets. Not auto-detected. |
 
 ## Usage Examples
 
-Invoke AGT-009 directly in Copilot Chat:
+Invoke marketplace-contributor directly in Copilot Chat:
 
 ```
 > create a new agent spec for code review
@@ -41,7 +40,7 @@ Invoke AGT-009 directly in Copilot Chat:
 > extend the marketplace conventions with a new artifact type called "workflow"
 ```
 
-AGT-009 will guide you through its 4-phase workflow: **Interview → Scaffold → Validate → Integrate**.
+marketplace-contributor will guide you through its 4-phase workflow: **Interview → Scaffold → Validate → Integrate**.
 
 ## Asset Creation Standards
 

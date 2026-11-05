@@ -12,12 +12,12 @@ This workspace is an **agent plugin marketplace** — a collection of reusable a
 
 The only plugin you need for basic workflow orchestration. It provides:
 
-- **ChunkProcessor** (AGT-001): Splits large tasks into bounded chunks
-- **PhasedPlanner** (AGT-002): Decomposes tasks into phased execution plans with checkpoints
-- **ContextPreservation** (AGT-003): Manages checkpoint files between phases
-- **IncrementalRefactorer** (AGT-004): Multi-file refactors with safety gates
-- **DesignChunker** (AGT-005): Splits large design docs into bounded chunks
-- **RefiningGate** (AGT-006): Validation gate before coding phase
+- **chunk-processor** (AGT-001): Splits large tasks into bounded chunks
+- **phased-planner** (AGT-002): Decomposes tasks into phased execution plans with checkpoints
+- **context-preservation** (AGT-003): Manages checkpoint files between phases
+- **incremental-refactorer** (AGT-004): Multi-file refactors with safety gates
+- **design-chunker** (AGT-005): Splits large design docs into bounded chunks
+- **refining-gate** (AGT-006): Validation gate before coding phase
 - **WorkflowOrchestrator** (main orchestrator SKILL.md): Auto-detects mode, routes to agents, applies constraints
 
 ### Knowledge Packs

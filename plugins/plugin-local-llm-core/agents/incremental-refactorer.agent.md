@@ -1,3 +1,13 @@
+---
+description: "Safely refactor large codebases through bounded incremental passes with verifiable checkpoints. Auto-detects when a task involves renaming, restructuring, or API changes across multiple files."
+usage: hybrid
+status: draft
+created: 2026-11-05
+id: AGT-004
+type: agent
+category: Execution
+---
+
 # Agent: IncrementalRefactorer
 
 ## Metadata

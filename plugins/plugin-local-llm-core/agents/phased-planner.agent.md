@@ -1,3 +1,13 @@
+---
+description: "Decompose tasks into phased execution plans with checkpoints, state transfers, and validation gates. Auto-detects when a task requires multi-phase coordination."
+usage: hybrid
+status: ready
+created: 2026-11-05
+id: AGT-002
+type: agent
+category: Planning
+---
+
 # Agent: PhasedPlanner
 
 ## Metadata
