@@ -32,6 +32,7 @@ These are detailed specifications used when building/debugging the orchestrator 
 | AGT-006 | RefiningGate | Validation gate before coding phase |
 | AGT-007 | WorkflowOrchestrator | Silent orchestrator (logic is in the main skill) |
 | AGT-008 | WebResearcher | Structured market research with bounded passes |
+| AGT-009 | MarketplaceContributor | Harness for creating new marketplace artifacts and repo-specific hooks |
 
 ## Knowledge Packs
 
