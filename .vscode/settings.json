@@ -1,0 +1,20 @@
+// VS Code settings for agent plugin discovery.
+// Run "Chat: Open Customizations" → Plugins to browse your marketplace.
+// See https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference
+
+{
+  // Register each plugin directory so VS Code can discover agents and skills.
+  // Set to true to enable, false to keep registered but disabled.
+  //"chat.pluginLocations": {
+  //  "c:\\Users\\stijn\\source\\repos\\workflow-marketplace\\plugins\\plugin-local-llm-core": true,
+  //  "c:\\Users\\stijn\\source\\repos\\workflow-marketplace\\plugins\\plugin-safety-gates": true,
+  //  "c:\\Users\\stijn\\source\\repos\\workflow-marketplace\\plugins\\plugin-github-integration": true,
+  //  "c:\\Users\\stijn\\source\\repos\\workflow-marketplace\\plugins\\plugin-software-engineering": true
+  //},
+
+  // Optional: register your repo as a marketplace source for browsing.
+  // Uncomment when ready to use the Browse experience.
+  "chat.plugins.marketplaces": [
+    "stijn/workflow-marketplace"
+  ]
+}
