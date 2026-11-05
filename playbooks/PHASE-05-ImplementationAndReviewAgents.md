@@ -90,8 +90,8 @@ Reads implementation plans from AGT-012 and executes against a linked GitHub rep
    - AGT-003 ContextPreservation: maintains state between file edits
    - AGT-004 IncrementalRefactorer: safe multi-file changes in passes
    - AGT-005 DesignChunker: if chunk is too large, re-chunks internally
-4. Commits to feature branch with conventional commit message
-5. Creates PR when all chunks complete or needs human review mid-stream
+- Commits to feature branch with conventional commit message (one commit per logical chunk)
+- Creates one PR at end covering all chunks; opens intermediate PRs only if human review is needed mid-stream
 6. Never commits directly to main/master/production
 
 ## Safety Rules (non-negotiable)
@@ -196,9 +196,9 @@ Verify that all requirements from the triaged issue map to implementation artifa
 Coverage gaps are NOT fatal errors — they're warnings that must be reviewed by human in manual mode, or trigger a follow-up chunk in auto mode if the gap is in implementation (not design).
 ```
 
-### 4. Update MARKETPLACE.md
+### 4. Update catalog.json
 
-Add AGT-013, AGT-014, AGT-015 to Reference Agents table.
+Add AGT-013, AGT-014, AGT-015, and AGT-018 entries with id, type, name, packagePath, sourcePath, usage, installTo, howUsed.
 
 ## Acceptance Criteria
 

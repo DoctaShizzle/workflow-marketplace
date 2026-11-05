@@ -35,9 +35,7 @@ workflow-marketplace/
 │   │   ├── AGT-004-IncrementalRefactorer.md   ← keep existing
 │   │   ├── AGT-005-DesignChunker.md           ← keep existing
 │   │   ├── AGT-006-RefiningGate.md            ← keep existing
-│   │   ├── (removed � content merged into main-orchestrator/SKILL.md)
-│   │   ├── AGT-008-WebResearcher.md           ← keep existing
-│   │   ├── AGT-009-MarketplaceContributor.md  ← keep existing
+│   │   ├── AGT-009-MarketplaceContributor.md  ← keep existing (from plugin-asset-builder)
 │   │   ├── AGT-010-IssueTriage.md            ← NEW (Phase 2)
 │   │   ├── AGT-011-Architect.md              ← NEW (Phase 3)
 │   │   ├── AGT-012-Planner.md                ← NEW (Phase 3)
@@ -75,8 +73,8 @@ workflow-marketplace/
 │
 ├── orchestration/templates/          # Documentation templates (TPL-XXX)
 │   ├── TPL-001-DesignDoc.md           ← NEW (future template)
-│   ├── TPL-002-ProblemStatement.md     ← keep existing
-│   ├── TPL-003-Specification.md        ← keep existing (need to verify path)
+│   ├── TPL-002-ProblemStatement.md     ← needs verification (may not exist)
+│   ├── TPL-003-Specification.md        ← needs verification (may not exist)
 │   └── TPL-015-ADR.md                ← NEW (Phase 3)
 │
 ├── orchestration/checklists/         # Safety/validation checklists (CHK-XXX)
@@ -125,13 +123,13 @@ This protocol applies to auto-mode execution ONLY. In manual mode, the orchestra
 
 - [ ] All existing artifacts accounted for — nothing lost in restructure
 - [ ] New directory structure is logically grouped by concern (not artifact type)
-- [ ] MARKETPLACE.md fully updated with new agents/workflows/templates/checklists
+- [ ] catalog.json fully updated with all new agents/workflows/templates/checklists
 - [ ] Self-improvement protocol documented as permanent rule
 - [ ] README.md updated to explain dual-mode + workspace hook activation
 
 ## Execution Notes
 
 - This is a move operation, not content changes — existing file contents are preserved
-- Move files in this order: create new dirs → move content → update references → verify MARKETPLACE.md
+- Move files in this order: create new dirs → move content → update references → verify catalog.json
 - After restructure, test that SKILL-workflow-orchestrator.md still loads and triggers correctly
 - Update all relative path references in agent specs that point to other marketplace artifacts

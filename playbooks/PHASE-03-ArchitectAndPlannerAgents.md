@@ -40,10 +40,6 @@ Companion to AGT-015-CoverageAgent: Coverage finds omissions, Consistency finds 
 ThreadHandoff = "give me text to paste into my next thread"
 MemoryLibrarian = "convert this context into files that become persistent memory"
 The orchestrator must prefer MemoryLibrarian over ThreadHandoff whenever workspace files can be written.
-| Created | 2026-11-05 |
-| Depends On | PHASE-02, KP-001 constraints, AGT-005-DesignChunker already exists |
-
-## Objective
 
 Create AGT-011 (Architect) and AGT-012 (Planner) — the two agents that transform triaged issues into actionable implementation plans. These extend existing marketplace patterns (AGT-002 PhasedPlanner, AGT-005 DesignChunker, TPL-001 DesignDoc) rather than inventing new patterns from scratch.
 
@@ -52,7 +48,7 @@ Create AGT-011 (Architect) and AGT-012 (Planner) — the two agents that transfo
 - PHASE-02 validated: AGT-010 works in both modes
 - AGT-002-PhasedPlanner spec exists (already in marketplace — will be reused, not recreated)
 - AGT-005-DesignChunker spec exists (already in marketplace)
-- TPL-001 DesignDoc template exists (needs to be verified for ADR compatibility)
+- TPL-015 ADR template (created during this phase)
 
 ## Artifacts to Create/Modify
 
@@ -154,10 +150,10 @@ What did we decide to do? Clear, unambiguous statement.
 **Approved by:** {human|AGT-014-Reviewer} on YYYY-MM-DD  
 ```
 
-### 4. Update MARKETPLACE.md
+### 4. Update catalog.json
 
-Add AGT-011, AGT-012 to Reference Agents table.
-Add TPL-015 (ADR template) to Templates section.
+Add AGT-011 and AGT-012 entries with id, type, name, packagePath, sourcePath, usage, installTo, howUsed.
+Add TPL-015 (ADR template) entry.
 
 ## Acceptance Criteria
 

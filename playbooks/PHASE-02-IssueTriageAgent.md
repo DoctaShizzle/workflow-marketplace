@@ -22,10 +22,6 @@ When you create AGT-010, ensure it supports both:
 - Auto mode: reads from GitHub, creates PRs (for autonomous operation)
 
 The roadmap's Principle 3 (Context Is Not Memory) means this agent MUST output a persistent triage asset, not just a chat response. Store the triage as an MD file that survives session boundaries.
-| Created | 2026-11-05 |
-| Depends On | PHASE-01-DualModeSystem, GH integration layer (Phase 4 can be concurrent) |
-
-## Objective
 
 Create AGT-010 (IssueTriageAgent) — the agent that classifies issues, estimates complexity, identifies dependencies, and determines which workflow to run. This is the first "execution" agent because it's the entry point for any GitHub-connected marketplace activation.
 
@@ -79,9 +75,9 @@ The triage agent needs a decision matrix mapping issue characteristics to workfl
 | Architectural change | Cross-cutting concerns | WF-003 (ADR Creation) | ADR draft → Review gate → Approval |
 | Task/small fix | Single component | WF-002 (IssueLifecycle, trimmed) | Implementation → Coverage check → PR |
 
-### 3. Update MARKETPLACE.md
+### 3. Update catalog.json
 
-Add AGT-010 to Reference Agents table.
+Add AGT-010 entry with id, type, name, packagePath, sourcePath, usage, installTo, howUsed.
 
 ## Acceptance Criteria
 

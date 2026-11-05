@@ -31,7 +31,7 @@ Build the GitHub integration abstraction layer that enables all auto-mode operat
 
 ## Prerequisites
 
-- PHASE-01 validated: mode system must exist before auto-mode can function
+- Phase 1 (DualModeSystem) completed: mode system works in SKILL-workflow-orchestrator.md
 - CHK-010-AutonomySafetyChecklist exists (from Phase 1)
 
 **Note:** While this phase can technically run in parallel with Phases 2-3, I recommend sequencing it after Phase 3 because the integration layer's interface contract will be informed by what agents actually need from GitHub.
@@ -165,9 +165,9 @@ When adding new providers:
 3. Test with CHK-010 safety checks before marking as production-ready
 ```
 
-### 5. Update MARKETPLACE.md
+### 5. Update catalog.json
 
-Add "Integrations" section to registry.
+Add integrations entry for the GH abstraction layer (GH-ABSTRACTION, GH-MCP-PROVIDER, GH-CLI-FALLBACK, PROVIDER-REGISTRY).
 
 ## Acceptance Criteria
 

@@ -168,9 +168,9 @@ Maintains GitHub Projects board awareness and synchronization with marketplace w
 - Conflicts between marketplace state and board state must be reported to user, never resolved silently
 ```
 
-### 6. Update MARKETPLACE.md
+### 6. Update catalog.json
 
-Add Workflows section and new agents (AGT-013 through AGT-016).
+Add WF-002 through WF-005 workflow entries and AGT-016 agent entry with id, type, name, packagePath, sourcePath, usage, installTo, howUsed.
 
 ## Acceptance Criteria
 
