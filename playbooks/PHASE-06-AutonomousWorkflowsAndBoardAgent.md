@@ -48,7 +48,9 @@ Define reusable workflows that chain agents together, and create AGT-016 (Projec
 
 ## Artifacts to Create/Modify
 
-### 1. WF-002-IssueLifecycle Workflow (`orchestration/workflows/WF-002-IssueLifecycle.md`)
+### 1. WF-002-IssueLifecycle Workflow (`orchestration/workflows/WF-issue-lifecycle.md`)
+
+> **Naming convention from Phase 9:** Use `WF-issue-lifecycle.md`, NOT `WF-002-IssueLifecycle.md`.
 
 ```markdown
 # Workflow: Issue Lifecycle (Auto-Mode Pipeline)
@@ -81,7 +83,9 @@ Same agent chain, but each step outputs to workspace MD files. You review and ap
 - If agent encounters unexpected state at ANY step → stop and report to user, do not guess
 ```
 
-### 2. WF-003-ADRLifecycle Workflow (`orchestration/workflows/WF-003-ADRLifecycle.md`)
+### 2. WF-003-ADRLifecycle Workflow (`orchestration/workflows/WF-adr-lifecycle.md`)
+
+> **Naming convention from Phase 9:** Use `WF-adr-lifecycle.md`, NOT `WF-003-ADRLifecycle.md`.
 
 ```markdown
 # Workflow: Architecture Decision Record Lifecycle
@@ -102,7 +106,9 @@ For when a design decision needs formal documentation and approval.
 - No automatic status changes — humans set status to accepted/deferred/rejected
 ```
 
-### 3. WF-004-DocRefactor Workflow (`orchestration/workflows/WF-004-DocRefactor.md`)
+### 3. WF-004-DocRefactor Workflow (`orchestration/workflows/WF-doc-refactor.md`)
+
+> **Naming convention from Phase 9:** Use `WF-doc-refactor.md`, NOT `WF-004-DocRefactor.md`.
 
 ```markdown
 # Workflow: Documentation Refactoring Pipeline
@@ -121,7 +127,9 @@ For when documentation needs review, expansion, or restructuring.
 CoverageAgent produces gap list. You write documentation changes manually or review AGT-013's draft diffs.
 ```
 
-### 4. WF-005-RepoOnboarding Workflow (`orchestration/workflows/WF-005-RepoOnboarding.md`)
+### 4. WF-005-RepoOnboarding Workflow (`orchestration/workflows/WF-repo-onboarding.md`)
+
+> **Naming convention from Phase 9:** Use `WF-repo-onboarding.md`, NOT `WF-005-RepoOnboarding.md`.
 
 ```markdown
 # Workflow: Marketplace Repository Onboarding
@@ -144,7 +152,9 @@ Activates marketplace hooks in any repository so it can receive agent-driven wor
 - `.agent.md` — auto-mode behavior declarations for this workspace
 ```
 
-### 5. AGT-016-ProjectBoardAgent Spec (`orchestration/subagents/AGT-016-ProjectBoardAgent.md`)
+### 5. AGT-016-ProjectBoardAgent Spec (`orchestration/subagents/AGT-project-board-manager.agent.md`)
+
+> **Naming convention from Phase 9:** Use `AGT-project-board-manager.agent.md`, NOT `AGT-016-ProjectBoardAgent.md`.
 
 ```markdown
 ## Purpose

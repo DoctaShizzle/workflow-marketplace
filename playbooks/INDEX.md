@@ -14,8 +14,8 @@ This directory contains the phased implementation roadmap for growing the Workfl
 | — | MemoryLibrarian (AGT-017) | Patch into Phase 3+ — compaction must create assets (ADRs, decision logs), not summaries | TBD |
 | — | ConsistencyAuditor (AGT-018) | Patch into Phase 5+ — detect contradictions/duplication across session artifacts | TBD |
 | 6 | AutonomousWorkflows | Define WF-002 through WF-005 (agent chains); create AGT-016 (ProjectBoardAgent) | TBD |
-| 7 | DirectoryRestructureAndSelfImprovement | Organize marketplace for discoverability; codify self-improvement protocol | DONE |
 | 8 | CleanupAutoModeGate | Remove non-functional gate and orphaned internal details from SKILL.md; enable auto mode | TBD |
+| 9 | NamingConventionReform | Rename all agent, checklist, workflow, knowledge pack, and skill pack files to descriptive functional names (AGT-001 → AGT-chunk-processor); keep ID prefix but drop numbers | TBD |
 
 ## Phase Dependencies
 
@@ -36,13 +36,10 @@ PHASE 1 ────────────────────────
                                   Phase 6
                                         │
                                         ▼
-                                   PHASE 6
+                                   PHASE 8
                                         │
                                         ▼
-                                   PHASE 7
-                                        │
-                                        ▼
-                                   PHASE 8 (last)
+                                   PHASE 9 (last)
                                      Enable auto mode
 ```
 

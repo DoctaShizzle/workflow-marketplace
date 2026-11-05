@@ -33,7 +33,9 @@ Create AGT-010 (IssueTriageAgent) — the agent that classifies issues, estimate
 
 ## Artifacts to Create/Modify
 
-### 1. AGT-010-IssueTriage Agent Spec (`orchestration/subagents/AGT-010-IssueTriage.md`)
+### 1. AGT-010-IssueTriage Agent Spec (`orchestration/subagents/AGT-issue-triage.agent.md`)
+
+> **Naming convention from Phase 9:** Use `AGT-issue-triage.agent.md`, NOT `AGT-010-IssueTriage.md`. Descriptive functional names, not sequential numbers.
 
 Dual-mode behavior:
 - **Manual:** Reads issue text (copied or linked), produces triage form as MD file in workspace

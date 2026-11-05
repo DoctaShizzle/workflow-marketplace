@@ -48,9 +48,13 @@ Create the execution agents that implement code, perform reviews, and verify cov
 - CHK-010-AutonomySafetyChecklist exists (from Phase 1)
 - AGT-011/AGT-012 specs exist (from Phase 3)
 
+> **Phase 9 note:** This phase creates agents in orchestration/subagents/. All new agent file names follow the convention defined in Phase 9.
+
 ## Artifacts to Create/Modify
 
-### 1. AGT-013-Implementer Agent Spec (`orchestration/subagents/AGT-013-Implementer.md`)
+### 1. AGT-013-Implementer Agent Spec (`orchestration/subagents/AGT-code-implementer.agent.md`)
+
+\u003e **Naming convention from Phase 9:** Use `AGT-code-implementer.agent.md`, NOT `AGT-013-Implementer.md`.
 
 The execution agent — transforms implementation plans into actual code changes via the GH integration layer.
 
@@ -127,7 +131,9 @@ implementation_plan:
 - Implementation status report (completed/remaining/pending review)
 ```
 
-### 2. AGT-014-Reviewer Agent Spec (`orchestration/subagents/AGT-014-Reviewer.md`)
+### 2. AGT-014-Reviewer Agent Spec (`orchestration/subagents/AGT-pr-reviewer.agent.md`)
+
+\u003e **Naming convention from Phase 9:** Use `AGT-pr-reviewer.agent.md`, NOT `AGT-014-Reviewer.md`.
 
 Extends AGT-006-RefiningGate with GitHub awareness and design-doc comparison.
 

@@ -50,9 +50,13 @@ Create AGT-011 (Architect) and AGT-012 (Planner) — the two agents that transfo
 - AGT-005-DesignChunker spec exists (already in marketplace)
 - TPL-015 ADR template (created during this phase)
 
+> **Phase 9 note:** When Phase 9 executes, it will rename all existing files to descriptive names. You only need to create files with the correct new convention for your artifacts.
+
 ## Artifacts to Create/Modify
 
-### 1. AGT-011-Architect Agent Spec (`orchestration/subagents/AGT-011-Architect.md`)
+### 1. AGT-011-Architect Agent Spec (`orchestration/subagents/AGT-architect-and-adrs.agent.md`)
+
+> **Naming convention from Phase 9:** Use `AGT-architect-and-adrs.agent.md`, NOT `AGT-011-Architect.md`.
 
 Extends AGT-005-DesignChunker with GitHub output capability and ADR generation.
 
@@ -81,7 +85,9 @@ Grounded in AGT-005 (design chunking) + TPL-001 (design doc structure).
 5. Marks design for human review before planning phase begins
 ```
 
-### 2. AGT-012-Planner Agent Spec (`orchestration/subagents/AGT-012-Planner.md`)
+### 2. AGT-012-Planner Agent Spec (`orchestration/subagents/AGT-implementation-planner.agent.md`)
+
+> **Naming convention from Phase 9:** Use `AGT-implementation-planner.agent.md`, NOT `AGT-012-Planner.md`.
 
 Extends AGT-002-PhasedPlanner + AGT-001-ChunkProcessor with Git strategy.
 
@@ -112,7 +118,9 @@ Create implementation plans from approved designs. Reuses existing patterns:
 4. Outputs plan → triggers AGT-013-Implementer if confidence threshold met
 ```
 
-### 3. ADR Template (`orchestration/templates/TPL-015-ADR.md`) — NEW artifact type
+### 3. ADR Template (`orchestration/templates/TPL-adr.md`) — NEW artifact type
+
+> **Naming convention from Phase 9:** Use `TPL-adr.md`, NOT `TPL-015-ADR.md`.
 
 Standard Architecture Decision Record format:
 

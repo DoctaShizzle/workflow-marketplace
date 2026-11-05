@@ -34,6 +34,8 @@ Build the GitHub integration abstraction layer that enables all auto-mode operat
 - Phase 1 (DualModeSystem) completed: mode system works in SKILL-workflow-orchestrator.md
 - CHK-010-AutonomySafetyChecklist exists (from Phase 1)
 
+> **Phase 9 note:** This phase creates doc files in orchestration/integrations/ with no AGT numbering — check Phase 9 for the exact naming convention.
+
 **Note:** While this phase can technically run in parallel with Phases 2-3, I recommend sequencing it after Phase 3 because the integration layer's interface contract will be informed by what agents actually need from GitHub.
 
 ## Artifacts to Create/Modify
