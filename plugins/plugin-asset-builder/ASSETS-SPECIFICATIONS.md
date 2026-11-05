@@ -104,7 +104,7 @@ Every marketplace repository MUST have a `marketplace.json` at its root. Without
   "publisher": "workflow-marketplace",
   "plugins": [
     {
-      "name": "local-llm-core@workflow-marketplace",
+      "name": "local-llm-core",
       "version": "0.2.0",
       "path": "plugins/plugin-local-llm-core",
       "readme": "README.md"
@@ -115,7 +115,7 @@ Every marketplace repository MUST have a `marketplace.json` at its root. Without
 
 **Rules:**
 - `$schema` is required — points to the marketplace schema
-- `name` must follow `<plugin>@<publisher>` format
+- Each plugin entry uses a **simple name only** (kebab-case, no `@publisher` suffix) — the qualified `<name>@<publisher>` identity is derived automatically from the marketplace context when installed
 - Each plugin entry maps to a folder under `plugins/`
 - **`readme` is required on every plugin entry** — tells VS Code which README to show when browsing or viewing the plugin's details. Use `"README.md"` to point to the plugin root's README file. Without it, VS Code cannot find or display the plugin's README.
 - **Update version in both the plugin's `plugin.json` AND here** when it changes
