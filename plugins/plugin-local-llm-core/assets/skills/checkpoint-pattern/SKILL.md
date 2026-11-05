@@ -1,13 +1,13 @@
 ---
 id: SKL-002
-name: CheckpointPattern
+name: checkpoint-pattern
 type: skill
 usage: hybrid
 category: Constraints
 created: 2026-11-05
 status: ready
 description: "Define how to save and restore state between phases of work. Critical for surviving session boundaries when context is lost."
-dependencies: [SKL-001]
+dependencies: ["SKL-001"]
 knowledgePacks: []
 ---
 

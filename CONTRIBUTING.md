@@ -87,16 +87,44 @@ Plus these sections after frontmatter:
 
 ### Skills (`SKILL.md`)
 
-Every skill spec MUST include:
+Every skill MUST live in its own folder named after the skill (kebab-case), with a `SKILL.md` file inside:
+
+```text
+assets/skills/<skill-name>/
+└── SKILL.md
+```
+
+The `name` field in frontmatter MUST match the folder name exactly. There is no separate "human readable" name and no alternative file naming convention.
+
+#### Required Frontmatter
+
 ```yaml
 ---
-id: SKILL-{NNN} or SKILL-{name}
-name: SkillName
+id: SKILL-{NNN}  # optional internal identifier
+name: skill-name  # kebab-case, MUST match folder name
 type: skill
-autoTriggers: "description of when this loads automatically"
-usage: hybrid | orchestrated
+usage: hybrid | direct | orchestrated
+category: Constraints | Orchestration | Safety | Integration | Harness
+description: "One-sentence summary of what this skill does."
 ---
 ```
+
+#### Required Sections (after frontmatter)
+
+- **Title** — `# Skill: {Name}` matching the `name` field in frontmatter
+- **Trigger Conditions** — explicit auto-trigger rules as a machine-parseable table
+- **Behavior** — step-by-step what the skill does
+- **Integration Points** — how it interacts with other agents/skills
+- **Known Limitations** — when it should NOT activate
+
+#### Naming Convention
+
+| ❌ Deprecated | ✅ Correct |
+|---|---|
+| `SKL-001-Skill.md` | `assets/skills/my-skill/SKILL.md` |
+| `SKILL-workflow-orchestrator` as filename | `assets/skills/workflow-orchestrator/SKILL.md` |
+
+**All skills MUST use the `SKILL.md` convention inside a kebab-case folder.** Named `.md` files are deprecated and will be removed in a future version.
 
 Plus:
 - **Trigger Conditions** — explicit auto-trigger rules (not just "when relevant")

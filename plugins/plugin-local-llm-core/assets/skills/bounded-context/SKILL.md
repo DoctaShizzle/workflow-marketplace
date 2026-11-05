@@ -1,14 +1,14 @@
 ---
 id: SKL-003
-name: BoundedContext
+name: bounded-context
 type: skill
 usage: hybrid
 category: Constraints
 created: 2026-11-05
 status: ready
 description: "Define clear boundaries for what the local LLM can reliably work on in a single context window. Prevents model losing-track by enforcing explicit scope limits."
-dependencies: [SKL-001]
-knowledgePacks: [KP-001]
+dependencies: ["SKL-001"]
+knowledgePacks: ["KP-001"]
 ---
 
 # Skill: BoundedContext

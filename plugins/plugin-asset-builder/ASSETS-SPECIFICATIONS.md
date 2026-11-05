@@ -59,14 +59,12 @@ Every plugin MUST have a `plugin.json` at its root. This is the ONLY file VS Cod
 | Artifact Type | File Pattern | Path |
 |---------------|-------------|------|
 | Agent Spec | `AGT-{descriptive-name}.agent.md` | Plugin's `assets/{folder}/` |
-| Orchestrator Skill | `SKILL.md` | `plugins/{plugin}/assets/main-orchestrator/` |
-| Reusable Skill Pack | `SKL-{descriptive-name}.md` | `plugins/{plugin}/assets/skills/` |
+| Skill | `SKILL.md` | `plugins/{plugin}/assets/skills/<skill-name>/` |
 | Template | `TPL-{descriptive-name}` | Plugin's `templates/` directory |
 | Checklist | `CHK-{descriptive-name}.md` | `plugins/plugin-safety-gates/assets/checklists/` |
 | Knowledge Pack | `KP-{descriptive-name}.md` | Plugin's `assets/knowledge-packs/` |
-| Workflow | `WF-NNN-{Name}.md` | Plugin's `assets/workflows/` |
 
-> ⚠️ **Old conventions removed:** `catalog.json` and `PLUGIN.md` are no longer maintained. Each plugin manages its own assets in `plugin.json`. For internal tracking, maintain `catalog.json` separately but it is not required by VS Code.
+> ⚠️ **Old conventions removed:** `catalog.json`, `PLUGIN.md`, and named `.md` skill files (e.g. `SKL-*.md`) are no longer maintained. All skills MUST use the `SKILL.md` convention inside a kebab-case folder that matches the `name` field.
 
 ## Marketplace Discovery (required for browsing)
 

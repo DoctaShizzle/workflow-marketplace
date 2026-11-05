@@ -1,6 +1,6 @@
 ---
 id: SKL-001
-name: ChunkingStrategy
+name: chunking-strategy
 type: skill
 usage: hybrid
 category: Constraints
@@ -8,7 +8,7 @@ created: 2026-11-05
 status: ready
 description: "Method for splitting large tasks, documents, or codebases into bounded chunks that fit within local LLM context window limits."
 dependencies: []
-knowledgePacks: [KP-001]
+knowledgePacks: ["KP-001"]
 ---
 
 # Skill: ChunkingStrategy
