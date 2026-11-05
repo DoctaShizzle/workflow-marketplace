@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "local-llm-core",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Bounded design-to-code workflows — context overflow mitigation, phased planning, and safe refactoring for local LLMs.",
   "homepage": "https://github.com/stijn/workflow-marketplace/blob/main/plugins/plugin-local-llm-core/README.md",
   "repository": "https://github.com/stijn/workflow-marketplace",
@@ -9,12 +9,12 @@
   "extensions": {
     "com.github.copilot": {
       "agents": [
-        { "name": "chunk-processor", "path": "assets/chunk-processor/AGT-001.agent.md" },
-        { "name": "phased-planner", "path": "assets/phased-planner/AGT-002.agent.md" },
-        { "name": "context-preservation", "path": "assets/context-preservation/AGT-003.agent.md" },
-        { "name": "incremental-refactorer", "path": "assets/incremental-refactorer/AGT-004.agent.md" },
-        { "name": "design-chunker", "path": "assets/design-chunker/AGT-005.agent.md" },
-        { "name": "refining-gate", "path": "assets/refining-gate/AGT-006.agent.md" }
+        { "name": "chunk-processor", "path": "agents/AGT-001.agent.md" },
+        { "name": "phased-planner", "path": "agents/AGT-002.agent.md" },
+        { "name": "context-preservation", "path": "agents/AGT-003.agent.md" },
+        { "name": "incremental-refactorer", "path": "agents/AGT-004.agent.md" },
+        { "name": "design-chunker", "path": "agents/AGT-005.agent.md" },
+        { "name": "refining-gate", "path": "agents/AGT-006.agent.md" }
       ]
     }
   }

@@ -82,7 +82,7 @@ disable-model-invocation: false                                        # Optiona
 ---
 ```
 
-> ⚠️ Only `description` is required. All other fields are optional. Non-standard fields like `id`, `type`, `usage`, `category`, `created`, `status`, `dependencies`, and `knowledgePacks` are **not recognized** by VS Code — they are internal AGT-009 conventions stored in the Markdown body, not frontmatter.
+> ⚠️ Only `description` is required. All other fields are optional. Non-standard fields like `id`, `type`, `usage`, `category`, `created`, `status`, `dependencies`, and `knowledgePacks` are **not recognized** by VS Code — they are internal conventions stored in the Markdown body, not frontmatter.
 
 #### Required Sections (after frontmatter)
 - **Trigger Conditions** — when the agent activates
@@ -116,7 +116,7 @@ disable-model-invocation: false  # Optional: prevent auto-loading (default: fals
 ---
 ```
 
-> ⚠️ Only `name` is required. All others are optional. Non-standard fields like `id`, `type`, `usage`, `category`, `created`, `status`, `dependencies`, and `knowledgePacks` are **not recognized** by VS Code — they are internal AGT-009 conventions stored in the Markdown body, not frontmatter.
+> ⚠️ Only `name` is required. All others are optional. Non-standard fields like `id`, `type`, `usage`, `category`, `created`, `status`, `dependencies`, and `knowledgePacks` are **not recognized** by VS Code — they are internal  conventions stored in the Markdown body, not frontmatter.
 
 #### Required Sections (after frontmatter)
 
@@ -127,11 +127,6 @@ disable-model-invocation: false  # Optional: prevent auto-loading (default: fals
 - **Known Limitations** — when it should NOT activate
 
 #### Naming Convention
-
-| ❌ Deprecated | ✅ Correct |
-|---|---|
-| `SKL-001-Skill.md` | `assets/skills/my-skill/SKILL.md` |
-| `SKILL-workflow-orchestrator` as filename | `assets/skills/workflow-orchestrator/SKILL.md` |
 
 **All skills MUST use the `SKILL.md` convention inside a kebab-case folder.** Named `.md` files are deprecated and will be removed in a future version.
 

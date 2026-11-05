@@ -8,7 +8,7 @@
   "extensions": {
     "com.github.copilot": {
       "agents": [
-        { "name": "marketplace-contributor", "path": "assets/marketplace-contributor/AGT-009.agent.md" }
+        { "name": "marketplace-contributor", "path": "agents/AGT-009.agent.md" }
       ]
     }
   }
