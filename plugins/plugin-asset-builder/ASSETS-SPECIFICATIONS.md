@@ -1,6 +1,8 @@
-# Agent Creation Standards
+# Asset Creation Standards
 
-These are the conventions for creating **agent specs** that AGT-009 MarketplaceContributor follows when generating new agents for the marketplace. Every agent file goes through this standard to ensure consistency across plugins.
+These are the conventions for creating **marketplace assets** that AGT-009 MarketplaceContributor follows when generating new artifacts. Every asset file goes through this standard to ensure consistency across plugins.
+
+Supported artifact types: Agent Spec (`.agent.md`), Skill (`SKILL.md` / `SKL-*.md`). Add new sections below for each new type.
 
 ## File Format: `.agent.md`
 
@@ -172,10 +174,12 @@ When AGT-009 creates or updates a **skill**, it MUST follow this format. Out-of-
 
 ## Required Frontmatter (MUST be first in file)
 
+> ⚠️ The `name` field must match the directory name exactly (kebab-case). There is no separate "human readable" name.
+
 ```yaml
 ---
 id: SKILL-{descriptive-name}  # or SKL-NNN if numbered
-name: HumanReadableName
+name: matching-folder-name  # kebab-case, MUST match directory name
 type: skill
 usage: direct | hybrid | orchestrated
 category: Constraints | Orchestration | Safety | Integration | Harness
