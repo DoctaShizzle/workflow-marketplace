@@ -1,14 +1,6 @@
 ---
-id: SKL-004
 name: diff-based-edit
-type: skill
-usage: hybrid
-category: Constraints
-created: 2026-11-05
-status: ready
 description: "Safe file modification strategy that works within local LLM context limits. Ensures edits are precise, verifiable, and recoverable."
-dependencies: ["SKL-003"]
-knowledgePacks: []
 ---
 
 # Skill: DiffBasedEdit

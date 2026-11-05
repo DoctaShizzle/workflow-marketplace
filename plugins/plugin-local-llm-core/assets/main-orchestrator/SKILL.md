@@ -1,15 +1,6 @@
 ﻿---
-id: SKILL-workflow-orchestrator
 name: main-orchestrator
-type: skill
-usage: hybrid
-category: Orchestration
-created: 2026-11-05
-status: ready
-description: "Main orchestrator for bounded design-to-code workflows — handles brainstorming, research, feature development, and documentation within context window limits. Supports manual (thinking partner) and auto (autonomous agent) modes."
-dependencies: []
-knowledgePacks:
-  - KP-001
+description: "Main orchestrator for bounded design-to-code workflows — handles brainstorming, research, feature development, and documentation within context window limits."
 ---
 
 ### Trigger Conditions
