@@ -18,6 +18,7 @@ A plugin-based marketplace for VS Code Copilot agent customizations. Install age
 | 2 | `plugin-software-engineering` | End-to-end issue lifecycle (triage → design → plan → implement → review). Requires core. |
 | 3 | `plugin-github-integration` | GitHub bridge for auto-mode operations. Requires core. |
 | 4 | `plugin-safety-gates` | Pre-execution safety checklists. Optional standalone. |
+| 5 | `plugin-asset-builder` | Asset creation harness. Use to grow the marketplace. |
 
 ## Available Plugins
 
@@ -73,6 +74,16 @@ Contains:
 
 See `plugins/plugin-safety-gates/` for details.
 
+### 🌟 `plugin-asset-builder` — Asset Creation Agent
+
+**Category:** Marketplace operations  
+**Description:** The agent that creates and maintains all marketplace assets (agents, skills, templates, checklists). Use it to grow the marketplace — add new plugins, update specs, or generate documentation.
+
+Contains:
+- AGT-009 MarketplaceContributor (harness for creating/updating marketplace artifacts)
+
+See `plugins/plugin-asset-builder/` for details.
+
 ## Asset Types
 
 Each plugin packages different asset types that map to VS Code's agent customization conventions:
@@ -117,11 +128,8 @@ workflow-marketplace/                    ← this repository (the marketplace)
 │   ├── plugin-software-engineering/    ← issue lifecycle pipeline
 │   ├── plugin-github-integration/      ← GitHub bridge
 │   └── plugin-safety-gates/            ← safety checklists
-├── orchestration/                       ← source of all assets (NOT installable directly)
-│   ├── subagents/AGT-001 through AGT-018
-│   ├── checklists/CHK-010
-│   └── detectable-skills/SKILL-*
-├── playbooks/                           ← development roadmap (NOT installable)
+├── plugin-asset-builder/                ← asset creation agent (AGT-009)
+├── playbooks/                           ← development roadmap
 ├── catalog.json                         ← machine-readable registry of all plugins + assets
 └── CONTRIBUTING.md                      ← how MarketplaceContributor creates/maintains assets
 ```

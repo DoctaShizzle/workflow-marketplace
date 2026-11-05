@@ -15,7 +15,7 @@
       "id": "SKILL-workflow-orchestrator",
       "type": "skill",
       "packagePath": "main-orchestrator/SKILL.md",
-      "sourcePath": "orchestration/detectable-skills/SKILL-workflow-orchestrator.md",
+      "sourcePath": "main-orchestrator/SKILL.md",
       "usage": "hybrid",
       "installTo": ".agents/skills/",
       "howUsed": "Auto-detected as main entry point for any multi-step task. Handles mode switching (manual/auto), skill routing, and safety gates. Can also be invoked directly."
@@ -25,7 +25,7 @@
       "type": "agent",
       "name": "ChunkProcessor",
       "packagePath": "chunk-processor/AGT-001.agent.md",
-      "sourcePath": "orchestration/subagents/AGT-001-ChunkProcessor.md",
+      "sourcePath": "chunk-processor/AGT-001.agent.md",
       "usage": "orchestrated",
       "installTo": ".agents/",
       "howUsed": "Used by AGT-002 and AGT-007 to split large tasks into bounded chunks. Never invoked directly."
@@ -35,7 +35,7 @@
       "type": "agent",
       "name": "PhasedPlanner",
       "packagePath": "phased-planner/AGT-002.agent.md",
-      "sourcePath": "orchestration/subagents/AGT-002-PhasedPlanner.md",
+      "sourcePath": "phased-planner/AGT-002.agent.md",
       "usage": "hybrid",
       "installTo": ".agents/",
       "howUsed": "Auto-detected for multi-phase work. Can be invoked directly to plan complex projects."
@@ -45,7 +45,7 @@
       "type": "agent",
       "name": "ContextPreservation",
       "packagePath": "context-preservation/AGT-003.agent.md",
-      "sourcePath": "orchestration/subagents/AGT-003-ContextPreservation.md",
+      "sourcePath": "context-preservation/AGT-003.agent.md",
       "usage": "orchestrated",
       "installTo": ".agents/",
       "howUsed": "Used by AGT-002 and AGT-007 during phased execution. Manages checkpoint files between phases."
@@ -55,7 +55,7 @@
       "type": "agent",
       "name": "IncrementalRefactorer",
       "packagePath": "incremental-refactorer/AGT-004.agent.md",
-      "sourcePath": "orchestration/subagents/AGT-004-IncrementalRefactorer.md",
+      "sourcePath": "incremental-refactorer/AGT-004.agent.md",
       "usage": "hybrid",
       "installTo": ".agents/",
       "howUsed": "Auto-detected when safe refactoring is needed. Can be invoked directly for multi-file refactors."
@@ -65,7 +65,7 @@
       "type": "agent",
       "name": "DesignChunker",
       "packagePath": "design-chunker/AGT-005.agent.md",
-      "sourcePath": "orchestration/subagents/AGT-005-DesignChunker.md",
+      "sourcePath": "design-chunker/AGT-005.agent.md",
       "usage": "orchestrated",
       "installTo": ".agents/",
       "howUsed": "Used by AGT-011 to split large design docs into bounded chunks. Never invoked directly."
@@ -75,7 +75,7 @@
       "type": "agent",
       "name": "RefiningGate",
       "packagePath": "refining-gate/AGT-006.agent.md",
-      "sourcePath": "orchestration/subagents/AGT-006-RefiningGate.md",
+      "sourcePath": "refining-gate/AGT-006.agent.md",
       "usage": "orchestrated",
       "installTo": ".agents/",
       "howUsed": "Validation gate used by AGT-007 and AGT-014 before coding phase. Never invoked directly."
@@ -85,7 +85,7 @@
       "type": "agent",
       "name": "WorkflowOrchestrator",
       "packagePath": "workflow-orchestrator/AGT-007.agent.md",
-      "sourcePath": "orchestration/subagents/AGT-007-WorkflowOrchestrator.md",
+      "sourcePath": "workflow-orchestrator/AGT-007.agent.md",
       "usage": "hybrid",
       "installTo": ".agents/",
       "howUsed": "Core orchestrator logic, runs silently in background. Can be invoked directly for complex coordination scenarios."
@@ -95,7 +95,7 @@
       "type": "agent",
       "name": "MarketplaceContributor",
       "packagePath": "marketplace-contributor/AGT-009.agent.md",
-      "sourcePath": "orchestration/subagents/AGT-009-MarketplaceContributor.md",
+      "sourcePath": "marketplace-contributor/AGT-009.agent.md",
       "usage": "direct",
       "installTo": ".agents/",
       "howUsed": "You invoke it to create/update marketplace assets. It writes PLUGIN specs, agent docs, and checklists. Not auto-detected."

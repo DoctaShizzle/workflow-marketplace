@@ -16,7 +16,7 @@
       "type": "checklist",
       "name": "AutonomySafetyChecklist",
       "packagePath": "checklists/CHK-010.md",
-      "sourcePath": "orchestration/checklists/CHK-010-AutonomySafetyChecklist.md",
+      "sourcePath": null,
       "usage": "orchestrated",
       "installTo": ".agents/checklists/",
       "howUsed": "Auto-loaded by all auto-mode agents before execution. Silent pre-check, not an action."

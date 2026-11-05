@@ -100,7 +100,7 @@
           "type": "agent",
           "name": "MarketplaceContributor",
           "packagePath": "marketplace-contributor/AGT-009.agent.md",
-          "sourcePath": "orchestration/subagents/AGT-009-MarketplaceContributor.md",
+          "sourcePath": "plugin-asset-builder/assets/marketplace-contributor/AGT-009.agent.md",
           "usage": "direct",
           "installTo": ".agents/",
           "howUsed": "You invoke it to create/update marketplace assets. It writes PLUGIN specs, agent docs, and checklists. Not auto-detected."
