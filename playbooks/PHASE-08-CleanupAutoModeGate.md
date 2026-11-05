@@ -1,3 +1,10 @@
+---
+description: "Remove non-functional auto-mode gate and orphaned internal details from SKILL.md. Enable auto mode by removing safety scaffolding when all auto-mode agents are defined."
+usage: direct
+status: ready
+created: 2026-11-05
+---
+
 # Playbook: PHASE-08-CleanupAutoModeGate
 
 ## Metadata

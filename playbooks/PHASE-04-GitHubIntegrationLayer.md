@@ -1,3 +1,10 @@
+---
+description: "Build GitHub integration abstraction layer — enables all auto-mode operations via MCP (primary) and gh CLI (fallback). Bridge between marketplace agents and GitHub resources."
+usage: orchestrated
+status: ready
+created: 2026-11-05
+---
+
 # Playbook: PHASE-04-GitHubIntegrationLayer
 
 ## Metadata

@@ -1,3 +1,10 @@
+---
+description: "Create AGT-architect-and-adrs + AGT-implementation-planner agent specs plus TPL-adr template — transform triaged issues into actionable implementation plans. Also introduces AGT-memory-librarian for compaction."
+usage: orchestrated
+status: ready
+created: 2026-11-05
+---
+
 # Playbook: PHASE-03-ArchitectAndPlannerAgents
 
 ## Metadata

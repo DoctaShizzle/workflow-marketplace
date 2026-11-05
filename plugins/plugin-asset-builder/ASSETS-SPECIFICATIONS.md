@@ -192,17 +192,6 @@ Steps for manual interaction...
 Steps for autonomous operation...
 ```
 
-## Agent Categories
-
-| Category | Purpose | Examples |
-|----------|---------|----------|
-| **Task Decomposition** | Split large work into manageable pieces | chunk-processor, design-chunker |
-| **Planning** | Create structured plans from requirements | phased-planner |
-| **Execution** | Perform actual work (code, review, etc.) | AGT-013 Implementer, AGT-014 Reviewer |
-| **Safety** | Validation and guardrails | refining-gate, CHK-010 |
-| **Integration** | Connect to external systems | AGT-016 ProjectBoardAgent |
-| **Harness** | Meta-agents for marketplace management | marketplace-contributor |
-
 ## When Usage = Direct
 
 Use `direct` when the agent is intentionally designed for explicit invocation. Examples:
@@ -277,8 +266,8 @@ What this agent does and when to use it.
 [auto-specific behavior]
 
 ## Dependencies Explained
-- AGT-NNN: Invoked when ... is needed
-- SKILL-NNN: Auto-detected for ...
+- <agent-name>: Invoked when ... is needed
+- <skill-name>: Auto-detected for ...
 
 ---
 

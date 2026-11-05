@@ -1,3 +1,10 @@
+---
+description: "Create AGT-issue-triage agent spec — classifies issues, estimates complexity, identifies dependencies, recommends workflows. Entry point for any GitHub-connected marketplace activation."
+usage: orchestrated
+status: ready
+created: 2026-11-05
+---
+
 # Playbook: PHASE-02-IssueTriageAgent
 
 ## Metadata

@@ -1,3 +1,10 @@
+---
+description: "Create AGT-code-implementer + AGT-pr-reviewer + AGT-coverage-agent + AGT-consistency-auditor agent specs — execution agents that implement code, perform reviews, and verify coverage."
+usage: orchestrated
+status: ready
+created: 2026-11-05
+---
+
 # Playbook: PHASE-05-ImplementationAndReviewAgents
 
 ## Metadata

@@ -1,3 +1,10 @@
+---
+description: "Define reusable workflows (WF-issue-lifecycle + WF-adr-lifecycle + WF-doc-refactor + WF-repo-onboarding) that chain agents together. Create AGT-project-board-manager for GitHub Projects board management. Add self-improvement protocol."
+usage: orchestrated
+status: ready
+created: 2026-11-05
+---
+
 # Playbook: PHASE-06-AutonomousWorkflowsAndBoardAgent
 
 ## Metadata
