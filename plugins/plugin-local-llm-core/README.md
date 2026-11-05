@@ -39,23 +39,6 @@ Install this if you:
 | SKL-004 DiffBasedEdit | skill | `.agents/skills/` | **Hybrid** — auto-detected + invokable |
 | WF-001 DesignToCode | workflow | `.agents/workflows/` | **Hybrid** — auto-detected + invokable |
 
-## Installation
-
-Copy the entire `assets/` directory to your workspace's `.agents/` folder:
-
-```
-.
-├── .agents/
-│   ├── skills/          ← from assets/skills/ and assets/main-orchestrator/
-│   ├── workflows/       ← from assets/workflows/
-│   └── knowledge-packs/ ← from assets/knowledge-packs/
-├── AGT-001.agent.md     ← from assets/chunk-processor/
-├── AGT-002.agent.md     ← from assets/phased-planner/
-├── ...
-```
-
-**TL;DR:** Copy `assets/` → `.agents/`, preserving subdirectory structure. Open a new Copilot Chat session — the orchestrator loads automatically.
-
 ## Usage Type Legend
 
 | Usage | How you interact with it |

@@ -2,19 +2,31 @@
 
 These are the conventions for creating **marketplace assets** that AGT-009 MarketplaceContributor follows when generating new artifacts. Every asset file goes through this standard to ensure consistency across plugins.
 
-Supported artifact types: Agent Spec (`.agent.md`), Skill (`SKILL.md` / `SKL-*.md`). Add new sections below for each new type.
+Supported artifact types: **Agent Spec** (`.agent.md`), **Skill** (`SKILL.md`). Skills may bundle reference files (prompts, checklists, templates, knowledge packs) inside a `references/` subdirectory. Reference files have no standalone lifecycle — they only exist as artifacts attached to a skill.
+
+> ⚠️ Only agents and skills are native plugin components registered in `plugin.json`. Checklists, prompts/templates, workflows, and knowledge packs are reference files bundled within a skill's `references/` folder.
 
 ## Plugin Structure (required)
 
-Before creating assets, understand the required plugin directory structure. Every plugin in `plugins/` MUST have:
+Before creating assets, understand the required plugin directory structure. Every plugin in `plugins/` MUST have this flat layout:
 
 ```text
 plugins/plugin-{name}/
 ├── plugin.json          ← REQUIRED by VS Code for discovery
 ├── README.md            ← Human-readable description, installation instructions
-└── assets/              ← Packaged files, organized by type
-    └── {subfolder}/{filename}
+├── agents/              ← Agent spec files (*.agent.md)
+│   └── AGT-NNN.agent.md
+├── skills/              ← SKILL.md in kebab-case subfolders
+│   └── <skill-name>/
+│       ├── SKILL.md     ← Skill definition (registered in plugin.json)
+│       └── references/  ← Reference files only (no standalone lifecycle)
+│           ├── CHK-010.md      ← checklist
+│           ├── prompt.md         ← template/custom prompt
+│           ├── KP-001.md         ← knowledge pack
+│           └── ...               ← other reference files
 ```
+
+> ⚠️ **Only agents and skills are native plugin components.** Everything else (checklists, prompts/templates, knowledge packs, workflows) is a reference file bundled inside a skill's `references/` folder. They only exist as artifacts attached to a skill — not independently.
 
 ### Plugin Manifest (`plugin.json`)
 
@@ -32,7 +44,10 @@ Every plugin MUST have a `plugin.json` at its root. This is the ONLY file VS Cod
   "extensions": {
     "com.github.copilot": {
       "agents": [
-        { "name": "agent-name", "path": "assets/folder/AGT-XXX.agent.md" }
+        { "name": "agent-name", "path": "agents/AGT-XXX.agent.md" }
+      ],
+      "skills": [
+        { "name": "skill-name", "path": "skills/skill-folder/SKILL.md" }
       ]
     }
   }
@@ -42,9 +57,11 @@ Every plugin MUST have a `plugin.json` at its root. This is the ONLY file VS Cod
 **Key rules:**
 - **`$schema` is required** — without it VS Code won't recognize the plugin format as Agent Plugins 1.0
 - Use kebab-case for `name` (lowercase, hyphens only) — no underscores or capital letters
+- **Only two native components exist**: agents and skills — both must be registered here to be discoverable
 - Agent files go under `extensions.com.github.copilot.agents` as arrays of `{name, path}` objects
+- Skill entries go under `extensions.com.github.copilot.skills` as arrays of `{name, path}` objects
 - **Remove** `id`, `displayName`, `category`, `engines.vscode`, and `contributes` — these are VS Code extension fields that agent plugins do NOT use
-- All paths are relative to the plugin root's `assets/` directory
+- All paths are relative to the plugin root (e.g., `agents/AGT-001.agent.md`, NOT `assets/...`)
 - Include only components that actually exist — use empty arrays for unused component types (`agents: []`)
 - **Always bump version on every change.** Without version bumps, VS Code's update system won't detect changes:
   - PATCH (0.1.0 → 0.1.1): Asset additions, minor docs
@@ -56,13 +73,21 @@ Every plugin MUST have a `plugin.json` at its root. This is the ONLY file VS Cod
 
 ### Asset Types and Paths
 
+**Native components** (registered in `plugin.json`):
+
 | Artifact Type | File Pattern | Path |
 |---------------|-------------|------|
-| Agent Spec | `AGT-{descriptive-name}.agent.md` | Plugin's `assets/{folder}/` |
-| Skill | `SKILL.md` | `plugins/{plugin}/assets/skills/<skill-name>/` |
-| Template | `TPL-{descriptive-name}` | Plugin's `templates/` directory |
-| Checklist | `CHK-{descriptive-name}.md` | `plugins/plugin-safety-gates/assets/checklists/` |
-| Knowledge Pack | `KP-{descriptive-name}.md` | Plugin's `assets/knowledge-packs/` |
+| Agent Spec | `AGT-{descriptive-name}.agent.md` | Plugin's `agents/` |
+| Skill | `SKILL.md` | `skills/<skill-name>/SKILL.md` |
+
+**Reference files** (bundled inside skill's `references/`, not independently registered):
+
+| Artifact Type | File Pattern | Path |
+|---------------|-------------|------|
+| Checklist | `CHK-{descriptive-name}.md` | `skills/<skill-name>/references/` |
+| Template / Prompt | `{name} prompt.md` or `TPL-{descriptive-name}` | `skills/<skill-name>/references/` |
+| Knowledge Pack | `KP-{descriptive-name}.md` | `skills/<skill-name>/references/` |
+| Workflow Spec | `{name}.md` or `WF-{descriptive-name}` | `skills/<skill-name>/references/` |
 
 ## Marketplace Discovery (required for browsing)
 

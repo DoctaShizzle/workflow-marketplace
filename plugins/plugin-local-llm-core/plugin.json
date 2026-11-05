@@ -15,6 +15,13 @@
         { "name": "incremental-refactorer", "path": "agents/AGT-004.agent.md" },
         { "name": "design-chunker", "path": "agents/AGT-005.agent.md" },
         { "name": "refining-gate", "path": "agents/AGT-006.agent.md" }
+      ],
+      "skills": [
+        { "name": "bounded-context", "path": "skills/bounded-context/SKILL.md" },
+        { "name": "checkpoint-pattern", "path": "skills/checkpoint-pattern/SKILL.md" },
+        { "name": "chunking-strategy", "path": "skills/chunking-strategy/SKILL.md" },
+        { "name": "diff-based-edit", "path": "skills/diff-based-edit/SKILL.md" },
+        { "name": "main-orchestrator", "path": "skills/main-orchestrator/SKILL.md" }
       ]
     }
   }

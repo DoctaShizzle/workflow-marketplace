@@ -31,14 +31,6 @@ Install this if you:
 | AGT-009 MarketplaceContributor | agent | `.agents/` | **Direct** — invoked to create/update marketplace assets. Not auto-detected. |
 | ASSETS-SPECIFICATIONS (SPEC-001) | specification | `.agents/` | **Hybrid** — auto-loaded as context for asset creation; referenced directly when you need to understand the agent spec format. |
 
-## Installation
-
-```powershell
-# From the repository root, run from any workspace:
-$repoRoot = (Get-Location).Path # or point to your workflow-marketplace repo
-Copy-Item -Recurse "$repoRoot\plugins\plugin-asset-builder\assets\*" -Destination ".agents\" -Force
-```
-
 ## Usage Examples
 
 Invoke AGT-009 directly in Copilot Chat:

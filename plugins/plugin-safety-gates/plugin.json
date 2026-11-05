@@ -7,7 +7,10 @@
   "publisher": "workflow-marketplace",
   "extensions": {
     "com.github.copilot": {
-      "agents": []
+      "agents": [],
+      "skills": [
+        { "name": "agent-safety-gate", "path": "skills/agent-safety-gate/SKILL.md" }
+      ]
     }
   }
 }

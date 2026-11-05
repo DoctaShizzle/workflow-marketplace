@@ -24,17 +24,6 @@ Install this even without the full core stack if you:
 |-------|------|-----------|----------|
 | CHK-010 AutonomySafetyChecklist | checklist | `.agents/checklists/` | Orchestrated — auto-loaded before every auto-mode action |
 
-## Installation
-
-```
-.
-├── .agents/
-│   └── checklists/
-│       └── CHK-010.md         ← from assets/checklists/
-```
-
-**TL;DR:** Copy `assets/checklists/CHK-010.md` → `.agents/checklists/CHK-010.md`. No other files needed.
-
 ## Usage Type Legend
 
 | Usage | How you interact with it |
