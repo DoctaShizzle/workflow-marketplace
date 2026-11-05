@@ -4,6 +4,71 @@ These are the conventions for creating **marketplace assets** that AGT-009 Marke
 
 Supported artifact types: Agent Spec (`.agent.md`), Skill (`SKILL.md` / `SKL-*.md`). Add new sections below for each new type.
 
+## Plugin Structure (required)
+
+Before creating assets, understand the required plugin directory structure. Every plugin in `plugins/` MUST have:
+
+```text
+plugins/plugin-{name}/
+├── plugin.json          ← REQUIRED by VS Code for discovery
+├── README.md            ← Human-readable description, installation instructions
+└── assets/              ← Packaged files, organized by type
+    └── {subfolder}/{filename}
+```
+
+### Plugin Manifest (`plugin.json`)
+
+Every plugin MUST have a `plugin.json` at its root. This is the ONLY file VS Code's agent plugin system reads for discovery. Without it, your plugins are invisible.
+
+```json
+{
+  "id": "plugin-{name}",
+  "name": "Display Name",
+  "version": "0.1.0",
+  "displayName": "Display Name",
+  "description": "What this plugin does in one sentence.",
+  "category": "Agent Plugins",
+  "publisher": "workflow-marketplace",
+  "engines": {
+    "vscode": "^1.97.0"
+  },
+  "contributes": {
+    "skills": [         // SKILL.md files that VS Code should load
+      { "path": "assets/skills/SKL-001-Skill.md" }
+    ],
+    "workflows": [      // Workflow definitions
+      { "path": "assets/workflows/WF-001-Skill.md" }
+    ],
+    "customAgents": [   // .agent.md agent specs
+      { "name": "ChunkProcessor", "path": "assets/chunk-processor/AGT-001.agent.md" }
+    ],
+    "knowledgePacks": [ // Knowledge pack markdown files
+      { "path": "assets/knowledge-packs/KP-001.md" }
+    ]
+  }
+}
+```
+
+**Rules:**
+- All `contributes` fields are arrays of paths to files within the plugin's `assets/` directory
+- Include only components that actually exist — empty arrays if none
+- Update this file whenever you add, remove, or change asset types
+- After updating `plugin.json`, reload VS Code or run "Plugins → Check for Updates"
+
+### Asset Types and Paths
+
+| Artifact Type | File Pattern | Path |
+|---------------|-------------|------|
+| Agent Spec | `AGT-{descriptive-name}.agent.md` | Plugin's `assets/{folder}/` |
+| Orchestrator Skill | `SKILL.md` | `plugins/{plugin}/assets/main-orchestrator/` |
+| Reusable Skill Pack | `SKL-{descriptive-name}.md` | `plugins/{plugin}/assets/skills/` |
+| Template | `TPL-{descriptive-name}` | Plugin's `templates/` directory |
+| Checklist | `CHK-{descriptive-name}.md` | `plugins/plugin-safety-gates/assets/checklists/` |
+| Knowledge Pack | `KP-{descriptive-name}.md` | Plugin's `assets/knowledge-packs/` |
+| Workflow | `WF-NNN-{Name}.md` | Plugin's `assets/workflows/` |
+
+> ⚠️ **Old conventions removed:** `catalog.json` and `PLUGIN.md` are no longer maintained. Each plugin manages its own assets in `plugin.json`. For internal tracking, maintain `catalog.json` separately but it is not required by VS Code.
+
 ## File Format: `.agent.md`
 
 Every agent spec is a single Markdown file with YAML frontmatter followed by sections. The filename MUST follow: `AGT-{NNN}-{Name}.agent.md`.

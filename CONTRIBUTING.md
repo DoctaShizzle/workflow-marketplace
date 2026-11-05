@@ -7,40 +7,48 @@ This guide defines how **AGT-009 MarketplaceContributor** creates, updates, and 
 ### Plugin Structure (required)
 
 Every plugin in `plugins/` MUST have:
-```
+```text
 plugins/plugin-{name}/
-├── PLUGIN.md              ← JSON manifest of all packaged assets
-├── README.md              ← Human-readable description, installation instructions
-└── assets/                ← Packaged files, organized by type
+├── plugin.json          ← REQUIRED by VS Code for discovery
+├── README.md            ← Human-readable description, installation instructions
+└── assets/              ← Packaged files, organized by type
     └── {subfolder}/{filename}
 ```
 
-### PLUGIN.md Schema
+> ⚠️ **`plugin.json` is mandatory.** Without it, VS Code cannot discover or install your plugin. See the authoring reference at https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference for the complete schema.
 
-Every `PLUGIN.md` MUST follow this schema:
+### plugin.json Schema (required)
+
+Every `plugin.json` MUST follow this schema:
 ```json
 {
   "id": "plugin-{name}",
   "name": "Display Name",
-  "category": "One of: Core, Engineering, Integration, Safety",
   "version": "0.1.0",
-  "status": "ready | draft",
+  "displayName": "Display Name",
   "description": "What this plugin does in one sentence.",
-  "dependencies": ["plugin-{name}"],
-  "installOrder": 1,
-  "assets": [
-    {
-      "id": "AGT-NNN or SKILL-NNN or KP-NNN",
-      "type": "agent | skill | knowledge-pack | workflow | template | checklist | integration-spec",
-      "name": "Agent/Skill Name",
-      "packagePath": "assets/{subfolder}/{filename}",
-      "sourcePath": "path/to/source/in/repo | null (if not yet created)",
-      "usage": "direct | hybrid | orchestrated",
-      "installTo": ".agents/ | .agents/skills/ | .agents/knowledge-packs/ etc.",
-      "howUsed": "Short description of how this asset is invoked."
-    }
-  ]
+  "category": "Agent Plugins",
+  "publisher": "workflow-marketplace",
+  "engines": {
+    "vscode": "^1.97.0"
+  },
+  "contributes": {
+    "skills": [...],        // SKILL.md files
+    "workflows": [...],     // Workflow definitions
+    "customAgents": [...],  // .agent.md agent specs
+    "knowledgePacks": [...] // Knowledge pack markdown files
+  }
 }
+```
+
+All `contributes` fields are arrays of paths to files within the plugin's `assets/` directory. Include only the components that actually exist.
+
+### Assets Inventory (non-mandatory)
+
+For tracking purposes, you MAY include an assets inventory in the plugin's `README.md` as a table:
+```markdown| Asset | Type | Install To | How Used |
+|-------|------|-----------|----------|
+| AGT-001 ChunkProcessor | agent | `.agents/` | Orchestrated |
 ```
 
 ### Plugin Naming Convention
@@ -146,11 +154,12 @@ Plus:
 When AGT-009 creates a new plugin:
 
 1. Create the `plugins/plugin-{name}/` directory
-2. Create `PLUGIN.md` with all asset inventory (even if assets don't exist yet)
+2. Create `plugin.json` with contributes arrays for all packaged components
 3. Create placeholder directories in `assets/` for each asset type
-4. Create `README.md` describing what the plugin does and how to install it
-5. Update `catalog.json` with the new plugin entry
-6. Add the plugin to `README.md`'s "Available Plugins" section
+4. Create `README.md` describing what the plugin does, installation instructions, and an assets inventory table
+5. Update `catalog.json` (for internal tracking only — not required by VS Code)
+
+> ⚠️ After creating a plugin, reload VS Code or use "Plugins → Check for Updates" to make it visible.
 
 ## Adding a New Asset
 
@@ -181,12 +190,12 @@ When AGT-009 creates a new asset:
 
 ### Updating a Plugin's Assets
 
-1. Identify the plugin (check `PLUGIN.md` for asset inventory)
-2. Locate the source file in the repo (check `sourcePath` in `PLUGIN.md`)
+1. Identify the plugin (check `README.md` for assets inventory)
+2. Locate the source file in the repo (check `assets/` directory)
 3. Copy/update the source into `assets/` with correct filename convention
-4. Update `PLUGIN.md` if asset metadata changed
-5. **Update `catalog.json`**
-6. **Update `README.md`'s "Available Plugins" section** — add new plugin to install order table, or update status column
+4. Update `plugin.json` if the type of component changed (e.g., skill → agent)
+5. **Update `catalog.json`** (for internal tracking only — not required by VS Code)
+6. **Update `README.md`'s assets inventory table**
 
 ### Adding a New Asset
 
@@ -194,18 +203,19 @@ When AGT-009 creates a new asset:
 
 1. Create the asset in the correct plugin's `assets/` directory
 2. Format according to the conventions above (frontmatter, sections)
-3. Update that plugin's `PLUGIN.md` manifest with the new asset entry
-4. **Update `catalog.json`** with the new asset entry
+3. Update `plugin.json` to include the new file path in the correct `contributes` array
+4. **Update `catalog.json`** with the new asset entry (for internal tracking only — not required by VS Code)
 5. If the asset is ready for installation, set its sourcePath from `null` to the correct path
-6. **Update `README.md`'s status table** if a plugin's readiness changed
+6. **Update `README.md`'s assets inventory table** if a plugin's readiness changed
 
 ### Removing a Plugin or Asset
 
 1. Check dependencies first — no other plugin should depend on what you're removing
-2. Comment out the entry in `PLUGIN.md` and `catalog.json` (do NOT delete)
-3. Add a `deprecated: true` field to both manifests
-4. Note the deprecation date and reason
-5. **Update `README.md`** — remove from install order table, update status
+2. Remove the asset file from `assets/`
+3. Update `plugin.json` to remove the reference
+4. Comment out the entry in `catalog.json` (do NOT delete) and add `deprecated: true`
+5. Note the deprecation date and reason
+6. **Update `README.md`** — remove from assets inventory table, update status
 
 ## Required Documentation Sync (AGT-009 mandates)
 
@@ -213,11 +223,11 @@ When AGT-009 creates a new asset:
 
 | File | What to update | When |
 |------|---------------|------|
+| `plugin.json` | Add/remove file paths in `contributes` arrays | Every change to that plugin's assets |
 | `catalog.json` | Plugin entry + all asset entries (add/remove/modify) | Every change |
-| `README.md` | Install order table, status column, plugin descriptions, architecture diagram | Every structural change |
-| `PLUGIN.md` (per plugin) | Asset inventory list in JSON format | Every change to that plugin's assets |
+| `README.md` | Assets inventory table, status column | Every structural change |
 
-**Never update just one — always update all three together.** This is not optional. A stale catalog or README breaks the marketplace discovery flow for other AGT-009 sessions and users.
+**Never update just one — always update all three together.** A stale catalog breaks the marketplace discovery flow for other AGT-009 sessions and users.
 
 ### Version Bumping
 

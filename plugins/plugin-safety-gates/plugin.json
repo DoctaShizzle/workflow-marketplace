@@ -1,0 +1,15 @@
+{
+  "id": "plugin-safety-gates",
+  "name": "Safety Gates",
+  "version": "0.1.0",
+  "displayName": "Safety Gates",
+  "description": "CHK-010 autonomy safety gate that loads before any auto-mode action. Small and independent — install even without the full core stack.",
+  "category": "Agent Plugins",
+  "publisher": "workflow-marketplace",
+  "engines": {
+    "vscode": "^1.97.0"
+  },
+  "contributes": {
+    "skills": []
+  }
+}

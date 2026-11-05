@@ -1,0 +1,16 @@
+{
+  "id": "plugin-software-engineering",
+  "name": "Software Engineering",
+  "version": "0.1.0",
+  "displayName": "Software Engineering",
+  "description": "End-to-end processing of GitHub issues into code changes: triage, architecture, planning, implementation, review, coverage, and consistency audit.",
+  "category": "Agent Plugins",
+  "publisher": "workflow-marketplace",
+  "engines": {
+    "vscode": "^1.97.0"
+  },
+  "contributes": {
+    "skills": [],
+    "customAgents": []
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "plugin-github-integration",
+  "name": "GitHub Integration",
+  "version": "0.1.0",
+  "displayName": "GitHub Integration",
+  "description": "Abstraction layer connecting all marketplace agents to real GitHub resources. MCP primary + CLI fallback.",
+  "category": "Agent Plugins",
+  "publisher": "workflow-marketplace",
+  "engines": {
+    "vscode": "^1.97.0"
+  },
+  "contributes": {
+    "skills": [],
+    "customAgents": []
+  }
+}
