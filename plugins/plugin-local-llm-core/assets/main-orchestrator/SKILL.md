@@ -76,7 +76,13 @@ Read `knowledge-packs/KP-001.md` for full details. Summary:
 | Context window | Assume ~3KB effective reasoning capacity after model loads |
 | Session boundaries | Always checkpoint before suggesting the user close their thread |
 
-## Method: DesignToCode
+---
+
+## Primary Methods (Manual Mode)
+
+These are the main workflow methods used to accomplish specific tasks. Each maps a user intent to a structured multi-step process.
+
+### Method: DesignToCode
 
 Use when: "design X", "brainstorm architecture", "let me plan Y", "what's the best approach for"
 
@@ -109,7 +115,7 @@ PHASE 4 - READINESS CHECK (when user says "let's code" or "is this ready")
 OUTPUT: A complete design document in MD format, ready for implementation
 ```
 
-## Method: MarketResearch
+### Method: MarketResearch
 
 Use when: "research X", "look up opinions on", "compare Y vs Z", "what do people say about"
 
@@ -137,7 +143,7 @@ PHASE 3 - SYNTHESIS
 OUTPUT: Structured research report that fits in one response, with links to sources
 ```
 
-## Method: FeatureDevelopment
+### Method: FeatureDevelopment
 
 Use when: "implement X", "create feature Y", "build Z end-to-end"
 
@@ -173,7 +179,7 @@ PHASE 5 - VERIFICATION
 OUTPUT: Implemented feature with tests, verified against design
 ```
 
-## Method: DocumentationRefinement
+### Method: DocumentationRefinement
 
 Use when: "review this doc", "is my design complete?", "expand section X", "improve the docs"
 
@@ -203,9 +209,15 @@ PHASE 3 - TARGETED IMPROVEMENTS
 OUTPUT: Specific feedback + targeted improvements (not a full rewrite)
 ```
 
-## Method: MemoryLibrarian
+---
 
-Use when: session boundary approaching, compaction needed, or user says "compact", "save state to files".
+## Supporting Methods (Cross-Cutting Concerns)
+
+These methods apply regardless of which primary method is active. They handle interaction hygiene, session management, consistency verification, and state transfer.
+
+### Method: MemoryLibrarian
+
+Use when: session boundary approaching, compaction needed, or user says "compact", "save state to files."
 
 **This is NOT ThreadHandoff.** ThreadHandoff = text summary for pasting into another thread. MemoryLibrarian = convert context into persistent assets that survive across sessions and repos.
 
@@ -228,7 +240,7 @@ Use when: session boundary approaching, compaction needed, or user says "compact
    "Saved: ADR-012 (auth strategy), Updated CoverageReport.md (+3 requirements addressed), Updated CurrentProjectState.md"
 ```
 
-## Method: ConsistencyCheck
+### Method: ConsistencyCheck
 
 Use when: before "let's code", or user says "check for consistency", or multi-session work detected.
 
@@ -244,7 +256,7 @@ Detects contradictions, duplication, and broken cross-references across workspac
 4. If contradictions found → stop development until resolved
 ```
 
-## Method: ThreadHandoff
+### Method: ThreadHandoff
 
 Use when: user says "save", "stop", "I'll continue later", or context is filling up
 
@@ -278,7 +290,7 @@ Only if no assets can be created → produce a text checkpoint for the next thre
 3. Suggest what to save to MD file if not already saved
 ```
 
-## Method: BoundedInteraction
+### Method: BoundedInteraction
 
 Always apply when responding. This is your core interaction pattern:
 
@@ -291,24 +303,21 @@ Always apply when responding. This is your core interaction pattern:
 6. Never say "as I mentioned earlier" about something not in current context
 ```
 
-## When NOT to Activate This Skill
+---
 
-- Simple single-question asks ("what's the difference between X and Y?")
-- Syntax help, library API questions
-- Debugging a specific error (use debugging tools instead)
-- Any task that can be completed in one bounded response
+## Auto Mode — Agent Mapping (deferred)
 
-## Auto Mode Behavior
+When auto mode is enabled, the orchestrator delegates to marketplace agents that execute against a linked GitHub repository. The same underlying patterns apply:
 
-When operating in auto mode, the orchestrator delegates to marketplace agents that execute against a linked GitHub repository. The same underlying patterns apply:
-
-- **DesignToCode** → AGT-011-Architect creates ADRs and design docs in feature branches
-- **PhasedPlanner** → AGT-012-Planner generates implementation plans with branch strategies
-- **ChunkProcessor** → AGT-013-Implementer executes code changes via gh CLI/MCP, one chunk at a time
-- **RefiningGate** → AGT-014-Reviewer checks PR diffs against approved design specs
-- **CoverageAgent** → AGT-015 traces requirements to implementation artifacts
-- **ConsistencyAuditor** → AGT-018 detects contradictions and duplication across workspace files
-- **MemoryLibrarian** → converts session context into persistent assets (ADRs, coverage reports, decision logs)
+| Method | Agent | Role |
+|--------|-------|------|
+| DesignToCode | AGT-011-Architect | Creates ADRs and design docs in feature branches |
+| PhasedPlanner | AGT-012-Planner | Generates implementation plans with branch strategies |
+| ChunkProcessor | AGT-013-Implementer | Executes code changes via gh CLI/MCP, one chunk at a time |
+| RefiningGate | AGT-014-Reviewer | Checks PR diffs against approved design specs |
+| CoverageAgent | AGT-015-Coverage | Traces requirements to implementation artifacts |
+| ConsistencyAuditor | AGT-018-Auditor | Detects contradictions and duplication across workspace files |
+| MemoryLibrarian | (shared) | Converts session context into persistent assets (ADRs, coverage reports, decision logs) |
 
 All auto-mode actions require CHK-010-AutonomySafetyChecklist to pass first. Manual approval is always required before merge.
 
@@ -323,108 +332,10 @@ When any agent encounters an unresolvable scenario in auto mode:
 
 ---
 
-## Internal Implementation Details
+## When NOT to Activate This Skill
 
-This section documents the internal implementation of the orchestrator. Users do not need to reference it directly — the skill above handles all public-facing behavior.
-
-### Metadata
-
-| Field | Value |
-|-------|-------|
-| Origin | Merged from old AGT-007 agent spec (now deleted) |
-
-This section documents how the orchestrator works internally: intent classification, marketplace search, and execution planning.
-
-### Trigger Conditions
-
-**ALWAYS runs first, on every request.** No conditions needed — it is the default entry point.
-
-### Internal Workflow
-
-```
-PHASE 1 - INTENT ANALYSIS (uses KP-001)
-1. Parse user request for:
-   - Task type (design, code, research, refactor, review, plan)
-   - Scope size (small/medium/large — based on expected file count)
-   - Implicit requirements (common patterns from user history)
-2. Classify intent into a workflow category
-
-PHASE 2 - MARKETPLACE SEARCH
-3. Read catalog.json to get current agent/skill/workflow inventory
-4. Score each agent against the request:
-   - Relevance: how well does this agent match the intent?
-   - Availability: is this agent already defined?
-5. Rank by relevance, top matches identified
-
-PHASE 3 - DEPENDENCY RESOLUTION
-6. Build dependency graph between matched agents
-7. Determine execution order (respecting dependencies)
-8. Identify mandatory safety agents (ChunkProcessor, ContextPreservation)
-
-PHASE 4 - PLAN GENERATION
-9. Generate structured execution plan
-10. Select appropriate workflow template from workflows/
-11. Design checkpoint placement for the plan
-12. Estimate expected output and artifacts
-
-PHASE 5 - RETURN TO USER
-13. Present: intent, agents chained, workflow used, expected output
-14. Ask user to confirm or adjust (optional)
-15. Execute plan or wait for confirmation
-```
-
-### Inputs
-
-```yaml
-request:
-  natural_language: string       # User's exact words
-  known_context:                 # Optional prior state
-    session_state: object
-    active_checkpoints: [string]
-    recent_decisions: [object]
-  workspace_path: string         # Current working directory
-```
-
-### Outputs
-
-```yaml
-execution_plan:
-  intent_classified: string      # e.g., "architecture_design"
-  workflow_selected: string      # e.g., "WF-001-DesignToCode"
-  agents_chained:                # Auto-selected sub-agents
-    - id: string                 # e.g., "AGT-005"
-      name: string               # e.g., "DesignChunker"
-      order: int                 # Execution order
-      reason: string             # Why this agent was selected
-  checkpoints:                    # Where state will be saved
-    - phase: string
-      location: string           # File path for checkpoint
-  expected_artifacts: [string]   # What files/outputs to expect
-  estimated_complexity: enum     # low | medium | high
-  safety_measures: [string]      # Constraints applied
-```
-
-### Marketplace Search Algorithm
-
-```
-1. Load catalog.json agent inventory
-2. For each agent in inventory:
-   a. Match against request intent keywords
-   b. Score relevance (0-10) based on:
-      - Purpose alignment with task type
-      - Trigger conditions match
-      - Known constraints from user's context
-3. Return top 5 matching agents
-4. Mandatory inclusions:
-   - ChunkProcessor always included for medium+ scope
-   - ContextPreservation always included for multi-phase work
-```
-
-### Quality Metrics
-
-- Correct intent classified every time (>95% accuracy)
-- All mandatory safety agents included for appropriate scope
-- No circular agent dependencies in chain
-- At least one checkpoint for plans >3 agents
-- User can verify the plan before execution starts
+- Simple single-question asks ("what's the difference between X and Y?")
+- Syntax help, library API questions
+- Debugging a specific error (use debugging tools instead)
+- Any task that can be completed in one bounded response
 
