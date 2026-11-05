@@ -99,26 +99,40 @@ Every marketplace repository MUST have a `marketplace.json` at its root. Without
 
 Every agent spec is a single Markdown file with YAML frontmatter followed by sections. The filename MUST follow: `AGT-{NNN}-{Name}.agent.md`.
 
-### Frontmatter (required)
+### Frontmatter
+
+#### Standard Fields (VS Code recognized)
 
 ```yaml
 ---
-id: AGT-NNN
-name: HumanReadableName
-type: agent
-usage: direct | hybrid | orchestrated
-created: YYYY-MM-DD
-category: One of the categories listed below
-description: "One-sentence summary of what this agent does."
-status: draft | ready
-dependencies:
-  - AGT-NNN    # other agents it depends on
-skills:
-  - SKILL-NNN  # skills it auto-invokes
-knowledgePacks:
-  - KP-NNN     # knowledge packs it references
+description: "Required. What this agent does and when to use it."    # For picker and discovery
+name: "Agent Name"                                                     # Optional, defaults to filename
+tools: [search, web, read]                                             # Optional: tool aliases or MCP references
+model: "Claude Sonnet 4"                                               # Optional: model name or array for fallback
+reasoning-effort: "high"                                               # Optional: low | medium | high | xhigh | max
+argument-hint: "Describe the input..."                                 # Optional: hint for user invocation
+user-invocable: true                                                   # Optional: show in agent picker (default: true)
+disable-model-invocation: false                                        # Optional: prevent subagent use (default: false)
 ---
 ```
+
+> ⚠️ Only `description` is required. All other fields above are optional and supported by VS Code.
+
+#### Internal Fields (AGT-009 conventions — store in body, not frontmatter)
+
+| Field | Purpose | Where to store |
+|---|---|---|
+| `id: AGT-NNN` | Internal agent identifier | Markdown body table or heading |
+| `type: agent` | Type classifier | Markdown body only |
+| `usage: direct\|hybrid\|orchestrated` | Invocation mode | Markdown body table |
+| `category: Task Decomposition\|Planning\|etc.` | Agent category | Markdown body table |
+| `created: YYYY-MM-DD` | Creation date | Markdown body metadata table |
+| `status: draft\|ready` | Readiness state | Markdown body metadata table |
+| `dependencies: [...]` | Other agents this agent depends on | Markdown body "Dependencies" section |
+| `skills: [...]` | Skills this agent auto-invokes | Markdown body "Dependencies" section |
+| `knowledgePacks: [...]` | Knowledge packs required | Markdown body "Dependencies" section |
+
+**All non-standard fields must be stored in the Markdown body** (tables, headings, or sections). They are **not** part of the YAML frontmatter because VS Code ignores them there.
 
 ### Required Sections (in order)
 

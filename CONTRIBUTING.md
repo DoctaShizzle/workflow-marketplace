@@ -65,20 +65,26 @@ For tracking purposes, you MAY include an assets inventory in the plugin's `READ
 
 ### Agent Specs (`.agent.md`)
 
-Every agent spec MUST include these frontmatter fields:
+Every agent spec is a single Markdown file with YAML frontmatter followed by sections. The filename MUST follow: `AGT-{NNN}-{Name}.agent.md`.
+
+#### Standard Frontmatter (VS Code supported)
+
 ```yaml
 ---
-id: AGT-NNN
-name: AgentName
-type: agent
-usage: direct | hybrid | orchestrated
-created: YYYY-MM-DD
-category: Task Decomposition | Planning | Execution | Safety | etc.
-description: "What this agent does in 1-2 sentences."
+description: "Required. What this agent does and when to use it."    # For agent picker and discovery
+name: "Agent Name"                                                     # Optional, defaults to filename
+tools: [search, web, read]                                             # Optional: tool aliases or MCP references
+model: "Claude Sonnet 4"                                               # Optional: model name or array for fallback
+reasoning-effort: "high"                                               # Optional: low | medium | high | xhigh | max
+argument-hint: "Describe the input..."                                 # Optional: hint for user invocation
+user-invocable: true                                                   # Optional: show in agent picker (default: true)
+disable-model-invocation: false                                        # Optional: prevent subagent use (default: false)
 ---
 ```
 
-Plus these sections after frontmatter:
+> ⚠️ Only `description` is required. All other fields are optional. Non-standard fields like `id`, `type`, `usage`, `category`, `created`, `status`, `dependencies`, and `knowledgePacks` are **not recognized** by VS Code — they are internal AGT-009 conventions stored in the Markdown body, not frontmatter.
+
+#### Required Sections (after frontmatter)
 - **Trigger Conditions** — when the agent activates
 - **Behavior** — step-by-step what it does
 - **Output** — what files/outputs it produces
@@ -96,18 +102,21 @@ assets/skills/<skill-name>/
 
 The `name` field in frontmatter MUST match the folder name exactly. There is no separate "human readable" name and no alternative file naming convention.
 
-#### Required Frontmatter
+#### Required Frontmatter (SKILL.md)
+
+The only fields VS Code recognizes in SKILL.md frontmatter are:
 
 ```yaml
 ---
-id: SKILL-{NNN}  # optional internal identifier
-name: skill-name  # kebab-case, MUST match folder name
-type: skill
-usage: hybrid | direct | orchestrated
-category: Constraints | Orchestration | Safety | Integration | Harness
-description: "One-sentence summary of what this skill does."
+name: skill-name        # Required. Must match folder name exactly (kebab-case)
+description: "What and when to use. Max 1024 chars."
+argument-hint: "Optional hint for slash invocation"
+user-invocable: true    # Optional: show as / command (default: true)
+disable-model-invocation: false  # Optional: prevent auto-loading (default: false)
 ---
 ```
+
+> ⚠️ Only `name` is required. All others are optional. Non-standard fields like `id`, `type`, `usage`, `category`, `created`, `status`, `dependencies`, and `knowledgePacks` are **not recognized** by VS Code — they are internal AGT-009 conventions stored in the Markdown body, not frontmatter.
 
 #### Required Sections (after frontmatter)
 
