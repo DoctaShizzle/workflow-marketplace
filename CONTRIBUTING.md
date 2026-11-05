@@ -154,10 +154,9 @@ Plus:
 When AGT-009 creates a new plugin:
 
 1. Create the `plugins/plugin-{name}/` directory
-2. Create `plugin.json` with contributes arrays for all packaged components
-3. Create placeholder directories in `assets/` for each asset type
-4. Create `README.md` describing what the plugin does, installation instructions, and an assets inventory table
-5. Update `catalog.json` (for internal tracking only — not required by VS Code)
+2. **Always create `README.md`** — strongly recommended, shown to users in the install dialog
+3. Create `plugin.json` with contributes arrays for all packaged components (initial version 0.1.0)
+4. Create placeholder directories in `assets/` for each asset type
 
 > ⚠️ After creating a plugin, reload VS Code or use "Plugins → Check for Updates" to make it visible.
 
@@ -167,9 +166,8 @@ When AGT-009 creates a new asset:
 
 1. Create the asset in the correct plugin's `assets/` directory
 2. Format according to the conventions above (frontmatter, sections)
-3. Update that plugin's `PLUGIN.md` manifest with the new asset entry
-4. Update `catalog.json`
-5. If the asset is ready for installation, set its sourcePath from `null` to the correct path
+3. Update that plugin's `plugin.json` manifest with the new file path in the correct `contributes` array
+4. **Bump `plugin.json` version** — PATCH for asset additions (0.1.x → 0.1.y), MINOR for structural changes (0.x → y.0)
 
 ## Asset Usage Types — When to Use Each
 
@@ -194,7 +192,7 @@ When AGT-009 creates a new asset:
 2. Locate the source file in the repo (check `assets/` directory)
 3. Copy/update the source into `assets/` with correct filename convention
 4. Update `plugin.json` if the type of component changed (e.g., skill → agent)
-5. **Update `catalog.json`** (for internal tracking only — not required by VS Code)
+5. **Bump `plugin.json` version** — PATCH for minor changes, MINOR for structural changes
 6. **Update `README.md`'s assets inventory table**
 
 ### Adding a New Asset
@@ -204,7 +202,7 @@ When AGT-009 creates a new asset:
 1. Create the asset in the correct plugin's `assets/` directory
 2. Format according to the conventions above (frontmatter, sections)
 3. Update `plugin.json` to include the new file path in the correct `contributes` array
-4. **Update `catalog.json`** with the new asset entry (for internal tracking only — not required by VS Code)
+4. **Bump `plugin.json` version** — PATCH for asset additions, MINOR for structural changes
 5. If the asset is ready for installation, set its sourcePath from `null` to the correct path
 6. **Update `README.md`'s assets inventory table** if a plugin's readiness changed
 
@@ -212,25 +210,28 @@ When AGT-009 creates a new asset:
 
 1. Check dependencies first — no other plugin should depend on what you're removing
 2. Remove the asset file from `assets/`
-3. Update `plugin.json` to remove the reference
-4. Comment out the entry in `catalog.json` (do NOT delete) and add `deprecated: true`
+3. Update `plugin.json` to remove the reference from `contributes` arrays
+4. **Bump `plugin.json` version** (MINOR for asset removals)
 5. Note the deprecation date and reason
 6. **Update `README.md`** — remove from assets inventory table, update status
 
 ## Required Documentation Sync (AGT-009 mandates)
 
-**CRITICAL:** Every time AGT-009 creates, updates, or removes a plugin or asset, it MUST keep these three files in sync:
+**CRITICAL:** Every time AGT-009 creates, updates, or removes a plugin or asset, it MUST update these files together — never just one:
 
 | File | What to update | When |
 |------|---------------|------|
-| `plugin.json` | Add/remove file paths in `contributes` arrays | Every change to that plugin's assets |
-| `catalog.json` | Plugin entry + all asset entries (add/remove/modify) | Every change |
+| `plugin.json` | Add/remove file paths in `contributes` arrays **AND bump version** (required for VS Code update detection) | Every change |
 | `README.md` | Assets inventory table, status column | Every structural change |
 
-**Never update just one — always update all three together.** A stale catalog breaks the marketplace discovery flow for other AGT-009 sessions and users.
+**Never update just one — always update both together.** A stale or un-versioned `plugin.json` breaks the marketplace discovery flow for VS Code and AGT-009 sessions.
 
 ### Version Bumping
 
-- **PATCH** (0.1.0 → 0.1.1): Asset additions, documentation updates
-- **MINOR** (0.1.0 → 0.2.0): New plugins, new asset types, structural changes
-- **MAJOR** (0.1.0 → 1.0.0): Breaking changes to install paths or conventions
+**Version bumps are required.** Without them, VS Code's plugin update system will not detect changes.
+
+| Change Type | Version Bump |
+|-------------|-------------|
+| PATCH — Asset additions, minor docs | 0.1.0 → 0.1.1 |
+| MINOR — New plugins, new asset types, structural changes | 0.1.0 → 0.2.0 |
+| MAJOR — Breaking changes to install paths or conventions | 0.1.0 → 1.0.0 |

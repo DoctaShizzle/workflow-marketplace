@@ -53,7 +53,13 @@ Every plugin MUST have a `plugin.json` at its root. This is the ONLY file VS Cod
 - All `contributes` fields are arrays of paths to files within the plugin's `assets/` directory
 - Include only components that actually exist — empty arrays if none
 - Update this file whenever you add, remove, or change asset types
+- **Always bump version on every change.** Without version bumps, VS Code's update system won't detect changes:
+  - PATCH (0.1.0 → 0.1.1): Asset additions, minor docs
+  - MINOR (0.1.0 → 0.2.0): New plugins, new asset types, structural changes
+  - MAJOR (0.1.0 → 1.0.0): Breaking changes to install paths or conventions
 - After updating `plugin.json`, reload VS Code or run "Plugins → Check for Updates"
+
+> ⚠️ **Version bumps are required, not optional.** This is the mechanism VS Code uses to know a plugin changed. Omitting it = silent failure.
 
 ### Asset Types and Paths
 
@@ -214,18 +220,6 @@ knowledgePacks: []
 
 ### Auto Mode
 [auto-specific behavior]
-
-## MarketplaceMaintainer Rules (AGT-009 only)
-
-When AGT-009 creates or modifies any asset, it MUST update ALL of these files together — never just one:
-
-| File | What to update | When |
-|------|---------------|------|
-| `catalog.json` | Plugin + asset entries | Every change |
-| `README.md` | Install order table, status column, plugin descriptions, architecture diagram | Every structural change |
-| `PLUGIN.md` (target plugin) | Asset inventory in JSON | Every change to that plugin's assets |
-
-**CRITICAL:** A stale catalog or README breaks the marketplace discovery flow for future AGT-009 sessions. Always update all three atomically — check, create/modify, then verify.
 
 ## Dependencies Explained
 - AGT-NNN: Invoked when ... is needed
