@@ -1,4 +1,5 @@
 ---
+name: "chunk-processor"
 description: "Split large tasks into bounded chunks that fit within local LLM context windows. Auto-detects when a task exceeds file/line thresholds or user indicates complexity."
 usage: hybrid
 status: ready

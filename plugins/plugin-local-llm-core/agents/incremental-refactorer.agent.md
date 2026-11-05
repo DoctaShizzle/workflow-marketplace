@@ -1,4 +1,5 @@
 ---
+name: "incremental-refactorer"
 description: "Safely refactor large codebases through bounded incremental passes with verifiable checkpoints. Auto-detects when a task involves renaming, restructuring, or API changes across multiple files."
 usage: hybrid
 status: draft

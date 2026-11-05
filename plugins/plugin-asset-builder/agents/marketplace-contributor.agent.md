@@ -1,4 +1,5 @@
 ---
+name: "marketplace-contributor"
 description: "The harness for growing the Workflow Marketplace. Adds marketplace artifacts and creates repo-specific activation hooks."
 usage: direct
 status: draft

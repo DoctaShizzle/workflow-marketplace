@@ -1,4 +1,5 @@
 ---
+name: "phased-planner"
 description: "Decompose tasks into phased execution plans with checkpoints, state transfers, and validation gates. Auto-detects when a task requires multi-phase coordination."
 usage: hybrid
 status: ready

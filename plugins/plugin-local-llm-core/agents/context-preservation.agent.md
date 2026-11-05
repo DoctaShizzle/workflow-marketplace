@@ -1,4 +1,5 @@
 ---
+name: "context-preservation"
 description: "Maintain state tracking and checkpoint files across phases and sessions so decisions are not lost. Orchestrated-only — invoked by phased-planner or chunk-processor when multi-session work is detected."
 usage: orchestrated
 status: draft

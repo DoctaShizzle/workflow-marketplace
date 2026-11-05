@@ -1,4 +1,4 @@
-# Asset Creation Standards
+﻿# Asset Creation Standards
 
 These are the conventions for creating **marketplace assets** that marketplace-contributor follows when generating new artifacts. Every asset file goes through this standard to ensure consistency across plugins.
 
@@ -47,6 +47,7 @@ Every plugin MUST have a `plugin.json` at its root. This is the ONLY file VS Cod
 **Key rules:**
 - **No `$schema` field** — this format is the simplified plugin manifest
 - Use kebab-case for `name` (lowercase, hyphens only) — no underscores or capital letters
+- The `name` value MUST be unique across all plugins in the marketplace — no two plugins can share the same name
 - **Two flat keys register native components**: `agents` and `skills` — both must point to directories
 - Agent files go under the path specified by `"agents"` key (e.g., `agents/chunk-processor.agent.md`)
 - Skill files go under the path specified by `"skills"` key (e.g., `skills/skill-folder/SKILL.md`)
@@ -128,7 +129,7 @@ description: "Required. What this agent does and when to use it."    # For picke
 usage: hybrid | direct | orchestrated                                # Required: how the agent is invoked
 status: draft | ready                                                # Required: readiness state
 created: YYYY-MM-DD                                                  # Required: creation date
-name: "Agent Name"                                                   # Optional, defaults to filename
+name: "chunk-processor"                                              # Required: kebab-case, MUST match filename AND be unique across all plugins in the marketplace
 tools: [search, web, read]                                           # Optional: tool aliases or MCP references
 model: "Claude Sonnet 4"                                             # Optional: model name or array for fallback
 reasoning-effort: "high"                                             # Optional: low | medium | high | xhigh | max
@@ -138,7 +139,7 @@ disable-model-invocation: false                                      # Optional:
 ---
 ```
 
-> ⚠️ **`description`, `usage`, `status`, and `created` are all required** — without them, the agent is invisible or ambiguous in the VS Code picker. All other fields above are optional.
+> ⚠️ **`name`, `description`, `usage`, `status`, and `created` are all required** — `name` MUST be kebab-case matching the filename (without `.agent.md`) AND be unique across all plugins in the marketplace. Without these fields, the agent is invisible or ambiguous in the VS Code picker. All other fields above are optional.
 
 #### Internal Fields (store in Markdown body only)
 
@@ -274,12 +275,12 @@ When marketplace-contributor creates or updates a **skill**, it MUST follow this
 
 ## Required Frontmatter (MUST be first in file)
 
-> ⚠️ The `name` field must match the directory name exactly (kebab-case). There is no separate "human readable" name.
+> ⚠️ The `name` field must match the directory name exactly (kebab-case) AND be unique across all plugins. There is no separate "human readable" name.
 
 ```yaml
 ---
 id: SKILL-{descriptive-name}
-name: matching-folder-name  # kebab-case, MUST match directory name
+name: matching-folder-name  # kebab-case, MUST match directory AND be unique across all plugins
 type: skill
 usage: direct | hybrid | orchestrated
 category: Constraints | Orchestration | Safety | Integration | Harness

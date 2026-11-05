@@ -1,4 +1,5 @@
 ---
+name: "refining-gate"
 description: "Validate design documents reach a ready-to-code state before coding begins. Orchestrated-only — auto-invoked by phased-planner when a planning phase completes and the user signals readiness to code."
 usage: orchestrated
 status: ready

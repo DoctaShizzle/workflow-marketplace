@@ -1,4 +1,5 @@
 ---
+name: "design-chunker"
 description: "Split large design documents (MD files) into processable chunks without losing cross-references. Orchestrated-only — invoked when phased-planner or a manual task detects design docs exceeding context limits."
 usage: orchestrated
 status: ready
