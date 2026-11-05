@@ -1,97 +1,46 @@
 # Workflow Marketplace - Installation Guide
 
-This guide covers two ways to install marketplace plugins: **via VS Code UI** (primary) and **PowerShell** (batch/CI). Both copy the same files — choose whichever you prefer.
+This guide covers two ways to install marketplace plugins: **via VS Code Agent Plugin Marketplace UI** (primary) and **manual file copy** (fallback for local/offline use).
 
 ---
 
-## Method 1: VS Code UI (Primary)
+## Method 1: Browse & Install via VS Code Agent Plugin Marketplace
 
-The most common way is to use VS Code's terminal panel to copy plugin assets into your workspace's `.agents/` directory.
+### Step-by-Step: Installing Plugins from the Marketplace
 
-### Step-by-Step: Installing via VS Code UI
+**1. Open VS Code and press `Ctrl+Shift+P` (Command Palette)**
 
-**1. Open a fresh workspace** (any project — the marketplace assets are workspace-scoped, not repo-scoped).
+**2. Search for "Browse Agent Plugins"** — you'll see `Agent: Browse Agent Plugins` in the results
 
-**2. Install `plugin-local-llm-core` (required first):**
+**3. Click it** to open the Agent Plugin Marketplace view
 
-Open **Terminal > New Terminal** (`` Ctrl+` ``) and run:
+**4. Browse plugins** using the search bar or categories:
+   - Core constraint mitigation (`plugin-local-llm-core`)
+   - Software engineering (`plugin-software-engineering`)  
+   - GitHub integration (`plugin-github-integration`)
+   - Safety layer (`plugin-safety-gates`)
 
-```powershell
-# Create the agent directories
-mkdir -Force .agents\skills,.agents\knowledge-packs,.agents\workflows,.agents\checklists,.agents\templates
+**5. Click "Install" on any plugin** to install it into your workspace
 
-# Copy all plugin-local-llm-core assets, preserving directory structure
-Copy-Item "C:\path\to\workflow-marketplace\plugins\plugin-local-llm-core\assets\*" -Destination ".agents" -Recurse
-```
+> The marketplace reads the `catalog.json` from this repository and dynamically lists all available plugins with their descriptions, dependencies, and status (ready/draft).
 
-> **Tip:** Replace `C:\path\to\workflow-marketplace` with the actual path on your machine. You can paste directly by right-clicking the folder in File Explorer and copying as path.
+**6. Verify installation:**
+   - Open a new Copilot Chat session
+   - Ask "what agents do you have?" — installed agents should appear in the list
+   - Test by asking "help me plan a complex feature" — the orchestrator skill should activate
 
-**3. Install additional plugins (optional):**
+### Installing Multiple Plugins
 
-```powershell
-# plugin-software-engineering
-Copy-Item "C:\path\to\workflow-marketplace\plugins\plugin-software-engineering\assets\*" -Destination ".agents" -Recurse
-
-# plugin-github-integration (requires integrations folder)
-mkdir -Force integrations
-Copy-Item "C:\path\to\workflow-marketplace\plugins\plugin-github-integration\assets\specs\*" -Destination "integrations" -Recurse
-Copy-Item "C:\path\to\workflow-marketplace\plugins\plugin-github-integration\assets\project-board\*" -Destination ".agents" -Recurse
-
-# plugin-safety-gates (standalone)
-Copy-Item "C:\path\to\workflow-marketplace\plugins\plugin-safety-gates\assets\checklists\CHK-010.md" -Destination ".agents\checklists\"
-```
-
-**4. Restart Copilot Chat:**
-
-Close any open Copilot Chat sessions and start a new one. The marketplace agents will now be loaded.
-
-**5. Verify installation:**
-
-Ask Copilot: *"what agents do you have?"* — the orchestrator should list all installed agents.
+- In the Agent Plugin Marketplace view, check all plugins you want to install
+- Click **"Install Selected"** to bulk-install multiple plugins at once
 
 ---
 
-### Step-by-Step: Installing via VS Code Command Palette (No Terminal)
-
-If you prefer not to use the terminal, you can copy files through VS Code's Explorer:
-
-**1. Open two explorer panes:**
-   - Left pane: your current workspace (the one where `.agents/` will live)
-   - Right pane: `workflow-marketplace` repo (`View > Open Folder` → browse to it)
-
-**2. For each plugin, copy the entire `assets/` folder:**
-   - In the right Explorer pane, navigate to `plugins\plugin-local-llm-core\assets\`
-   - Right-click the `assets` folder → **Copy** (or `Ctrl+Shift+C`)
-   - Go back to your workspace's left Explorer pane
-   - Paste into `.agents/` directory (create it first if needed: right-click in Explorer → **New Folder**)
-
-**3. Verify by checking that `.agents/` now contains:**
-```
-.agents/
-├── skills/
-├── knowledge-packs/
-├── workflows/
-└── AGT-*.agent.md files
-```
-
----
-
-### Installing Individual Agents
-
-If you only want specific agents (not the full plugin), navigate in the right Explorer pane to `plugins\<plugin-name>\assets\<subfolder>\<agent-file>.agent.md`, copy just that file, and paste it into your workspace's `.agents/` directory.
-
-| Agent | From | Install To |
-|-------|------|-----------|
-| All agents from one plugin | `plugins/<name>/assets/` | `.agents/` (preserving subdirs) |
-| Single agent | `plugins/<name>/assets/<subfolder>/<AGT-XXX.agent.md>` | `.agents/` (at root level) |
-
----
-
-## Method 2: PowerShell (Batch/CI)
+## Method 2: Manual Installation (Terminal)
 
 Use this for reproducible installs, multiple workspaces, or CI/CD.
 
-### Install All Plugins at Once
+### Install All Plugins via PowerShell
 
 ```powershell
 $source = "C:\path\to\workflow-marketplace"
@@ -104,25 +53,19 @@ Copy-Item "$source\plugins\plugin-local-llm-core\assets\*" -Destination $dest -R
 
 # Copy optional plugins
 Copy-Item "$source\plugins\plugin-software-engineering\assets\*" -Destination $dest -Recurse
-Copy-Item "$source\plugins\plugin-safety-gates\assets\checklists" -Destination "$dest" -Recurse
-```
-
-### Verify After PowerShell Install
-
-```powershell
-Get-ChildItem -Path .agents -Recurse | Select-Object FullName
+Copy-Item "$source\plugins\plugin-github-integration\assets\specs" -Destination "integrations" -Recurse
 ```
 
 ---
 
 ## Quick Reference: Which Plugin Installs What
 
-| Plugin | Copy To | When to Use |
-|--------|---------|-------------|
-| `plugin-local-llm-core` | `.agents/` (all subdirs preserved) | Always — install first, required by others |
-| `plugin-software-engineering` | `.agents/` (all subdirs preserved) | If you process GitHub issues end-to-end |
-| `plugin-github-integration` | `.agents/` + `integrations/` | If you need auto-mode against real repos |
-| `plugin-safety-gates` | `.agents/checklists/` | Optional standalone safety layer |
+| Plugin | Purpose | Status | When to Install |
+|--------|---------|--------|-----------------|
+| `plugin-local-llm-core` | Core orchestrator + local LLM constraint mitigation | ✅ Ready | Always — install first, required by others |
+| `plugin-software-engineering` | Full issue lifecycle (triage → design → plan → implement → review) | 🟡 Draft | If you process GitHub issues end-to-end |
+| `plugin-github-integration` | GitHub bridge for auto-mode operations | 🟡 Draft | If you need auto-mode against real repos |
+| `plugin-safety-gates` | Pre-execution safety checklists | ✅ Ready | Optional standalone safety layer |
 
 ---
 
@@ -158,11 +101,12 @@ Read `CONTRIBUTING.md` for full conventions. AGT-009 follows these standards aut
 
 | Problem | Solution |
 |---------|----------|
+| "Browse Agent Plugins" not showing in Command Palette | Ensure you have the latest Copilot extension installed (`Ctrl+Shift+X` → search "GitHub Copilot") |
 | Copilot Chat doesn't show your agents | **Close all Copilot Chat sessions** and start a fresh one — agents load on session start, not while a session is active |
 | Orchestrator skill not auto-triggering | Verify `SKILL-workflow-orchestrator.md` is in `.agents/skills/` (correct subdirectory matters for auto-detection) |
 | Asset not loaded despite being installed | Check the plugin `README.md` for the exact install path — each asset type goes to a specific directory within `.agents/` |
-| Dependencies error when installing plugin 2+ | Install `plugin-local-llm-core` first — other plugins may reference its knowledge packs |
-| "The .agents folder is not visible" | `.agents` starts with a dot (hidden folder). In Explorer, enable **View > Show > Hidden items** or just type the path directly |
+| "Dependencies error" when installing plugin 2+ | Install `plugin-local-llm-core` first — other plugins may reference its knowledge packs |
+| Agent plugin marketplace not available | Ensure your VS Code version supports agent customization (requires recent Copilot extension with agent plugin support) |
 
 ---
 
