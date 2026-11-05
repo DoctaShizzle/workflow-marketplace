@@ -1,14 +1,17 @@
-# Agent: MarketplaceContributor
+---
+description: "The harness for growing the Workflow Marketplace. Adds marketplace artifacts and creates repo-specific activation hooks."
+usage: direct
+status: draft
+created: 2026-11-05
+---
+
+# MarketplaceContributor
 
 ## Metadata
 
 | Field | Value |
 |-------|-------|
 | Category | Marketplace Operations |
-| Complexity | High |
-| Status | Draft |
-| Created | 2026-11-05 |
-| VRAM Budget | ~3 GB (interactive, multi-turn) |
 
 ## Purpose
 
