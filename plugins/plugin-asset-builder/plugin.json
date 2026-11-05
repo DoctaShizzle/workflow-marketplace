@@ -5,11 +5,6 @@
   "description": "marketplace-contributor — the harness for creating and updating marketplace assets (agents, skills, templates, checklists).",
   "repository": "https://github.com/stijn/workflow-marketplace",
   "publisher": "workflow-marketplace",
-  "extensions": {
-    "com.github.copilot": {
-      "agents": [
-        { "name": "marketplace-contributor", "path": "agents/marketplace-contributor.agent.md" }
-      ]
-    }
-  }
+  "skills": "skills/",
+  "agents": "agents/"
 }

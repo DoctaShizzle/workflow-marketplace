@@ -5,12 +5,6 @@
   "description": "CHK-010 autonomy safety gate that loads before any auto-mode action.",
   "repository": "https://github.com/stijn/workflow-marketplace",
   "publisher": "workflow-marketplace",
-  "extensions": {
-    "com.github.copilot": {
-      "agents": [],
-      "skills": [
-        { "name": "agent-safety-gate", "path": "skills/agent-safety-gate/SKILL.md" }
-      ]
-    }
-  }
+  "skills": "skills/",
+  "agents": "agents/"
 }

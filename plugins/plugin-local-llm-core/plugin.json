@@ -6,23 +6,6 @@
   "homepage": "https://github.com/stijn/workflow-marketplace/blob/main/plugins/plugin-local-llm-core/README.md",
   "repository": "https://github.com/stijn/workflow-marketplace",
   "publisher": "workflow-marketplace",
-  "extensions": {
-    "com.github.copilot": {
-      "agents": [
-        { "name": "chunk-processor", "path": "agents/chunk-processor.agent.md" },
-        { "name": "phased-planner", "path": "agents/phased-planner.agent.md" },
-        { "name": "context-preservation", "path": "agents/context-preservation.agent.md" },
-        { "name": "incremental-refactorer", "path": "agents/incremental-refactorer.agent.md" },
-        { "name": "design-chunker", "path": "agents/design-chunker.agent.md" },
-        { "name": "refining-gate", "path": "agents/refining-gate.agent.md" }
-      ],
-      "skills": [
-        { "name": "bounded-context", "path": "skills/bounded-context/SKILL.md" },
-        { "name": "checkpoint-pattern", "path": "skills/checkpoint-pattern/SKILL.md" },
-        { "name": "chunking-strategy", "path": "skills/chunking-strategy/SKILL.md" },
-        { "name": "diff-based-edit", "path": "skills/diff-based-edit/SKILL.md" },
-        { "name": "main-orchestrator", "path": "skills/main-orchestrator/SKILL.md" }
-      ]
-    }
-  }
+  "skills": "skills/",
+  "agents": "agents/"
 }
