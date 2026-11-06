@@ -1,6 +1,6 @@
 ---
 name: pr-reviewer
-description: "Review implementation artifacts (PRs, diffs, code changes) against approved design specification and acceptance criteria. Extends refining-gate with GitHub awareness and design-doc comparison."
+description: "Hidden subagent — reviews implementation artifacts (PRs, diffs, code changes) against approved design specification and acceptance criteria. Orchestrated only by github-integration-agent. Do not invoke directly. Extends refining-gate with GitHub awareness and design-doc comparison."
 usage: orchestrated
 status: ready
 created: 2026-11-06

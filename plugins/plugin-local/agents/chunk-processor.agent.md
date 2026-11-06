@@ -1,6 +1,6 @@
 ---
 name: "chunk-processor"
-description: "Split large tasks into bounded chunks that fit within local LLM context windows. Hidden subagent — knowledge in chunking-strategy skill."
+description: "Hidden subagent — splits large tasks into bounded chunks that fit within local LLM context windows. Orchestrated only by local-orchestrator. Do not invoke directly. Knowledge in chunking-strategy skill."
 usage: orchestrated
 status: ready
 created: 2026-11-05

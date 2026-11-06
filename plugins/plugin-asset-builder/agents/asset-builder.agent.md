@@ -1,6 +1,6 @@
 ---
 name: asset-builder
-description: "The harness for growing the Workflow Marketplace. Adds marketplace artifacts (agents, skills, templates, checklists) and creates repo-specific activation hooks. Follows the three-layer architecture: skills-first, thin agents for workflows, hidden subagents for local."
+description: "Direct-use agent: The harness for growing the Workflow Marketplace. Invoke directly to add marketplace artifacts (agents, skills, templates, checklists) and create repo-specific activation hooks. Follows the three-layer architecture: skills-first, thin agents for workflows, hidden subagents for local."
 usage: direct
 status: ready
 created: 2026-11-05

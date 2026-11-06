@@ -1,6 +1,6 @@
 ---
 name: github-integration-agent
-description: "GitHub workflow guide for auto-mode operations. Thin-layer agent that orchestrates github-integration skill for repository management, issue triage, PR workflows, and project board updates."
+description: "Thin-layer agent that provides GitHub workflow guide for auto-mode operations. Can be invoked directly or orchestrated by other agents. Orchestrates github-integration skill for repository management, issue triage, PR workflows, and project board updates."
 usage: hybrid
 status: ready
 created: 2026-11-06

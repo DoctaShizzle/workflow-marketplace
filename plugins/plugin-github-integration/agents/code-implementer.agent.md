@@ -1,6 +1,6 @@
 ---
 name: code-implementer
-description: "Execution agent that transforms implementation plans into actual code changes via GitHub integration layer. Hidden subagent for auto-mode code implementation."
+description: "Hidden subagent — transforms implementation plans into actual code changes via GitHub integration layer. Orchestrated only by implementation-planner. Do not invoke directly."
 usage: orchestrated
 status: ready
 created: 2026-11-06

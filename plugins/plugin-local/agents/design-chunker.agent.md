@@ -1,6 +1,6 @@
 ---
 name: "design-chunker"
-description: "Split large design documents into processable chunks. Hidden subagent — knowledge in chunking-strategy skill."
+description: "Hidden subagent — splits large design documents into processable chunks. Orchestrated only by local-orchestrator, architect-and-adrs. Do not invoke directly. Knowledge in chunking-strategy skill."
 usage: orchestrated
 status: ready
 created: 2026-11-05

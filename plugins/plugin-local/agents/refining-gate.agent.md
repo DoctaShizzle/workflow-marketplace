@@ -1,6 +1,6 @@
 ---
 name: "refining-gate"
-description: "Validate design documents reach a ready-to-code state before coding begins. Hidden subagent — knowledge in design-readiness-gate skill."
+description: "Hidden subagent — validates design documents reach a ready-to-code state before coding begins. Orchestrated only by phased-planner. Do not invoke directly. Knowledge in design-readiness-gate skill."
 usage: orchestrated
 status: ready
 created: 2026-11-05

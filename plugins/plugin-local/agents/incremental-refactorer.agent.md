@@ -1,6 +1,6 @@
 ---
 name: "incremental-refactorer"
-description: "Safely refactor large codebases through bounded incremental passes. Hidden subagent — knowledge in diff-based-edit skill and KP-002."
+description: "Hidden subagent — safely refactors large codebases through bounded incremental passes. Orchestrated only by local-orchestrator. Do not invoke directly. Knowledge in diff-based-edit skill and KP-002."
 usage: orchestrated
 status: draft
 created: 2026-11-05

@@ -1,6 +1,6 @@
 ---
 name: "phased-planner"
-description: "Decompose tasks into phased execution plans. Hidden subagent — knowledge in phased-planning skill."
+description: "Hidden subagent — decomposes tasks into phased execution plans. Orchestrated only by local-orchestrator. Do not invoke directly. Knowledge in phased-planning skill."
 usage: orchestrated
 status: ready
 created: 2026-11-05

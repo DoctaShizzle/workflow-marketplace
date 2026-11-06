@@ -1,6 +1,6 @@
 ---
 name: "memory-librarian"
-description: "Convert conversation context into persistent assets. Hidden subagent — knowledge in checkpoint-pattern skill."
+description: "Hidden subagent — converts conversation context into persistent assets. Orchestrated only by local-orchestrator. Do not invoke directly. Knowledge in checkpoint-pattern skill."
 usage: orchestrated
 status: ready
 created: 2026-11-05

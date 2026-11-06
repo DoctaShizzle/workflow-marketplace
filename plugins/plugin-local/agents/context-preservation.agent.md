@@ -1,6 +1,6 @@
 ---
 name: "context-preservation"
-description: "Maintain state tracking and checkpoint files across phases and sessions. Hidden subagent — knowledge in checkpoint-pattern skill."
+description: "Hidden subagent — maintains state tracking and checkpoint files across phases and sessions. Orchestrated only by local-orchestrator, phased-planner, chunk-processor. Do not invoke directly. Knowledge in checkpoint-pattern skill."
 usage: orchestrated
 status: draft
 created: 2026-11-05

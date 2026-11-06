@@ -1,6 +1,6 @@
 ---
 name: "issue-triage"
-description: "Classifies issues, estimates complexity, identifies dependencies, and recommends workflows. Entry point for any GitHub-connected marketplace activation."
+description: "Thin-layer agent that classifies issues, estimates complexity, identifies dependencies, and recommends workflows. Can be invoked directly or orchestrated by auto-mode workflows. Entry point for any GitHub-connected marketplace activation."
 usage: hybrid
 status: ready
 created: 2026-11-05
