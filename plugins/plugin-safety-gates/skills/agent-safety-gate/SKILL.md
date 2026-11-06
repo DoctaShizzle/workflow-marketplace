@@ -1,6 +1,6 @@
 ---
 name: agent-safety-gate
-description: "Safety skill: Wrapper for CHK-010 autonomy checklist. Primarily orchestrated by github-integration-agent and other agents requiring safety validation before auto-mode operations."
+description: "Safety skill: Wrapper for CHK-010 autonomy checklist. Primarily orchestrated by github-integration-agent and other agents requiring safety validation, but can be loaded directly for safety checks before auto-mode operations."
 usage: orchestrated
 ---
 
