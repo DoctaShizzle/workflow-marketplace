@@ -6,7 +6,7 @@
   "metadata": {
     "description": "Agent plugin marketplace for bounded design-to-code workflows with skills as core logic, thin agents for workflows, and hidden local subagents.",
     "author": "Stijn Taelman",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "pluginRoot": "plugins"
   },
   "plugins": [
@@ -32,6 +32,12 @@
       "name": "plugin-asset-builder",
       "version": "0.2.0",
       "source": "./plugins/plugin-asset-builder",
+      "readme": "README.md"
+    },
+    {
+      "name": "plugin-github-integration",
+      "version": "0.2.0",
+      "source": "./plugins/plugin-github-integration",
       "readme": "README.md"
     }
   ]

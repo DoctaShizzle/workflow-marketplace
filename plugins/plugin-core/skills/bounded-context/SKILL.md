@@ -1,6 +1,6 @@
 ---
 name: bounded-context
-description: "Define clear boundaries for what the local LLM can reliably work on in a single context window. Prevents model losing-track by enforcing explicit scope limits."
+description: "Define clear boundaries for what an LLM can reliably work on in a single context window. Prevents context loss by enforcing explicit scope limits across all model types."
 ---
 
 # Skill: BoundedContext
@@ -28,7 +28,7 @@ description: "Define clear boundaries for what the local LLM can reliably work o
 **Keywords:** `bounded`, `scope limit`, `context window`, "working memory", `section lock`, `anchor`
 
 ## Purpose
-Define clear boundaries for what the local LLM can reliably work on in a single context window. Prevents the "model loses track" failure mode by enforcing explicit scope limits.
+Define clear boundaries for what an LLM can reliably work on in a single context window. Prevents the "context loss" failure mode by enforcing explicit scope limits, regardless of model type or context window size.
 
 ## When to Use
 - Starting any new work session
@@ -37,19 +37,9 @@ Define clear boundaries for what the local LLM can reliably work on in a single 
 
 ## Core Principle
 
-**The local LLM's effective working memory is ~2000-3000 tokens of active reasoning capacity**, not the model's token context window. Beyond that, fidelity drops sharply. This skill defines how to work within that constraint.
+**All LLMs have finite effective working memory**, which may be smaller than the stated context window. Beyond this practical limit, fidelity drops and reliability suffers. This skill defines how to work within that constraint by establishing explicit scope boundaries.
 
-## Boundaries by Task Type
-
-| Task Type | Context Budget | Max Files | Max Lines | Reliability |
-|-----------|---------------|-----------|-----------|-------------|
-| Simple code gen (new file) | 4096 tokens | 1 | 200 | >95% |
-| Code explanation | 4096 tokens | 3 | 300 each | >90% |
-| Focused refactor (same file) | 8192 tokens | 1 | 500 | >85% |
-| Multi-file refactor | 4096 per pass | 5 per pass | 200 each | >80% with chunking |
-| Architecture design | 4096 per section | 0 (docs) | N/A | >90% with chunks |
-| Requirements analysis | 4096 tokens | 0 (docs) | 15 requirements max | >85% with list format |
-| Market research synthesis | 4096 per source batch | 3 sources | N/A | >80% per batch |
+The actual token limit varies by model and configuration. Always respect the model's stated context window, but plan for effective working memory to be lower due to overhead, reasoning complexity, and other factors.
 
 ## Boundary Enforcement Patterns
 
@@ -98,6 +88,20 @@ dependency_fence:
   cannot_proceed_until: "Section 3.1 is finalized"
 ```
 
+## Scope Guidelines by Task Type
+
+| Task Type | Guideline | Rationale |
+|-----------|-----------|-----------|
+| Simple code gen (new file) | One file, focused scope | Minimizes cross-references |
+| Code explanation | Limited file set (3-5 max) | Prevents context dilution |
+| Focused refactor (same file) | Single file per pass | Maintains consistency |
+| Multi-file refactor | 5 files max per pass, with chunking | Prevents cross-file inconsistency |
+| Architecture design | One section at a time | Maintains focus on coherent decisions |
+| Requirements analysis | 15 items max in active discussion | Prevents requirement drop-off |
+| Market research synthesis | 3 sources per batch | Ensures depth per source |
+
+> **Note:** These are general guidelines. Adjust based on your specific model's context window and observed reliability. Larger context windows allow proportionally larger scopes, but the patterns remain valid.
+
 ## When to Stop and Chunk
 
 Stop current work and invoke chunking when ANY of these hit:
@@ -105,6 +109,7 @@ Stop current work and invoke chunking when ANY of these hit:
 - Document has been referenced >5 different ways in the session
 - Model starts saying "as I mentioned earlier" about things you didn't mention
 - User notices information was dropped between messages
+- Approaching the model's stated context window limit
 
 ## Recovery When Boundary Is Breached
 

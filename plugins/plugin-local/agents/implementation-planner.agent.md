@@ -20,7 +20,7 @@ created: 2026-11-05
 ## Dependencies
 - **Agents:** phased-planner, chunk-processor, architect-and-adrs
 - **Skills:** local-orchestrator
-- **Knowledge Packs:** KP-001 (located in `skills/local-orchestrator/references/KP-001.md`)
+- **Knowledge Packs:** KP-001 (located in `../skills/local-orchestrator/references/KP-001.md`)
 
 ## Purpose
 

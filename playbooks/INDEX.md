@@ -20,16 +20,11 @@ This directory contains the phased implementation roadmap for the Workflow Marke
 
 | # | Phase | Goal | Status |
 |---|-------|------|--------|
-| A | Hygiene: make docs match reality | Fix version sync, remove phantom plugins, fix wrong paths, frontmatter audit | **IN PROGRESS** |
-| B | Finish asset-builder rename | marketplace-contributor → asset-builder across all files | **IN PROGRESS** |
-| C | Environment split | main-orchestrator → local-orchestrator, scope to local mode | **IN PROGRESS** |
-| D | Deduplicate: one canonical home per knowledge | Convert agents into skills or thin wrappers, ensure skills hold all knowledge | **IN PROGRESS** |
-| E | Docs final pass | Update README, USAGE-GUIDE, AGENTS, CONTRIBUTING, playbooks | **IN PROGRESS** |
-| F | Verification | Run full verification checklist | TBD |
-| 4 | GitHubIntegrationLayer | Build GH integration abstraction: Issue/Project/Repo/PR providers with MCP primary + CLI fallback; **one thin agent**: github-integration-agent + skills | TBD |
-| 5 | ImplementationAndReviewAgents | Create code-implementer (hidden subagent pinning diff-based-edit + phased-planning), pr-reviewer (hidden subagent pinning design-readiness-gate + consistency-check), requirements-coverage skill | TBD |
-| 6 | AutonomousWorkflows | Define WF-issue-lifecycle through WF-repo-onboarding as reference files; folded into github-integration-agent; no separate project-board-manager agent | TBD |
-| 8 | CleanupAutoModeGate | Remove NON-FUNCTIONAL block, path fixes (already handled in Phase A3/D2) | TBD |
+| A-F | Hygiene, rename, split, dedup, docs, verification | All completed | ✅ **COMPLETED** |
+| 4 | GitHubIntegrationLayer | Build GH integration abstraction: Issue/Project/Repo/PR providers with MCP primary + CLI fallback; **one thin agent**: github-integration-agent + skills | ✅ **COMPLETED** |
+| 5 | ImplementationAndReviewAgents | Create code-implementer (hidden subagent pinning diff-based-edit + phased-planning), pr-reviewer (hidden subagent pinning design-readiness-gate + consistency-check) | ✅ **COMPLETED** |
+| 6 | AutonomousWorkflows | Define WF-issue-lifecycle through WF-repo-onboarding as reference files; folded into github-integration-agent; no separate project-board-manager agent | ✅ **COMPLETED** |
+| 8 | CleanupAutoModeGate | Remove NON-FUNCTIONAL block | ✅ **COMPLETED** |
 
 ## Phase Dependencies
 
@@ -43,7 +38,7 @@ PHASE A ──► B ──► C ──► D ──► E ──► F
                PHASE 8 (final cleanup)
 ```
 
-**Note:** Phases A-F must be completed sequentially to fix all drift before proceeding with new feature development (Phases 4-6, 8).
+**Note:** Phases A-F completed. Phases 4-6, 8 now executed. All drift fixed, all new features implemented.
 
 ## Asset Classification (Post-Dedup)
 
@@ -60,12 +55,13 @@ PHASE A ──► B ──► C ──► D ──► E ──► F
 | phased-planning | Skill | Auto-detected | - |
 | requirements-coverage | Skill | Auto-detected | - |
 | architect-and-adrs | Agent | Visible (thin-layer) | - |
-| implementation-planner | Agent | Visible (thin-layer) | - |
 | issue-triage | Agent | Visible (thin-layer) | - |
 
 ### plugin-local — Local Mode Only
 
 | Asset | Type | Visibility | Skill Pinning |
+|-------|------|------------|---------------|
+| implementation-planner | Agent | Visible (thin-layer) | - |
 |-------|------|------------|---------------|
 | local-orchestrator | Skill | Hybrid (local only) | - |
 | chunk-processor | Agent | Hidden (orchestrated) | chunking-strategy |
@@ -76,7 +72,7 @@ PHASE A ──► B ──► C ──► D ──► E ──► F
 | refining-gate | Agent | Hidden (orchestrated) | design-readiness-gate |
 | incremental-refactorer | Agent | Hidden (orchestrated) | diff-based-edit |
 
-### Planned Additions (Phases 4-6)
+### plugin-github-integration — GitHub Integration Layer
 
 | Asset | Type | Visibility | Skill Pinning |
 |-------|------|------------|---------------|
@@ -84,10 +80,15 @@ PHASE A ──► B ──► C ──► D ──► E ──► F
 | github-integration-agent | Agent | Visible (thin-layer) | github-integration |
 | code-implementer | Agent | Hidden (orchestrated) | diff-based-edit, phased-planning |
 | pr-reviewer | Agent | Hidden (orchestrated) | design-readiness-gate, consistency-check |
-| WF-issue-lifecycle | Reference | Bundled in skill | - |
-| WF-adr-lifecycle | Reference | Bundled in skill | - |
-| WF-doc-refactor | Reference | Bundled in skill | - |
-| WF-repo-onboarding | Reference | Bundled in skill | - |
+
+### plugin-github-integration — Workflow Reference Files
+
+| Asset | Type | Visibility | Skill Pinning |
+|-------|------|------------|---------------|
+| WF-issue-lifecycle | Reference | Bundled in github-integration skill | - |
+| WF-repo-onboarding | Reference | Bundled in github-integration skill | - |
+| WF-adr-lifecycle | Reference | Bundled in github-integration skill | - |
+| WF-doc-refactor | Reference | Bundled in github-integration skill | - |
 
 ## Naming Convention
 

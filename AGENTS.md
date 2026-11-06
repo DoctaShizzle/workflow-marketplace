@@ -11,11 +11,12 @@ This workspace is an **agent plugin marketplace** implementing a **three-layer a
 ## Plugin Structure
 
 ### plugin-core (Both Modes)
-- **Skills:** bounded-context, checkpoint-pattern, chunking-strategy, consistency-check, design-readiness-gate, diff-based-edit, phased-planning, requirements-coverage
-- **Thin-Layer Agents:** architect-and-adrs, implementation-planner, issue-triage
+- **Skills:** bounded-context, checkpoint-pattern, chunking-strategy, consistency-check, core-constraints, design-readiness-gate, diff-based-edit, phased-planning, requirements-coverage, templates
+- **Thin-Layer Agents:** issue-triage
 
 ### plugin-local (Local Mode Only)
 - **Skills:** local-orchestrator
+- **Thin-Layer Agents:** architect-and-adrs, implementation-planner
 - **Hidden Subagents:** chunk-processor, phased-planner, context-preservation, memory-librarian, design-chunker, refining-gate, incremental-refactorer
 
 > Hidden subagents pin skills via `skills: []` in Dependencies. Do NOT install plugin-local in cloud mode.
@@ -25,6 +26,11 @@ This workspace is an **agent plugin marketplace** implementing a **three-layer a
 
 ### plugin-asset-builder
 - **Agents:** asset-builder
+
+### plugin-github-integration
+- **Skills:** github-integration
+- **Thin-Layer Agents:** github-integration-agent
+- **Hidden Subagents:** code-implementer, pr-reviewer
 
 ## AssetBuilder
 
@@ -44,6 +50,6 @@ The asset-builder enforces the canonical schema defined in [ASSETS-SPECIFICATION
 | `plugin-local` | 0.3.0 | Local LLM support (local mode only) | ✅ Ready |
 | `plugin-safety-gates` | 0.1.0 | Safety checklists | ✅ Ready |
 | `plugin-asset-builder` | 0.2.0 | Create/update marketplace assets | ✅ Ready |
-| `plugin-github-integration` | - | GitHub workflow guidance | 📋 Planned |
+| `plugin-github-integration` | 0.2.0 | GitHub workflow guidance | ✅ Ready |
 
 > Planned plugins are tracked in `playbooks/INDEX.md` (Phases 4–6).

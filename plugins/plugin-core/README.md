@@ -20,15 +20,15 @@ Install this plugin for:
 - bounded-context
 - checkpoint-pattern
 - chunking-strategy
+- core-constraints
 - consistency-check
 - design-readiness-gate
 - diff-based-edit
 - phased-planning
 - requirements-coverage
+- templates
 
 ### Thin-Layer Agents (Workflow Guides — Visible in VS Code Dropdown)
-- architect-and-adrs
-- implementation-planner
 - issue-triage
 
 > Thin-layer agents are optional for both modes. Install them if you need workflow guidance.

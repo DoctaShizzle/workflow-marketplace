@@ -1,0 +1,9 @@
+{
+  "name": "plugin-github-integration",
+  "version": "0.2.0",
+  "description": "GitHub integration layer with MCP primary and CLI fallback. Provides Issue, Project, Repo, PR provider interfaces for auto-mode operations.",
+  "repository": "https://github.com/stijn/workflow-marketplace",
+  "publisher": "workflow-marketplace",
+  "agents": "agents/",
+  "skills": "skills/"
+}

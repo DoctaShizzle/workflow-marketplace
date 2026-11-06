@@ -1,5 +1,5 @@
 ---
-description: "Define reusable workflows (WF-issue-lifecycle + WF-adr-lifecycle + WF-doc-refactor + WF-repo-onboarding) that chain agents together. Create project-board-manager for GitHub Projects board management. Add self-improvement protocol."
+description: "Define reusable workflows (WF-issue-lifecycle + WF-adr-lifecycle + WF-doc-refactor + WF-repo-onboarding) that chain agents together. Project-board-manager functionality folds into github-integration-agent per Phase D2. Self-improvement protocol added."
 usage: orchestrated
 status: ready
 created: 2026-11-05
@@ -45,147 +45,102 @@ This maps to asset-builder-AssetBuilder's "extending conventions" capability. We
 
 ## Objective
 
-Define reusable workflows that chain agents together, and create project-board-manager (ProjectBoardAgent) for GitHub Projects board management. This is where individual agents become an "engineering organization" that processes issues end-to-end.
+Define reusable workflows that chain agents together. This is where individual agents become an "engineering organization" that processes issues end-to-end. Note: project-board-manager functionality folds into github-integration-agent per Phase D2 classification.
 
 ## Prerequisites
 
-- PHASE-04 validated: GH integration layer fully working
-- All agent specs from Phases 2-5 exist and tested in manual mode first
-- CHK-010-AutonomySafetyChecklist exists (from Phase 1)
+- PHASE-04 validated: GH integration layer fully working (plugin-github-integration)
+- All agent specs from Phases exist and tested in manual mode first
+- CHK-010-AutonomySafetyChecklist exists
 
 ## Artifacts to Create/Modify
 
-### 1. issue-lifecycle Workflow (`plugins/plugin-github-integration/skills/autonomous-workflow/references/WF-issue-lifecycle.md`)
+### 1. issue-lifecycle Workflow (`plugins/plugin-github-integration/skills/github-integration/references/WF-issue-lifecycle.md`)
 
 > **Naming convention:** kebab-case functional names (`WF-issue-lifecycle.md`).
 
-```markdown
-# Workflow: Issue Lifecycle (Auto-Mode Pipeline)
+**Actual location:** Bundled as reference file in github-integration skill.
 
-End-to-end pipeline for processing GitHub issues in auto mode.
+**Agent Chain:**
+1. **issue-triage** agent — Triages GitHub issue
+2. **architect-and-adrs** agent — Creates design doc + ADRs
+3. **implementation-planner** agent — Creates implementation plan
+4. **code-implementer** agent — Executes plan, creates code in feature branch + PR
+5. **pr-reviewer** agent — Reviews PR against design
+6. **requirements-coverage** skill — Validates requirement coverage
+7. **github-integration-agent** — Coordinates all steps
 
-## Trigger Conditions
-- Auto mode activated with linked GitHub repo
-- Issue triaged by issue-triage and approved for auto execution
-
-## Agent Chain
-
-| Step | Agent | Input | Output | Gate Before Next |
-|------|-------|-------|--------|------------------|
-| 1 | issue-triage-Triage | GitHub issue | Triage form | Complexity ≤ medium OR user approves high-complexity triage |
-| 2 | architect-and-adrs-Architect | Triage form | Design doc + ADR(s) | CHK-010 safety check passes; if auto mode and confidence ≥ threshold, proceed |
-| 3 | implementation-planner-Planner | Design docs | Implementation plan + branch strategy | Same design scope? Yes → continue |
-| 4 | code-implementer-Implementer | Implementation plan | Code in feature branch + PR | CHK-010 before every file write; re-chunk if needed |
-| 5 | pr-reviewer-Reviewer | PR diff + design doc | Review report (pass/fail) | All review checks pass OR reviewer approved with known issues documented |
-| 6 | coverage-agent-Coverage | Original requirements + PR diff | Coverage report | No unaddressed requirement gaps OR user acknowledged gaps |
-| 7 | GH Integration | All artifacts | Created PR + updated issue status | CHK-010 passes before any GitHub operation |
-
-## Manual Mode Equivalent
-Same agent chain, but each step outputs to workspace MD files. You review and approve between steps before manually copying work into the repo.
-
-## Safety Gates
+**Safety Gates:**
 - No auto-merge under any circumstances
 - All changes go through PRs (never direct commits to protected branches)
-- CHK-010 loaded before step 4+ (first execution agent action)
-- If agent encounters unexpected state at ANY step → stop and report to user, do not guess
-```
+- CHK-010 loaded before step 4+ (code-implementer)
+- If agent encounters unexpected state → stop and report, do not guess
 
-### 2. adr-lifecycle Workflow (`plugins/plugin-github-integration/skills/autonomous-workflow/references/WF-adr-lifecycle.md`)
+### 2. adr-lifecycle Workflow (`plugins/plugin-github-integration/skills/github-integration/references/WF-adr-lifecycle.md`)
 
 > **Naming convention:** `WF-adr-lifecycle.md`.
 
-```markdown
-# Workflow: Architecture Decision Record Lifecycle
+**Actual location:** Bundled as reference file in github-integration skill.
 
-For when a design decision needs formal documentation and approval.
+**Agent Chain:**
+1. **architect-and-adrs** agent — Creates ADR draft (using TPL-adr.md template)
+2. **pr-reviewer** agent — Reviews ADR for decision quality
+3. **architect-and-adrs** agent — Revises ADR if needed
+4. **github-integration-agent** — Commits approved ADR to repo
 
-## Agent Chain
-
-| Step | Agent | Input | Output |
-|------|-------|-------|--------|
-| 1 | architect-and-adrs-Architect | Problem statement / triage form | ADR draft (TPL format) |
-| 2 | pr-reviewer-Reviewer | ADR draft | Review comments on decision quality |
-| 3 | architect-and-adrs-Architect | Review comments | Revised ADR (if needed) |
-| 4 | GH Integration | Approved ADR | Commit to repo, update project board if linked |
-
-## Safety Gates
+**Safety Gates:**
 - ADR status must be "proposed" until human approves
 - No automatic status changes — humans set status to accepted/deferred/rejected
-```
 
-### 3. doc-refactor Workflow (`plugins/plugin-github-integration/skills/autonomous-workflow/references/WF-doc-refactor.md`)
+### 3. doc-refactor Workflow (`plugins/plugin-github-integration/skills/github-integration/references/WF-doc-refactor.md`)
 
-> **Naming convention from Phase 9:** Use `WF-doc-refactor.md`, NOT `doc-refactor-DocRefactor.md`.
+> **Naming convention:** Use `WF-doc-refactor.md`.
 
-```markdown
-# Workflow: Documentation Refactoring Pipeline
+**Actual location:** Bundled as reference file in github-integration skill.
 
-For when documentation needs review, expansion, or restructuring.
+**Process:**
+1. **requirements-coverage** skill — Identifies documentation gaps
+2. **code-implementer** agent — Suggests documentation updates
+3. **pr-reviewer** agent — Validates documentation changes
+4. **github-integration-agent** — Coordinates workflow
 
-## Agent Chain
+**Manual Mode:** User reviews gap analysis and applies documentation changes manually.
 
-| Step | Agent | Input | Output |
-|------|-------|-------|--------|
-| 1 | coverage-agent-Coverage | Target docs + requirements/ADR docs | Coverage gap analysis |
-| 2 | code-implementer-Implementer | Gap analysis | Documentation updates in feature branch |
-| 3 | pr-reviewer-Reviewer | Updated docs vs standards | Review report |
+### 4. repo-onboarding Workflow (`plugins/plugin-github-integration/skills/github-integration/references/WF-repo-onboarding.md`)
 
-## Manual Mode Equivalent
-CoverageAgent produces gap list. You write documentation changes manually or review code-implementer's draft diffs.
-```
+> **Naming convention:** Use `WF-repo-onboarding.md`.
 
-### 4. repo-onboarding Workflow (`plugins/plugin-github-integration/skills/autonomous-workflow/references/WF-repo-onboarding.md`)
+**Actual location:** Bundled as reference file in github-integration skill.
 
-> **Naming convention from Phase 9:** Use `WF-repo-onboarding.md`, NOT `repo-onboarding-RepoOnboarding.md`.
-
-```markdown
-# Workflow: Marketplace Repository Onboarding
-
-Activates marketplace hooks in any repository so it can receive agent-driven work.
-
-## Trigger Conditions
-- User wants to link a repo to the marketplace (manual or auto mode)
+**Trigger Conditions:**
+- User wants to link a repo to the marketplace
 - User says "activate marketplace on this repo" / "enable marketplace hooks"
 
-## Agent Chain
+**Agent Chain:**
+1. **asset-builder** agent — Creates `.marketplace-hooks.md` + activation config
+2. **github-integration-agent** — Handles GH integration link
 
-| Step | Agent | Input | Output |
-|------|-------|-------|--------|
-| 1 | asset-builder | Target repo path | .marketplace-hooks.md + activation config |
-| 2 | project-board-manager-ProjectBoardAgent | GH integration link | Project board sync if board exists |
-
-## Output Artifacts (in target repo root)
+**Output Artifacts (in target repo root):**
 - `.marketplace-hooks.md` — declares which marketplace capabilities are active
 - `.agent.md` — auto-mode behavior declarations for this workspace
-```
 
-### 5. github-integration-agent Agent (`plugins/plugin-github-integration/agents/github-integration-agent.agent.md`)
+### 5. Project Board Management
 
-Project-board-manager functionality (board ops via ProjectProvider) folds into this agent — see Phase D2.
+**Note:** Per Phase D2 classification, project-board-manager functionality **folds into github-integration-agent** — no separate agent created.
 
-> **Naming convention from Phase 9:** Use `project-board-manager.agent.md`, NOT `project-board-manager-ProjectBoardAgent.md`.
+**Agent:** github-integration-agent (`plugins/plugin-github-integration/agents/github-integration-agent.agent.md`)
 
-```markdown
-## Purpose
-Maintains GitHub Projects board awareness and synchronization with marketplace workflow state.
+**Purpose:** Maintains GitHub Projects board awareness and synchronization with marketplace workflow state.
 
-## Dual Mode Behavior
+**Dual Mode Behavior:**
+- **Manual Mode:** Reads project board via GH integration layer, reports status in chat
+- **Auto Mode:** Syncs workflow artifact status to board cards (issues marked "in review" when PR created, etc.)
 
-### Manual Mode
-- Reads project board via GH integration layer
-- Reports status of marketplace items vs board cards in chat
-- User manually updates board or approves project-board-manager's suggested updates
-
-### Auto Mode
-- Syncs workflow artifact status to board cards (issues marked "in review" when PR created, etc.)
-- NEVER creates or deletes board items without user confirmation
-- Card moves are logged and reportable but not auto-executed in manual mode
-
-## Safety Rules
+**Safety Rules:**
 - NEVER create/delete project board columns or workflows — only move cards within existing structure
-- Board sync is read-first: project-board-manager reads state before any write operation
+- Board sync is read-first: reads state before any write operation
 - Conflicts between marketplace state and board state must be reported to user, never resolved silently
-```
+- NEVER auto-executes card moves in manual mode
 
 ### 6. Update marketplace.json
 

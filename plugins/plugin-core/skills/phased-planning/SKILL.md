@@ -14,7 +14,7 @@ description: "Method for decomposing large tasks into phased execution plans wit
 | Created | 2026-11-05 |
 | Category | Orchestration |
 | Dependencies | [chunk-processor] (agent), [chunking-strategy, checkpoint-pattern] (skills) |
-| Knowledge Packs | [KP-001] (constraints) |
+| Knowledge Packs | [KP-001] (constraints in `../core-constraints/references/KP-001.md`) |
 
 ### Trigger Conditions
 

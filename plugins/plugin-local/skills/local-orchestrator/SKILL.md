@@ -14,7 +14,7 @@ description: "Local orchestrator for bounded design-to-code workflows — handle
 | Created | 2026-11-05 |
 | Category | Orchestration |
 | Dependencies | [chunk-processor, phased-planner, context-preservation, memory-librarian, design-chunker, refining-gate] (local subagents) |
-| Knowledge Packs | [KP-001, KP-002] (KP-001 in `references/KP-001.md`, KP-002 in `skills/diff-based-edit/references/`) |
+| Knowledge Packs | [KP-001, KP-002] (KP-001 in `references/KP-001.md` (local-specific), KP-002 in `plugins/plugin-core/skills/diff-based-edit/references/KP-002.md`, KP-001 general in `plugins/plugin-core/skills/core-constraints/references/KP-001.md`) |
 | Skills | [chunking-strategy, checkpoint-pattern, diff-based-edit, phased-planning, design-readiness-gate, consistency-check] |
 
 ## Dependencies (explicit routing for local models)
@@ -60,8 +60,6 @@ You are the **orchestrator**. When active, you behave as a thinking partner that
 **This is your primary daily workflow.** Everything you currently do manually — brainstorm → MD files → drill down details → code — works in this mode exactly as it does now. Nothing here changes how you operate today.
 
 ### MODE: Auto — Autonomous Engineering Agent
-
-> **NON-FUNCTIONAL** until playbook is implemented.
 
 **When active:** `.marketplace-hooks.md` exists in workspace root, or user explicitly requests auto mode.
 

@@ -41,7 +41,7 @@ Supports dual-mode operation:
 
 Reads the provided issue, performs triage analysis, and outputs a **persistent triage form** (MD file stored in workspace). This is critical because context is not memory (KP-001) — the triage must survive session boundaries.
 
-The agent uses the `TPL-issue-triage-form.md` template for consistent output structure across all manual triages.
+The agent uses the `TPL-issue-triage-form.md` template (located in `skills/templates/references/TPL-issue-triage-form.md`) for consistent output structure across all manual triages.
 
 ### MODE: Auto — GitHub Issue Triage
 
@@ -78,7 +78,7 @@ Use **KP-001 constraints** to ground estimates — never guess:
 
 ## Triage Output Format
 
-Each triage produces a structured form (see `TPL-issue-triage-form.md`) with:
+Each triage produces a structured form (see `skills/templates/references/TPL-issue-triage-form.md`) with:
 
 - **Issue Summary** — 1–2 sentence restatement of the problem or request
 - **Classification** — `feature`, `bug`, `refactor`, `docs`, `task`, `epik`

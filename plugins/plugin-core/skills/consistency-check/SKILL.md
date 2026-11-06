@@ -14,7 +14,7 @@ description: "Detects contradictions, duplication, and broken cross-references a
 | Created | 2026-11-05 |
 | Category | Safety |
 | Dependencies | [] |
-| Knowledge Packs | [KP-001] (bounded-context constraints) |
+| Knowledge Packs | [KP-001] (bounded-context constraints in `../core-constraints/references/KP-001.md`) |
 
 ### Trigger Conditions
 
@@ -37,7 +37,7 @@ Detect contradictions, duplicated content, and broken cross-references across wo
 - When a user explicitly requests a consistency check
 
 ## Workflow
-1. **Scope files**: Read only the files relevant to the current design (bounded by KP-001 constraints: max 5 files, chunked if needed)
+1. **Scope files**: Read only the files relevant to the current design (bounded by KP-001 constraints in core-constraints: max 5 files, chunked if needed)
 2. **Check each file** against the three consistency criteria:
    - **Contradictions**: Same requirement/property stated differently in multiple places
    - **Duplication**: Copy/paste content across files or sections with different versions

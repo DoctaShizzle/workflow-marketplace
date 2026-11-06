@@ -19,6 +19,10 @@ Install this plugin **only for local LLM mode** (e.g., on your GeForce 3090). Do
 ### Skills
 - local-orchestrator (scoped to local mode only)
 
+### Thin-Layer Agents (Workflow Guides — Visible in VS Code Dropdown)
+- architect-and-adrs
+- implementation-planner
+
 ### Hidden Local Subagents (Pin Skills for Local LLMs)
 - chunk-processor → pins chunking-strategy
 - context-preservation → pins checkpoint-pattern

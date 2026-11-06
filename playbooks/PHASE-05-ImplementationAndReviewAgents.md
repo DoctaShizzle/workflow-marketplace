@@ -18,7 +18,7 @@ created: 2026-11-05
 
 ## Roadmap Alignment Notes
 
-### consistency-auditor-ConsistencyAuditor (new — create in Phase 5 alongside existing agents)
+### consistency-check (new — create in Phase 5 alongside existing agents)
 
 The roadmap identifies detecting contradictions and duplication as a distinct capability. This is different from CoverageAgent (which finds omissions). 
 
@@ -31,10 +31,10 @@ The roadmap identifies detecting contradictions and duplication as a distinct ca
 | Broken cross-references | consistency-auditor ConsistencyAuditor | Verify links/imports/resolves |
 
 **Updated artifact list for Phase 5:**
-1. code-implementer-Implementer spec
-2. pr-reviewer-Reviewer spec (extends refining-gate)  
-3. coverage-agent-CoverageAgent spec
-4. **consistency-auditor-ConsistencyAuditor spec** (new — companion to CoverageAgent)
+1. code-implementer spec
+2. pr-reviewer spec (extends refining-gate)  
+3. requirements-coverage spec
+4. **consistency-check spec** (new — companion to CoverageAgent)
 
 ### Consistency Auditor behavior in both modes
 | Mode | Trigger | Output |
@@ -142,7 +142,7 @@ implementation_plan:
 
 **Naming convention:** Use `pr-reviewer.agent.md`.
 
-Extends refining-gate-RefiningGate with GitHub awareness and design-doc comparison.
+Extends refining-gate with GitHub awareness and design-doc comparison.
 
 ```markdown
 ## Purpose
@@ -177,7 +177,7 @@ Review implementation artifacts (PRs, diffs, code changes) against the approved 
 - [ ] Changes are bounded (≤5 files per logical chunk)
 ```
 
-### 3. requirements-coverage Skill (`plugins/plugin-github-integration/skills/requirements-coverage/SKILL.md`)
+### 3. requirements-coverage Skill (`plugins/plugin-core/skills/requirements-coverage/SKILL.md`)
 
 New capability — traces requirements to implementation.
 

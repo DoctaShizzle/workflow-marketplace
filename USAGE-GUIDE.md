@@ -102,7 +102,7 @@ Copy-Item "$source\plugins\plugin-asset-builder\agents\*" -Destination "$dest\ag
 | Usage | Meaning | Example |
 |-------|---------|---------|
 | **Direct** | Explicitly invoked by name | asset-builder, issue-triage |
-| **Hybrid** | Auto-detected OR invokable | architect-and-adrs, implementation-planner |
+| **Hybrid** | Auto-detected OR invokable | issue-triage |
 | **Orchestrated** | Only used by other agents, hidden from dropdown | chunk-processor, phased-planner |
 
 > Orchestrated agents have `user-invocable: false` and pin skills via `skills: []` in Dependencies.

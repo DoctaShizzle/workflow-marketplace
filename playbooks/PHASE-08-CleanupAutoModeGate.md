@@ -22,7 +22,7 @@ Remove the non-functional auto-mode gate and the orphaned "Internal Implementati
 
 ## Prerequisites
 
-- architect-and-adrs, implementation-planner, issue-triage exist in `plugin-core`
+- architect-and-adrs, implementation-planner exist in `plugin-local`, issue-triage exists in `plugin-core`
 - code-implementer, pr-reviewer exist in `plugin-github-integration` (after Phase 5)
 - consistency-check, requirements-coverage skills exist in `plugin-core`
 - `marketplace.json` includes all new plugins with valid paths

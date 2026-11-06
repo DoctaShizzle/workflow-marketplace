@@ -24,8 +24,9 @@ A plugin marketplace for VS Code Copilot agent customizations. Install agents an
 | `plugin-local` | ✅ Ready | Local LLM support (local mode only) |
 | `plugin-safety-gates` | ✅ Ready | Safety checklists |
 | `plugin-asset-builder` | ✅ Ready | Create/update assets |
+| `plugin-github-integration` | ✅ Ready | GitHub integration layer |
 
-> Planned: `plugin-github-integration` (Phases 4–6 in `playbooks/INDEX.md`)
+> Planned plugins tracked in `playbooks/INDEX.md`
 
 ## Developer Resources
 

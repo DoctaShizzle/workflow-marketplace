@@ -21,6 +21,7 @@ created: 2026-11-05
 - **Agents:** design-chunker, issue-triage
 - **Skills:** local-orchestrator
 - **Knowledge Packs:** KP-001 (located in `skills/local-orchestrator/references/KP-001.md`)
+- **Templates:** TPL-adr.md (located in `plugins/plugin-core/skills/templates/references/TPL-adr.md`)
 
 ## Purpose
 

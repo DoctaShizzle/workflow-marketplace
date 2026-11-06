@@ -14,7 +14,7 @@ description: "Safe file modification strategy that works within local LLM contex
 | Created | 2026-11-05 |
 | Category | Constraints |
 | Dependencies | [] |
-| Knowledge Packs | [KP-002] (safe-refactoring patterns) |
+| Knowledge Packs | [KP-002] (safe-refactoring patterns in `references/KP-002.md`) |
 
 ### Trigger Conditions
 
