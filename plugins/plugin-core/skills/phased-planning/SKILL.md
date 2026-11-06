@@ -1,6 +1,7 @@
 ---
 name: phased-planning
-description: "Method for decomposing large tasks into phased execution plans with checkpoints, state transfers, and validation gates. Prevents context overflow by bounding each phase to local-LLM limits."
+description: "Core logic skill: Method for decomposing large tasks into phased execution plans with checkpoints. Can be loaded directly for planning, or orchestrated by agents like phased-planner."
+usage: hybrid
 ---
 
 # Skill: Phased Planning

@@ -1,6 +1,7 @@
 ---
 name: bounded-context
-description: "Define clear boundaries for what an LLM can reliably work on in a single context window. Prevents context loss by enforcing explicit scope limits across all model types."
+description: "Core logic skill: Define clear boundaries for what an LLM can reliably work on in a single context window. Can be loaded directly for context management, or used by agents that need scope enforcement."
+usage: hybrid
 ---
 
 # Skill: BoundedContext

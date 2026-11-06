@@ -1,6 +1,7 @@
 ---
 name: core-constraints
-description: "Fundamental LLM constraints that apply across all modes. Defines context limits, failure modes, and mitigation strategies for reliable LLM-based workflows."
+description: "Reference skill: Fundamental LLM constraints that apply across all modes. Load this directly as foundational knowledge for understanding LLM limitations and mitigation strategies."
+usage: reference
 ---
 
 # Skill: Core Constraints

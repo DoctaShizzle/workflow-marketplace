@@ -1,6 +1,7 @@
 ---
 name: requirements-coverage
-description: "Traces requirements to implementation artifacts and detects coverage gaps. Ensures every requirement from triage/design is addressed by code, tests, or docs."
+description: "Core logic skill: Traces requirements to implementation artifacts and detects coverage gaps. Can be loaded directly for coverage analysis, or orchestrated by agents like pr-reviewer."
+usage: hybrid
 ---
 
 # Skill: Requirements Coverage

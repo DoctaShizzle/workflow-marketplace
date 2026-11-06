@@ -1,6 +1,7 @@
 ---
 name: github-integration
-description: "GitHub integration abstraction layer. Provides provider interfaces (Issue, Project, Repo, PR) for marketplace agents to interact with GitHub resources via MCP primary + gh CLI fallback."
+description: "Integration skill: GitHub abstraction layer with provider interfaces (Issue, Project, Repo, PR). Primarily orchestrated by github-integration-agent, but can be loaded directly for GitHub operations with proper authentication."
+usage: hybrid
 ---
 
 # Skill: GitHub Integration

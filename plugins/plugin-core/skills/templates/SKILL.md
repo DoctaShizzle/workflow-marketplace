@@ -1,6 +1,7 @@
 ---
 name: templates
-description: "Reference templates for ADR, issue triage, and other standardized workflow documents. Used by agents across both local and cloud modes."
+description: "Reference skill: Provides standardized templates (ADR, issue triage, etc.) for consistent workflow documents. Load directly to access templates, or used by agents like issue-triage and memory-librarian."
+usage: reference
 ---
 
 # Skill: Templates

@@ -1,6 +1,7 @@
 ---
 name: agent-safety-gate
-description: "Wrapper for the CHK-010 autonomy checklist — loads the checklist as a registered skill so it can be loaded by VS Code."
+description: "Safety skill: Wrapper for CHK-010 autonomy checklist. Primarily orchestrated by github-integration-agent and other agents requiring safety validation before auto-mode operations."
+usage: orchestrated
 ---
 
 # Skill: Agent Safety Gate

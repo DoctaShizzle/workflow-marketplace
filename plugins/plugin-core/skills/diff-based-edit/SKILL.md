@@ -1,6 +1,7 @@
 ---
 name: diff-based-edit
-description: "Safe file modification strategy that works within local LLM context limits. Ensures edits are precise, verifiable, and recoverable."
+description: "Core logic skill: Safe file modification strategy that works within local LLM context limits. Can be loaded directly for file editing, or orchestrated by agents like incremental-refactorer."
+usage: hybrid
 ---
 
 # Skill: DiffBasedEdit

@@ -1,6 +1,7 @@
 ---
 name: consistency-check
-description: "Detects contradictions, duplication, and broken cross-references across workspace files. Ensures design and implementation artifacts stay consistent before coding or auto-mode actions."
+description: "Core logic skill: Detects contradictions, duplication, and broken cross-references across workspace files. Can be loaded directly for validation, or orchestrated by agents like pr-reviewer and code-implementer."
+usage: hybrid
 ---
 
 # Skill: Consistency Check

@@ -44,6 +44,63 @@ Supported artifact types: **Agent Spec** (`.agent.md`), **Skill** (`SKILL.md`). 
    - In cloud mode, these agents are NOT installed; the skills auto-detect on their own
    - Examples: `chunk-processor` (pins `chunking-strategy`), `phased-planner` (pins `phased-planning`)
 
+---
+
+## Description Format Standards (enforced by asset-builder)
+
+**Every visible agent and skill MUST have a description that clearly communicates its usability.**
+
+### For Agents
+
+The `description` field in frontmatter MUST follow these patterns based on the `usage` type:
+
+#### Usage: direct
+```yaml
+description: "Direct-use agent: <purpose>. Invoke directly for <use case>."
+```
+Example: `"Direct-use agent: The harness for growing the Workflow Marketplace. Invoke directly to add marketplace artifacts."`
+
+#### Usage: hybrid
+```yaml
+description: "Thin-layer agent that <purpose>. Can be invoked directly or orchestrated by <agent-names>."
+```
+Example: `"Thin-layer agent that creates solution designs and ADRs. Can be invoked directly or orchestrated by issue-triage."`
+
+#### Usage: orchestrated
+```yaml
+description: "Hidden subagent — <purpose>. Orchestrated only by <agent-names>. Do not invoke directly."
+```
+Example: `"Hidden subagent — splits large tasks into bounded chunks. Orchestrated only by chunk-processor and design-chunker. Do not invoke directly."`
+
+### For Skills
+
+The `description` field in frontmatter MUST follow these patterns based on the `usage` type (from body metadata):
+
+#### Usage: direct or hybrid
+```yaml
+description: "Core logic skill: <purpose>. Can be loaded directly for <use case>, or orchestrated by agents like <agent-names>."
+```
+Example: `"Core logic skill: Define clear boundaries for what an LLM can reliably work on. Can be loaded directly for context management, or used by agents that need scope enforcement."`
+
+#### Usage: reference
+```yaml
+description: "Reference skill: <purpose>. Load this directly as <knowledge type>."
+```
+Example: `"Reference skill: Fundamental LLM constraints that apply across all modes. Load this directly as foundational knowledge."`
+
+#### Usage: orchestrated
+```yaml
+description: "Integration/Orchestration skill: <purpose>. Primarily orchestrated by <agent-names>, but can be loaded directly for <use case> if needed."
+```
+Example: `"Integration skill: GitHub abstraction layer with provider interfaces. Primarily orchestrated by github-integration-agent, but can be loaded directly for GitHub operations with proper authentication."`
+
+### Validation Rules (enforced by asset-builder)
+
+1. **agent-builder MUST validate** that all visible agents (those with `user-invocable: true` or without it defaulting to true) have descriptions matching their usage type
+2. **agent-builder MUST validate** that all skills have descriptions matching their usage type (from body metadata)
+3. **agent-builder MUST refuse** to create or update an asset with a non-compliant description
+4. **asset-builder MUST prompt** the user with the correct format if a description doesn't match the required pattern
+
 ### Decision Tree: What Asset Type Should I Create?
 
 ```
@@ -248,7 +305,11 @@ Every agent spec is a single Markdown file with YAML frontmatter followed by sec
 
 ```yaml
 ---
-description: "Required. What this agent does and when to use it."    # For picker and discovery
+# DESCRIPTION FORMAT (based on usage type):
+# - usage: direct → "Direct-use agent: <purpose>. Invoke directly for <use case>."
+# - usage: hybrid → "Thin-layer agent that <purpose>. Can be invoked directly or orchestrated by <agent-names>."
+# - usage: orchestrated → "Hidden subagent — <purpose>. Orchestrated only by <agent-names>. Do not invoke directly."
+description: "Required. What this agent does and when to use it, following the format above."    # For picker and discovery
 usage: hybrid | direct | orchestrated                                # Required: how the agent is invoked
 status: draft | ready                                                # Required: readiness state
 created: YYYY-MM-DD                                                  # Required: creation date
@@ -257,8 +318,7 @@ tools: [search, web, read]                                           # Optional:
 model: "Claude Sonnet 4"                                             # Optional: model name or array for fallback
 reasoning-effort: "high"                                             # Optional: low | medium | high | xhigh | max
 argument-hint: "Describe the input..."                               # Optional: hint for user invocation
-user-invocable: true                                                 # Optional: show in agent picker (default: true)
-disable-model-invocation: false                                      # Optional: prevent subagent use (default: false)
+user-invocable: true                                      # Optional: prevent subagent use (default: false)
 ---
 ```
 
@@ -331,23 +391,31 @@ Steps for autonomous operation...
 
 ## When Usage = Direct
 
-Use `direct` when the agent is intentionally designed for explicit invocation. Examples:
+Use `direct` when the agent is intentionally designed for explicit invocation. **Description MUST follow:** `"Direct-use agent: <purpose>. Invoke directly for <use case>."`
+
+Examples:
 - You type its name/command to use it
 - It's a meta-agent or tool (like AssetBuilder)
 - It processes specific external input (like triaging a GitHub issue)
 
 ## When Usage = Hybrid
 
-Use `hybrid` when the agent should be auto-detected AND invokable by name. This is the most common category. Include BOTH:
+Use `hybrid` when the agent should be auto-detected AND invokable by name. **Description MUST follow:** `"Thin-layer agent that <purpose>. Can be invoked directly or orchestrated by <agent-names>."`
+
+This is the most common category. Include BOTH:
 - Clear auto-detection triggers in "Trigger Conditions"
 - A named invocation method in "How to Invoke"
 
 ## When Usage = Orchestrated
 
-Use `orchestrated` when the agent is ONLY used by other agents, never directly. It MUST be referenced by its parent agent(s) in the `dependencies` or `skills` frontmatter fields. Include a note:
+Use `orchestrated` when the agent is ONLY used by other agents, never directly. **Description MUST follow:** `"Hidden subagent — <purpose>. Orchestrated only by <agent-names>. Do not invoke directly."`
+
+It MUST be referenced by its parent agent(s) in the `dependencies` or `skills` frontmatter fields. Include a note:
 ```markdown
 > ⚠️ This agent is orchestrated only — it is invoked by another agent and should not be called directly.
 ```
+
+**Additionally:** MUST set `user-invocable: false` in frontmatter to hide from VS Code dropdown.
 
 ## Agent-to-Agent Communication Protocol
 
@@ -362,10 +430,15 @@ When agents call other agents, they follow this contract:
 
 ```markdown
 ---
-description: "One-line purpose visible in agent picker."
-usage: hybrid | direct | orchestrated
-status: draft | ready
-created: YYYY-MM-DD
+# Pick ONE description format based on usage:
+# usage: direct → "Direct-use agent: <purpose>. Invoke directly for <use case>."
+# usage: hybrid → "Thin-layer agent that <purpose>. Can be invoked directly or orchestrated by <agent-names>."
+# usage: orchestrated → "Hidden subagent — <purpose>. Orchestrated only by <agent-names>. Do not invoke directly."
+description: "Thin-layer agent that creates solution designs and ADRs. Can be invoked directly or orchestrated by issue-triage."
+usage: hybrid
+status: ready
+created: 2026-11-05
+name: "architect-and-adrs"
 ---
 
 # {Functional Name}
@@ -420,8 +493,12 @@ When asset-builder creates or updates a **skill**, it MUST follow this format. O
 
 ```yaml
 ---
+# DESCRIPTION FORMAT (based on body metadata usage type):
+# - usage: direct or hybrid → "Core logic skill: <purpose>. Can be loaded directly for <use case>, or orchestrated by agents like <agent-names>."
+# - usage: reference → "Reference skill: <purpose>. Load this directly as <knowledge type>."
+# - usage: orchestrated → "Integration/Orchestration skill: <purpose>. Primarily orchestrated by <agent-names>, but can be loaded directly for <use case> if needed."
 name: matching-folder-name  # kebab-case, MUST match directory AND be unique across all plugins
-description: "One-sentence summary of what this skill does."
+description: "One-sentence summary following the format above."
 ---
 ```
 
@@ -459,12 +536,61 @@ If a skill has no trigger conditions (manual activation only), set `status: refe
 ### 3. Core Content
 Purpose, workflow/methods, patterns — freeform Markdown with consistent heading structure (## for top-level sections, ### for subsections).
 
+### Example: Complete Skill Spec Template
+
+```markdown
+---
+name: chunking-strategy
+description: "Core logic skill: Method for splitting large tasks, documents, or codebases into bounded chunks. Can be loaded directly for task decomposition, or orchestrated by agents like chunk-processor and design-chunker."
+---
+
+# Skill: ChunkingStrategy
+
+## Metadata
+
+| Field | Value |
+|-------|-------|
+| Usage | hybrid |
+| Status | ready |
+| Created | 2026-11-05 |
+| Category | Constraints |
+| Dependencies | [] |
+| KnowledgePacks | [] |
+
+### Trigger Conditions
+
+| Condition | Behavior |
+|-----------|----------|
+| Task involves >500 lines of content | Apply chunking strategies |
+| More than 3 files involved | Activate chunking before processing |
+
+**Keywords:** `chunk`, `split`, `break down`, `bounded scope`, "large task", "big task"
+
+## Purpose
+The method for splitting large tasks, documents, or codebases into bounded chunks that fit within local LLM context window limits.
+```
+
 ## Intake: Asking About Missing Fields
 
-When creating a new skill, asset-builder MUST ask the user about these fields during intake if not provided:
+When creating a new agent or skill, asset-builder MUST ask the user about these fields during intake if not provided:
+
+### For Agents:
+1. **usage** — should it be `direct`, `hybrid`, or `orchestrated`?
+2. **description** — asset-builder MUST provide the correct format template based on usage type and require the user to follow it
+3. **category** — which category does this agent belong to?
+4. **auto-detection triggers** (if hybrid) — what conditions would cause auto-activation?
+5. **dependencies** — which other agents or skills does this agent depend on?
+6. **pinned skills** (if orchestrated) — which skills does this agent pin? MUST validate they exist
+
+### For Skills:
 1. **category** — which category does this skill belong to? (Constraints / Orchestration / Safety / Integration / Harness)
 2. **usage** — should it be auto-detected (`hybrid`), manually invoked only (`direct`), or orchestrated only (`orchestrated`)?
-3. **auto-detection triggers** — what conditions would cause an agent to invoke this skill? Without these, the skill cannot be auto-discovered.
-4. **dependencies** — which other agents or skills does this skill depend on?
+3. **description** — asset-builder MUST provide the correct format template based on usage type and require the user to follow it
+4. **auto-detection triggers** — what conditions would cause an agent to invoke this skill? Without these, the skill cannot be auto-discovered.
+5. **dependencies** — which other agents or skills does this skill depend on?
 
-If the user provides none of these, asset-builder MUST stop and ask before proceeding. Never guess these fields for a new skill.
+### Validation Before Proceeding:
+- asset-builder MUST validate that the description follows the required format for the selected usage type
+- asset-builder MUST provide the correct format template if the user's description doesn't match
+- asset-builder MUST refuse to create an asset with a non-compliant description
+- If the user provides none of the required fields, asset-builder MUST stop and ask before proceeding. Never guess these fields.

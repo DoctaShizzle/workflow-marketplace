@@ -1,6 +1,7 @@
 ﻿---
 name: local-orchestrator
-description: "Local orchestrator for bounded design-to-code workflows — handles brainstorming, research, feature development, and documentation within local-LLM context window limits. In cloud setups, do not install this skill — the default agent + auto-detected skills are sufficient."
+description: "Orchestration skill for local LLM mode: Handles bounded design-to-code workflows including brainstorming, research, feature development, and documentation. Primarily orchestrated by architect-and-adrs and implementation-planner agents. In cloud setups, do not install this skill — use cloud-optimized agents instead."
+usage: orchestrated
 ---
 
 # Skill: Local Orchestrator

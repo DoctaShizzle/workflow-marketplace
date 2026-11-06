@@ -1,6 +1,7 @@
 ---
 name: chunking-strategy
-description: "Method for splitting large tasks, documents, or codebases into bounded chunks that fit within local LLM context window limits."
+description: "Core logic skill: Method for splitting large tasks, documents, or codebases into bounded chunks. Can be loaded directly for task decomposition, or orchestrated by agents like chunk-processor and design-chunker."
+usage: hybrid
 ---
 
 # Skill: ChunkingStrategy
