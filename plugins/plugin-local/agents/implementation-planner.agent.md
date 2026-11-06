@@ -1,9 +1,10 @@
 ---
 name: "implementation-planner"
-description: "Create implementation plans from approved designs. Extends phased-planner + chunk-processor with Git strategy and success criteria definition."
+description: "Thin-layer agent that creates implementation plans from approved designs. Can be invoked directly or orchestrated by architect-and-adrs. All core knowledge is in phased-planner and chunk-processor skills."
 usage: hybrid
 status: ready
 created: 2026-11-05
+user-invocable: true
 ---
 
 # Agent: Planner

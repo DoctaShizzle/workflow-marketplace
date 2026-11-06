@@ -1,9 +1,10 @@
 ---
 name: "architect-and-adrs"
-description: "Create solution designs, ADRs, and technical specifications from triaged requirements. Extends design-chunker with GitHub output capability and ADR generation."
+description: "Thin-layer agent that creates solution designs, ADRs, and technical specifications from triaged requirements. Can be invoked directly or orchestrated by issue-triage. All core knowledge is in design-chunker skill."
 usage: hybrid
 status: ready
 created: 2026-11-05
+user-invocable: true
 ---
 
 # Agent: Architect
