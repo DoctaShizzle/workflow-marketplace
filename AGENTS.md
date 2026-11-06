@@ -52,4 +52,4 @@ The asset-builder enforces the canonical schema defined in [ASSETS-SPECIFICATION
 | `plugin-asset-builder` | 0.2.0 | Create/update marketplace assets | ✅ Ready |
 | `plugin-github-integration` | 0.2.0 | GitHub workflow guidance | ✅ Ready |
 
-> Planned plugins are tracked in `playbooks/INDEX.md` (Phases 4–6).
+> Planned plugins are tracked separately.

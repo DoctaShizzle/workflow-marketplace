@@ -30,7 +30,7 @@ The "Browse Agent Plugins" command requires the latest GitHub Copilot extension.
    - `plugin-safety-gates` — Safety checklists
    - `plugin-asset-builder` — Create/update assets
 
-> Planned: `plugin-github-integration` (Phases 4–6 in `playbooks/INDEX.md`).
+> Planned: `plugin-github-integration`
 
 **4. Click "Install"** on any plugin to install it into your workspace
 
@@ -132,14 +132,3 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) and [ASSETS-SPECIFICATIONS.md](./plugin
 | Asset not loaded | Check plugin README for install path |
 
 ---
-
-## Plugin Discovery
-
-| Category | Plugin | Status |
-|----------|--------|--------|
-| Core | `plugin-core` | ✅ Ready |
-| Local | `plugin-local` | ✅ Ready |
-| Safety | `plugin-safety-gates` | ✅ Ready |
-| Assets | `plugin-asset-builder` | ✅ Ready |
-
-> Planned: `plugin-github-integration` (Phases 4–6 in `playbooks/INDEX.md`)

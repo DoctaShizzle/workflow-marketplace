@@ -397,7 +397,7 @@ All auto-mode actions require CHK-010-AutonomySafetyChecklist to pass first. Man
 ### Self-Improvement Trigger
 
 When any agent encounters an unresolvable scenario in auto mode:
-1. Record failure + root cause in `playbooks/LESSONS-{date}.md`
+1. Record failure + root cause in a lessons file
 2. Identify which asset/agent/workflow/validation is missing
 3. Create proposed improvement using asset-builder scaffolding
 4. In manual mode: inform user what happened + proposed fix

@@ -149,7 +149,7 @@ implementation_plan:
 
 ## Notes for Future Phases
 
-- implementation-planner depends on architect-and-adrs output contracts (see PHASE-03 playbook)
+- implementation-planner depends on architect-and-adrs output contracts
 - Manual mode output structure should match auto-mode where possible for consistency
-- Success criteria format must be compatible with code-implementer (Phase 5)
-- Consistency-auditor (Phase 5) will later validate implementation against ADR constraints
+- Success criteria format must be compatible with code-implementer
+- Consistency-auditor will later validate implementation against ADR constraints

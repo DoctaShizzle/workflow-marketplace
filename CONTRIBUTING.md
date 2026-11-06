@@ -74,7 +74,7 @@ description: "..."             # Required
 | Agent frontmatter specs | [File Format: `.agent.md`](plugins/plugin-asset-builder/ASSETS-SPECIFICATIONS.md#file-format-agentmd) |
 | Skill frontmatter & format | [Skill Spec Format](plugins/plugin-asset-builder/ASSETS-SPECIFICATIONS.md#skill-spec-format-skillxxx--named-skills) |
 | Marketplace discovery | [Marketplace Discovery](plugins/plugin-asset-builder/ASSETS-SPECIFICATIONS.md#marketplace-discovery-required-for-browsing) |
-| Canonical schema | See above (Phase A4) |
+| Canonical schema | See ASSETS-SPECIFICATIONS.md above |
 | Versioning & docs sync | [Version Control Rules](#version-control-rules) below |
 
 ## Version Control Rules

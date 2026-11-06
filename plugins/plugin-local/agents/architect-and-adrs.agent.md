@@ -141,5 +141,5 @@ pr_url: string                      # URL to created PR
 
 - implementation-planner consumes this agent's output (design docs + ADRs)
 - Manual mode output structure must match auto-mode output for consistency
-- ADR lifecycle needs its own workflow spec — can add to Phase 4 or as separate sub-phase
-- Consistency-auditor (Phase 5) will validate ADRs against implementation decisions
+- ADR lifecycle needs its own workflow spec
+- Consistency-auditor will validate ADRs against implementation decisions
