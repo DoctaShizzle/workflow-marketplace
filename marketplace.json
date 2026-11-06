@@ -4,28 +4,34 @@
   "repository": "https://github.com/stijn/workflow-marketplace",
   "publisher": "workflow-marketplace",
   "metadata": {
-    "description": "Agent plugin marketplace for bounded design-to-code workflows with local LLMs.",
+    "description": "Agent plugin marketplace for bounded design-to-code workflows with skills as core logic, thin agents for workflows, and hidden local subagents.",
     "author": "Stijn Taelman",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "pluginRoot": "plugins"
   },
   "plugins": [
     {
-      "name": "local-llm-core",
-      "version": "0.1.1",
-      "source": "./plugins/plugin-local-llm-core",
+      "name": "plugin-core",
+      "version": "0.3.0",
+      "source": "./plugins/plugin-core",
       "readme": "README.md"
     },
     {
-      "name": "asset-builder",
-      "version": "0.1.0",
-      "source": "./plugins/plugin-asset-builder",
+      "name": "plugin-local",
+      "version": "0.3.0",
+      "source": "./plugins/plugin-local",
       "readme": "README.md"
     },
     {
-      "name": "safety-gates",
+      "name": "plugin-safety-gates",
       "version": "0.1.0",
       "source": "./plugins/plugin-safety-gates",
+      "readme": "README.md"
+    },
+    {
+      "name": "plugin-asset-builder",
+      "version": "0.2.0",
+      "source": "./plugins/plugin-asset-builder",
       "readme": "README.md"
     }
   ]

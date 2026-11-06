@@ -38,16 +38,16 @@ Build the GitHub integration abstraction layer that enables all auto-mode operat
 
 ## Prerequisites
 
-- Phase 1 (DualModeSystem) completed: mode system works in SKILL-workflow-orchestrator.md
+- Phase 1 (DualModeSystem) completed: mode system works in local-orchestrator/SKILL.md
 - CHK-010-AutonomySafetyChecklist exists (from Phase 1)
 
-> **Phase 9 note:** This phase creates doc files in orchestration/integrations/ with no AGT numbering — check Phase 9 for the exact naming convention.
+> **Phase 9 note:** This phase will create its artifacts under the new `plugin-github-integration` plugin once executed — see Phase D2 for the real layout.
 
 **Note:** While this phase can technically run in parallel with Phases 2-3, I recommend sequencing it after Phase 3 because the integration layer's interface contract will be informed by what agents actually need from GitHub.
 
 ## Artifacts to Create/Modify
 
-### 1. GH-ABSTRACTION.md — Provider Interface (`orchestration/integrations/GH-ABSTRACTION.md`)
+### 1. GH-ABSTRACTION.md — Provider Interface (`plugins/plugin-github-integration/docs/GH-ABSTRACTION.md`)
 
 ```markdown
 # GitHub Integration Abstraction Layer
@@ -102,7 +102,7 @@ When adding a new provider implementation:
 - Deletions require separate safety review
 ```
 
-### 2. GH-MCP-PROVIDER.md — MCP Implementation (`orchestration/integrations/GH-MCP-PROVIDER.md`)
+### 2. GH-MCP-PROVIDER.md — MCP Implementation (`plugins/plugin-github-integration/docs/GH-MCP-PROVIDER.md`)
 
 ```markdown
 # GitHub MCP Provider
@@ -130,7 +130,7 @@ Primary implementation using GitHub MCP tools available in VS Code.
 }
 ```
 
-### 3. GH-CLI-FALLBACK.md — CLI Implementation (`orchestration/integrations/GH-CLI-FALLBACK.md`)
+### 3. GH-CLI-FALLBACK.md — CLI Implementation (`plugins/plugin-github-integration/docs/GH-CLI-FALLBACK.md`)
 
 ```markdown
 # GitHub CLI Fallback Provider
@@ -158,7 +158,7 @@ All provider interfaces implemented as command mappings:
 }
 ```
 
-### 4. PROVIDER-REGISTRY.md — Provider List (`orchestration/integrations/PROVIDER-REGISTRY.md`)
+### 4. PROVIDER-REGISTRY.md — Provider List (`plugins/plugin-github-integration/docs/PROVIDER-REGISTRY.md`)
 
 ```markdown
 # GitHub Integration Provider Registry
@@ -174,9 +174,7 @@ When adding new providers:
 3. Test with CHK-010 safety checks before marking as production-ready
 ```
 
-### 5. Update catalog.json
-
-Add integrations entry for the GH abstraction layer (GH-ABSTRACTION, GH-MCP-PROVIDER, GH-CLI-FALLBACK, PROVIDER-REGISTRY).
+### 5. (no catalog.json step — assets are docs under the skill/plugin, not a catalog)
 
 ## Acceptance Criteria
 

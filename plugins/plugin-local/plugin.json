@@ -1,0 +1,9 @@
+{
+  "name": "plugin-local",
+  "version": "0.3.0",
+  "description": "Local LLM support: local-orchestrator skill and hidden subagents that pin skills for local context management.",
+  "repository": "https://github.com/stijn/workflow-marketplace",
+  "publisher": "workflow-marketplace",
+  "agents": "agents/",
+  "skills": "skills/"
+}

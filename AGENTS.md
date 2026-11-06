@@ -1,47 +1,49 @@
 ---
 name: agent-plugin-marketplace
-description: "Agent plugin marketplace for workflow-marketplace repo. Contains local-llm core plugin (context overflow mitigation, bounded workflows, phased planning) and MarketplaceContributor for creating/updating marketplace assets. Always active."
+description: "Agent plugin marketplace for workflow-marketplace repo. Implements three-layer architecture: skills as core logic, thin agents for workflows, hidden local subagents. AssetBuilder for creating/updating assets. Always active."
 type: instructions
 ---
 
 # Agent Plugin Marketplace
 
-This workspace is an **agent plugin marketplace** — a collection of reusable agent plugins that fix common LLM flaws (context overflow, lost state, dropped requirements).
+This workspace is an **agent plugin marketplace** implementing a **three-layer architecture**. See [ASSETS-SPECIFICATIONS.md](./plugins/plugin-asset-builder/ASSETS-SPECIFICATIONS.md) for the authoritative architecture documentation.
 
-## Local LLM Core Plugin (`plugin-local-llm-core`)
+## Plugin Structure
 
-The only plugin you need for basic workflow orchestration. It provides:
+### plugin-core (Both Modes)
+- **Skills:** bounded-context, checkpoint-pattern, chunking-strategy, consistency-check, design-readiness-gate, diff-based-edit, phased-planning, requirements-coverage
+- **Thin-Layer Agents:** architect-and-adrs, implementation-planner, issue-triage
 
-- **chunk-processor**: Splits large tasks into bounded chunks
-- **phased-planner**: Decomposes tasks into phased execution plans with checkpoints
-- **context-preservation**: Manages checkpoint files between phases
-- **incremental-refactorer**: Multi-file refactors with safety gates
-- **design-chunker**: Splits large design docs into bounded chunks
-- **refining-gate**: Validation gate before coding phase
-- **WorkflowOrchestrator** (main orchestrator SKILL.md): Auto-detects mode, routes to agents, applies constraints
+### plugin-local (Local Mode Only)
+- **Skills:** local-orchestrator
+- **Hidden Subagents:** chunk-processor, phased-planner, context-preservation, memory-librarian, design-chunker, refining-gate, incremental-refactorer
 
-## MarketplaceContributor
+> Hidden subagents pin skills via `skills: []` in Dependencies. Do NOT install plugin-local in cloud mode.
 
-When you need to create or update marketplace assets, invoke the **MarketplaceContributor**:
+### plugin-safety-gates
+- **Skills:** agent-safety-gate (with CHK-010 reference)
 
-> "Use MarketplaceContributor to create/update a marketplace asset"
-> "Invoke the MarketplaceContributor for this PLUGIN spec"
-> "Create an agent spec using MarketplaceContributor"
+### plugin-asset-builder
+- **Agents:** asset-builder
 
-The MarketplaceContributor writes:
-- PLUGIN manifests (`PLUGIN.json` files)
-- Agent docs (`.agent.md` files)
-- Skill definitions (`SKILL.md` files)
-- Checklists (`.md` checklists)
-- Marketplace Manifest (`marketplace.json`)
+## AssetBuilder
 
-## How This Works
+When you need to create or update marketplace assets, invoke **asset-builder**:
 
-All plugin assets live under `plugins/`:
-```
-plugins/
-├── plugin-local-llm-core/     # Core orchestration (ready)
-├── plugin-software-engineering/   # Draft agents
-├── plugin-github-integration/     # GitHub integration (draft)
-└── plugin-safety-gates/         # Safety checklists (ready)
-```
+> "Use asset-builder to create/update a marketplace asset"
+> "Invoke the asset-builder for this PLUGIN spec"
+> "Create an agent spec using asset-builder"
+
+The asset-builder enforces the canonical schema defined in [ASSETS-SPECIFICATIONS.md](./plugins/plugin-asset-builder/ASSETS-SPECIFICATIONS.md).
+
+## Available Plugins
+
+| Plugin | Version | Description | Status |
+|--------|---------|-------------|--------|
+| `plugin-core` | 0.3.0 | Core constraint mitigation (both modes) | ✅ Ready |
+| `plugin-local` | 0.3.0 | Local LLM support (local mode only) | ✅ Ready |
+| `plugin-safety-gates` | 0.1.0 | Safety checklists | ✅ Ready |
+| `plugin-asset-builder` | 0.2.0 | Create/update marketplace assets | ✅ Ready |
+| `plugin-github-integration` | - | GitHub workflow guidance | 📋 Planned |
+
+> Planned plugins are tracked in `playbooks/INDEX.md` (Phases 4–6).

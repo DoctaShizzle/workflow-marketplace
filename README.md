@@ -4,29 +4,32 @@ A plugin marketplace for VS Code Copilot agent customizations. Install agents an
 
 ## Quick Start
 
-1. Ensure you have the latest GitHub Copilot extension installed (see [USAGE-GUIDE.md — Prerequisites](./USAGE-GUIDE.md#prerequisites-enabling-the-agent-plugin-marketplace))
-2. Browse plugins to find what you need
-3. Install using **Agent Plugin Marketplace** (`Ctrl+Shift+P` → "Browse Agent Plugins") or **manual copy** (see [USAGE-GUIDE.md](./USAGE-GUIDE.md))
-4. Open a new Copilot Chat session — agents load automatically
+1. **Prerequisites** — See [USAGE-GUIDE.md — Prerequisites](./USAGE-GUIDE.md#prerequisites-enabling-the-agent-plugin-marketplace)
+2. **Install** — Via VS Code marketplace (`Ctrl+Shift+P` → "Browse Agent Plugins") or manual copy (see [USAGE-GUIDE.md](./USAGE-GUIDE.md))
+3. **Verify** — Open a new Copilot Chat session; agents load automatically
 
-## Plugin Assets
+## Overview
 
-| Type | File Pattern | How Loaded |
-|------|-------------|------------|
-| **Agent** | `.agent.md` | Auto-detected for relevant work, or invoked directly |
-| **Skill** | `SKILL.md` in a plugin's `skills/<name>/` folder | Auto-detected by Copilot for matching work patterns |
+**Architecture:** Skills as core logic/knowledge layer, thin agents for workflows, hidden subagents for local LLMs. See [ASSETS-SPECIFICATIONS.md](./plugins/plugin-asset-builder/ASSETS-SPECIFICATIONS.md) for the authoritative three-layer model.
 
-> ⚠️ Only agents and skills are native plugin components. Checklists, prompts, templates, knowledge packs, and workflows are reference files bundled inside a skill's `references/` folder — they cannot be installed independently.
+**Installation:** See [USAGE-GUIDE.md](./USAGE-GUIDE.md) for Local/Cloud setup instructions.
 
-## Usage Modes
+**Contributing:** See [CONTRIBUTING.md](./CONTRIBUTING.md) for asset creation standards.
 
-| Mode | Meaning | Example |
-|------|---------|---------|
-| **Direct** | You invoke explicitly | marketplace-contributor — "create a new agent spec" |
-| **Hybrid** | Invoked directly OR auto-detected by orchestrator | main-orchestrator skill — handles any multi-step task automatically |
-| **Orchestrated** | Only used by other agents — never called directly | chunk-processor — called by phased-planner during phased planning |
+## Available Plugins
+
+| Plugin | Status | Purpose |
+|--------|--------|---------|
+| `plugin-core` | ✅ Ready | Core constraint mitigation (both modes) |
+| `plugin-local` | ✅ Ready | Local LLM support (local mode only) |
+| `plugin-safety-gates` | ✅ Ready | Safety checklists |
+| `plugin-asset-builder` | ✅ Ready | Create/update assets |
+
+> Planned: `plugin-github-integration` (Phases 4–6 in `playbooks/INDEX.md`)
 
 ## Developer Resources
 
-- [**USAGE-GUIDE.md**](./USAGE-GUIDE.md) — Installation methods (VS Code marketplace or manual copy)
-- [**CONTRIBUTING.md**](./CONTRIBUTING.md) → points to [ASSETS-SPECIFICATIONS.md](./plugins/plugin-asset-builder/ASSETS-SPECIFICATIONS.md) for asset creation standards
+- [USAGE-GUIDE.md](./USAGE-GUIDE.md) — Installation and setup
+- [CONTRIBUTING.md](./CONTRIBUTING.md) — Asset creation conventions
+- [AGENTS.md](./AGENTS.md) — Agent/skill catalog
+

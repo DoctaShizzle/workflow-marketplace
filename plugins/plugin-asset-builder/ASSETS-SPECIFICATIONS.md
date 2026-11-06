@@ -1,10 +1,127 @@
 ﻿# Asset Creation Standards
 
-These are the conventions for creating **marketplace assets** that marketplace-contributor follows when generating new artifacts. Every asset file goes through this standard to ensure consistency across plugins.
+These are the conventions for creating **marketplace assets** that asset-builder follows when generating new artifacts. Every asset file goes through this standard to ensure consistency across plugins.
 
 Supported artifact types: **Agent Spec** (`.agent.md`), **Skill** (`SKILL.md`). Skills may bundle reference files (prompts, checklists, templates, knowledge packs) inside a `references/` subdirectory. Reference files have no standalone lifecycle — they only exist as artifacts attached to a skill.
 
 > ⚠️ Only agents and skills are native plugin components registered in `plugin.json`. Checklists, prompts/templates, workflows, and knowledge packs are reference files bundled within a skill's `references/` folder.
+
+---
+
+## Architecture Strategy: Skill-First with Thin-Layer Agents
+
+**asset-builder MUST follow this architecture when creating or recommending assets.** This strategy ensures consistency across the marketplace and enables both local and cloud modes to work effectively.
+
+### Three-Layer Model
+
+| Layer | Purpose | Visibility | When to Use |
+|-------|---------|------------|-------------|
+| **Skills** | Core logic/knowledge — self-contained, environment-agnostic, auto-detected | Auto-detected in both local and cloud modes | **PREFERRED**: Always create a skill for core knowledge, reusable patterns, constraints, and algorithms |
+| **Thin-Layer Agents** | Workflow guides — orchestrate skills for specific workflows | Visible in VS Code dropdown (`user-invocable: true`) | Only when a workflow needs explicit user-facing guidance (e.g., GitHub-integrated pipelines) |
+| **Local Subagents** | Hidden procedure wrappers — pin skills for local LLMs | Hidden from VS Code dropdown (`user-invocable: false`, `usage: orchestrated`) | Only for local mode when local LLMs cannot auto-detect skills reliably; MUST pin skills via `skills: [...]` |
+
+### Core Principles
+
+1. **Skill = Knowledge** (PRIMARY RULE)
+   - Skills contain all core logic, patterns, and knowledge
+   - Skills are self-contained and work identically in both local and cloud modes
+   - A skill is just instructions the model reads — it auto-detects based on trigger conditions
+   - **No cloud/local variants** — skills are environment-agnostic
+   - Skills should have machine-parseable `### Trigger Conditions` tables for auto-detection
+
+2. **Thin-Layer Agent = Workflow Guide**
+   - Only create a thin-layer agent when a workflow needs explicit orchestration
+   - Thin-layer agents **contain NO core logic** — they route to skills
+   - Use `usage: direct` or `hybrid` for thin-layer agents
+   - Examples: `github-integration-agent`, `asset-builder`
+
+3. **Local Subagent = Hidden Skill Pinner**
+   - Local subagents exist ONLY for local LLMs that cannot auto-detect skills reliably
+   - They are **procedure wrappers** that explicitly pin one or more skills
+   - MUST use `usage: orchestrated` + `user-invocable: false` (hidden from dropdown)
+   - MUST list pinned skills in body `## Dependencies` section (`skills: [...]`)
+   - MUST NOT contain core logic — all knowledge stays in the pinned skills
+   - In cloud mode, these agents are NOT installed; the skills auto-detect on their own
+   - Examples: `chunk-processor` (pins `chunking-strategy`), `phased-planner` (pins `phased-planning`)
+
+### Decision Tree: What Asset Type Should I Create?
+
+```
+Is this core logic/knowledge that can be reused?
+├── YES → Create a SKILL
+│   ├── Can it be auto-detected? → Add Trigger Conditions table
+│   └── Needs to be invoked manually? → Use usage: direct in body metadata
+│
+└── NO → Is this a workflow that needs user-facing guidance?
+    ├── YES → Create a THIN-LAYER AGENT (usage: direct or hybrid, user-invocable: true)
+    │       └── Routes to existing skills (does NOT contain core logic)
+    │
+    └── NO → Is this a procedure for local LLM context management?
+        ├── YES → Create a LOCAL SUBAGENT (usage: orchestrated, user-invocable: false)
+        │       └── MUST pin skills via skills: [...] in Dependencies
+        │
+        └── NO → Don't create an asset (use existing skills/agents)
+```
+
+### Mode-Specific Behavior
+
+| Mode | Plugins | Skills | Thin-Layer Agents | Local Subagents |
+|------|---------|--------|-------------------|-----------------|
+| **Cloud** | plugin-core, plugin-safety-gates | All skills auto-detected | Optional (github-integration-agent, etc.) | NOT installed |
+| **Local** | plugin-core + plugin-local + plugin-safety-gates | All skills installed | Optional (same as cloud) | Installed (pin skills for local model) + local-orchestrator |
+
+### asset-builder Recommendation Engine
+
+When a user requests to create an asset, asset-builder MUST:
+
+1. **First, try to create a skill** — ask: "Is this core knowledge that can be reused?"
+2. **If not a skill, determine if it's a workflow guide** — ask: "Does this orchestrate existing skills for a specific workflow that needs user guidance?"
+3. **If not a workflow guide, determine if it's a local subagent** — ask: "Is this needed only for local LLMs to pin existing skills?"
+4. **If none of the above, refuse or suggest using existing assets**
+
+**For local subagents specifically:**
+- asset-builder MUST ask: "Which skills does this subagent pin?"
+- asset-builder MUST validate that the pinned skills exist
+- asset-builder MUST refuse to create a subagent without skill references unless explicitly confirmed
+
+### Examples by Category
+
+| Request | Asset Type | Rationale |
+|---------|------------|-----------|
+| "Create chunking logic" | Skill: `chunking-strategy` | Core knowledge, reusable |
+| "Create safe editing patterns" | Skill: `diff-based-edit` | Core knowledge, reusable |
+| "Create checkpoint management" | Skill: `checkpoint-pattern` | Core knowledge, reusable |
+| "Create design validation" | Skill: `design-readiness-gate` | Core knowledge, reusable |
+| "Create GitHub workflow guide" | Agent: `github-integration-agent` (thin-layer) | Workflow orchestration, user-facing |
+| "Create code implementation" | Agent: `code-implementer` (hidden subagent) | Local procedure, pins `diff-based-edit`, `phased-planning` |
+| "Create PR review" | Agent: `pr-reviewer` (hidden subagent) | Local procedure, pins `design-readiness-gate`, `consistency-check` |
+| "Create chunk processing" | Agent: `chunk-processor` (hidden subagent) | Local procedure, pins `chunking-strategy` |
+
+### When NOT to Create a New Asset
+
+- The functionality already exists in an existing skill or agent
+- The request is for a one-off procedure that doesn't need persistence
+- The knowledge can be added to an existing skill's `references/` folder
+- The workflow can be handled by the default agent + auto-detected skills
+
+### Cloud vs Local Asset Installation
+
+**Cloud Mode Installation:**
+- Install `plugin-core` (all skills + thin-layer agents)
+- Install `plugin-safety-gates` (optional safety layer)
+- Install `plugin-github-integration` (optional, when available)
+- NO local subagents
+- NO local-orchestrator skill
+
+**Local Mode Installation:**
+- Install `plugin-core` (all skills + thin-layer agents)
+- Install `plugin-local` (local-orchestrator skill + hidden subagents)
+- Install `plugin-safety-gates` (optional safety layer)
+- All skills auto-detected
+- Local subagents (hidden, pin skills)
+- local-orchestrator skill orchestrates local workflows
+
+---
 
 ## Plugin Structure (required)
 
@@ -98,9 +215,15 @@ Every marketplace repository MUST have a `marketplace.json` at its root. Without
   },
   "plugins": [
     {
-      "name": "local-llm-core",
-      "version": "0.1.0",
-      "source": "./plugins/plugin-local-llm-core",
+      "name": "plugin-core",
+      "version": "0.3.0",
+      "source": "./plugins/plugin-core",
+      "readme": "README.md"
+    },
+    {
+      "name": "plugin-local",
+      "version": "0.3.0",
+      "source": "./plugins/plugin-local",
       "readme": "README.md"
     }
   ]
@@ -140,6 +263,22 @@ disable-model-invocation: false                                      # Optional:
 ```
 
 > ⚠️ **`name`, `description`, `usage`, `status`, and `created` are all required** — `name` MUST be kebab-case matching the filename (without `.agent.md`) AND be unique across all plugins in the marketplace. Without these fields, the agent is invisible or ambiguous in the VS Code picker. All other fields above are optional.
+
+### Canonical Frontmatter Schema (enforced by asset-builder)
+
+**Agents** — frontmatter carries ONLY VS Code-native fields:
+- Required: `name` (kebab-case, matches filename), `description`, `usage` (direct|hybrid|orchestrated), `status` (draft|ready), `created` (YYYY-MM-DD)
+- Optional: `tools`, `model`, `reasoning-effort`, `argument-hint`, `user-invocable`, `disable-model-invocation`
+- **All repo-internal metadata** (`category`, `dependencies`, `skills`, `knowledgePacks`, VRAM budgets) goes in body `## Metadata` table / `## Dependencies` section
+
+**Skills** — frontmatter carries ONLY:
+- Required: `name` (kebab-case, matches directory name), `description`
+- **All repo-internal metadata** (`usage`, `status`, `created`, `category`, `dependencies`, `knowledgePacks`) goes in body `## Metadata` table
+
+### Visibility and Skill-Pinning Rules (enforced by asset-builder)
+
+1. **Visibility rule:** `usage: orchestrated` ⇒ MUST also set `user-invocable: false`. This hides the agent from VS Code dropdown.
+2. **Skill-pinning rule:** Every `usage: orchestrated` agent MUST list the skills it applies under `skills: [...]` in its body Dependencies section. asset-builder refuses to scaffold an orchestrated agent with no skill references unless explicitly confirmed.
 
 #### Internal Fields (store in Markdown body only)
 
@@ -194,7 +333,7 @@ Steps for autonomous operation...
 
 Use `direct` when the agent is intentionally designed for explicit invocation. Examples:
 - You type its name/command to use it
-- It's a meta-agent or tool (like MarketplaceContributor)
+- It's a meta-agent or tool (like AssetBuilder)
 - It processes specific external input (like triaging a GitHub issue)
 
 ## When Usage = Hybrid
@@ -271,26 +410,28 @@ What this agent does and when to use it.
 
 # Skill Spec Format (SKILL-XXX / named skills)
 
-When marketplace-contributor creates or updates a **skill**, it MUST follow this format. Out-of-the-box agents parse YAML frontmatter and `### Trigger Conditions` tables to discover and route to skills programmatically — no frontmatter means the skill is invisible to automation.
+When asset-builder creates or updates a **skill**, it MUST follow this format. Out-of-the-box agents parse YAML frontmatter and `### Trigger Conditions` tables to discover and route to skills programmatically — no frontmatter means the skill is invisible to automation.
 
 ## Required Frontmatter (MUST be first in file)
 
 > ⚠️ The `name` field must match the directory name exactly (kebab-case) AND be unique across all plugins. There is no separate "human readable" name.
 
+**Canonical Schema:** Skills use MINIMAL frontmatter. All repo-internal metadata goes in body `## Metadata` table.
+
 ```yaml
 ---
-id: SKILL-{descriptive-name}
 name: matching-folder-name  # kebab-case, MUST match directory AND be unique across all plugins
-type: skill
-usage: direct | hybrid | orchestrated
-category: Constraints | Orchestration | Safety | Integration | Harness
-created: YYYY-MM-DD
-status: draft | ready
 description: "One-sentence summary of what this skill does."
-dependencies: []  # other agents or skills this skill references
-knowledgePacks: []  # knowledge packs this skill requires
 ---
 ```
+
+**Body Metadata (repo-internal):**
+- Usage: direct | hybrid | orchestrated
+- Status: draft | ready
+- Created: YYYY-MM-DD
+- Category: Constraints | Orchestration | Safety | Integration | Harness
+- Dependencies: [] (other agents or skills this skill references)
+- KnowledgePacks: [] (knowledge packs this skill requires)
 
 ## Required Sections (in order, after frontmatter)
 
@@ -320,10 +461,10 @@ Purpose, workflow/methods, patterns — freeform Markdown with consistent headin
 
 ## Intake: Asking About Missing Fields
 
-When creating a new skill, marketplace-contributor MUST ask the user about these fields during intake if not provided:
+When creating a new skill, asset-builder MUST ask the user about these fields during intake if not provided:
 1. **category** — which category does this skill belong to? (Constraints / Orchestration / Safety / Integration / Harness)
 2. **usage** — should it be auto-detected (`hybrid`), manually invoked only (`direct`), or orchestrated only (`orchestrated`)?
 3. **auto-detection triggers** — what conditions would cause an agent to invoke this skill? Without these, the skill cannot be auto-discovered.
 4. **dependencies** — which other agents or skills does this skill depend on?
 
-If the user provides none of these, marketplace-contributor MUST stop and ask before proceeding. Never guess these fields for a new skill.
+If the user provides none of these, asset-builder MUST stop and ask before proceeding. Never guess these fields for a new skill.

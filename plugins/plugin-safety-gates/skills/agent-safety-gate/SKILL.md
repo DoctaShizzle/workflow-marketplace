@@ -1,14 +1,27 @@
 ---
 name: agent-safety-gate
-description: "SKILLS-SPECIFICATIONS.md updated safety gate wrapper for CHK-010 autonomy checklist."
+description: "Wrapper for the CHK-010 autonomy checklist — loads the checklist as a registered skill so it can be loaded by VS Code."
 ---
+
+# Skill: Agent Safety Gate
+
+## Metadata
+
+| Field | Value |
+|-------|-------|
+| Usage | orchestrated |
+| Status | ready |
+| Created | 2026-11-05 |
+| Category | Safety |
+| Dependencies | [] |
+| Knowledge Packs | [CHK-010] (checklist file in `references/CHK-010.md`) |
 
 ### Trigger Conditions
 
 | Condition | Behavior |
 |-----------|----------|
-| Agent entering auto mode before any write operation | Loads CHK-010 from references/ to validate safety constraints |
-| Manual invocation | Displays the safety checklist in a review panel |
+| Agent entering auto mode before any write operation | Loads CHK-010 from `references/CHK-010.md` to validate safety constraints |
+| Manual invocation | Displays the checklist in a review panel |
 
 ## Purpose
 

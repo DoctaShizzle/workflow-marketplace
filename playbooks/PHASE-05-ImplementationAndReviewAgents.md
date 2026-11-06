@@ -55,13 +55,13 @@ Create the execution agents that implement code, perform reviews, and verify cov
 - CHK-010-AutonomySafetyChecklist exists (from Phase 1)
 - architect-and-adrs/implementation-planner specs exist (from Phase 3)
 
-> **Phase 9 note:** This phase creates agents in orchestration/subagents/. All new agent file names follow the convention defined in Phase 9.
+> **Phase 9 note:** This phase will create agents under the new `plugin-github-integration` plugin (see Phase D2). Naming convention: kebab-case functional names.
 
 ## Artifacts to Create/Modify
 
-### 1. code-implementer-Implementer Agent Spec (`orchestration/subagents/code-implementer.agent.md`)
+### 1. code-implementer Agent Spec (`plugins/plugin-github-integration/agents/code-implementer.agent.md`)
 
-\u003e **Naming convention from Phase 9:** Use `code-implementer.agent.md`, NOT `code-implementer-Implementer.md`.
+**Naming convention:** Use `code-implementer.agent.md`.
 
 The execution agent — transforms implementation plans into actual code changes via the GH integration layer.
 
@@ -138,9 +138,9 @@ implementation_plan:
 - Implementation status report (completed/remaining/pending review)
 ```
 
-### 2. pr-reviewer-Reviewer Agent Spec (`orchestration/subagents/pr-reviewer.agent.md`)
+### 2. pr-reviewer Agent Spec (`plugins/plugin-github-integration/agents/pr-reviewer.agent.md`)
 
-\u003e **Naming convention from Phase 9:** Use `pr-reviewer.agent.md`, NOT `pr-reviewer-Reviewer.md`.
+**Naming convention:** Use `pr-reviewer.agent.md`.
 
 Extends refining-gate-RefiningGate with GitHub awareness and design-doc comparison.
 
@@ -177,7 +177,7 @@ Review implementation artifacts (PRs, diffs, code changes) against the approved 
 - [ ] Changes are bounded (≤5 files per logical chunk)
 ```
 
-### 3. coverage-agent-CoverageAgent Spec (`orchestration/subagents/coverage-agent-Coverage.md`)
+### 3. requirements-coverage Skill (`plugins/plugin-github-integration/skills/requirements-coverage/SKILL.md`)
 
 New capability — traces requirements to implementation.
 
@@ -209,9 +209,9 @@ Verify that all requirements from the triaged issue map to implementation artifa
 Coverage gaps are NOT fatal errors — they're warnings that must be reviewed by human in manual mode, or trigger a follow-up chunk in auto mode if the gap is in implementation (not design).
 ```
 
-### 4. Update catalog.json
+### 4. Update marketplace.json
 
-Add code-implementer, pr-reviewer, coverage-agent, and consistency-auditor entries with id, type, name, packagePath, sourcePath, usage, installTo, howUsed.
+After creating the `plugin-github-integration` plugin in Phase 04, add it to `marketplace.json`'s `plugins` array.
 
 ## Acceptance Criteria
 

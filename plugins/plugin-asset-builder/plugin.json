@@ -1,9 +1,9 @@
 {
-  "name": "asset-builder",
-  "version": "0.1.0",
-  "description": "marketplace-contributor — the harness for creating and updating marketplace assets (agents, skills, templates, checklists).",
+  "name": "plugin-asset-builder",
+  "version": "0.2.0",
+  "description": "asset-builder — the harness for creating and updating marketplace assets (agents, skills, templates, checklists). Enforces canonical schema.",
   "repository": "https://github.com/stijn/workflow-marketplace",
   "publisher": "workflow-marketplace",
-  "skills": "skills/",
-  "agents": "agents/"
+  "agents": "agents/",
+  "skills": "skills/"
 }

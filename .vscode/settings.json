@@ -8,9 +8,7 @@
   //"chat.pluginLocations": {
   //  "c:\\Users\\stijn\\source\\repos\\workflow-marketplace\\plugins\\plugin-asset-builder": true,
   //  "c:\\Users\\stijn\\source\\repos\\workflow-marketplace\\plugins\\plugin-local-llm-core": true,
-  //  "c:\\Users\\stijn\\source\\repos\\workflow-marketplace\\plugins\\plugin-safety-gates": true,
-  //  "c:\\Users\\stijn\\source\\repos\\workflow-marketplace\\plugins\\plugin-github-integration": true,
-  //  "c:\\Users\\stijn\\source\\repos\\workflow-marketplace\\plugins\\plugin-software-engineering": true
+  //  "c:\\Users\\stijn\\source\\repos\\workflow-marketplace\\plugins\\plugin-safety-gates": true
   //},
 
   // Optional: register your repo as a marketplace source for browsing.

@@ -36,10 +36,10 @@ The roadmap defines a distinct self-improvement loop that must be codified:
 Failure → Root Cause → Missing Asset? Missing Agent? Missing Workflow? Missing Validation? → Improve Marketplace → Document lessons learned
 ```
 
-This maps to marketplace-contributor-MarketplaceContributor's "extending conventions" capability. We need to add this as a formal workflow trigger — when any auto-mode agent encounters an unresolvable scenario, it MUST:
+This maps to asset-builder-AssetBuilder's "extending conventions" capability. We need to add this as a formal workflow trigger — when any auto-mode agent encounters an unresolvable scenario, it MUST:
 1. Record the failure in `playbooks/LESSONS-{date}.md`
 2. Identify which asset/agent/workflow is missing
-3. Propose the change (using marketplace-contributor scaffolding)
+3. Propose the change (using asset-builder scaffolding)
 4. In manual mode: inform user with what happened + proposed fix
 5. In auto mode: create PR with the marketplace improvement (never silently self-modify)
 
@@ -55,9 +55,9 @@ Define reusable workflows that chain agents together, and create project-board-m
 
 ## Artifacts to Create/Modify
 
-### 1. issue-lifecycle-IssueLifecycle Workflow (`orchestration/workflows/WF-issue-lifecycle.md`)
+### 1. issue-lifecycle Workflow (`plugins/plugin-github-integration/skills/autonomous-workflow/references/WF-issue-lifecycle.md`)
 
-> **Naming convention from Phase 9:** Use `WF-issue-lifecycle.md`, NOT `issue-lifecycle-IssueLifecycle.md`.
+> **Naming convention:** kebab-case functional names (`WF-issue-lifecycle.md`).
 
 ```markdown
 # Workflow: Issue Lifecycle (Auto-Mode Pipeline)
@@ -90,9 +90,9 @@ Same agent chain, but each step outputs to workspace MD files. You review and ap
 - If agent encounters unexpected state at ANY step → stop and report to user, do not guess
 ```
 
-### 2. adr-lifecycle-ADRLifecycle Workflow (`orchestration/workflows/WF-adr-lifecycle.md`)
+### 2. adr-lifecycle Workflow (`plugins/plugin-github-integration/skills/autonomous-workflow/references/WF-adr-lifecycle.md`)
 
-> **Naming convention from Phase 9:** Use `WF-adr-lifecycle.md`, NOT `adr-lifecycle-ADRLifecycle.md`.
+> **Naming convention:** `WF-adr-lifecycle.md`.
 
 ```markdown
 # Workflow: Architecture Decision Record Lifecycle
@@ -113,7 +113,7 @@ For when a design decision needs formal documentation and approval.
 - No automatic status changes — humans set status to accepted/deferred/rejected
 ```
 
-### 3. doc-refactor-DocRefactor Workflow (`orchestration/workflows/WF-doc-refactor.md`)
+### 3. doc-refactor Workflow (`plugins/plugin-github-integration/skills/autonomous-workflow/references/WF-doc-refactor.md`)
 
 > **Naming convention from Phase 9:** Use `WF-doc-refactor.md`, NOT `doc-refactor-DocRefactor.md`.
 
@@ -134,7 +134,7 @@ For when documentation needs review, expansion, or restructuring.
 CoverageAgent produces gap list. You write documentation changes manually or review code-implementer's draft diffs.
 ```
 
-### 4. repo-onboarding-RepoOnboarding Workflow (`orchestration/workflows/WF-repo-onboarding.md`)
+### 4. repo-onboarding Workflow (`plugins/plugin-github-integration/skills/autonomous-workflow/references/WF-repo-onboarding.md`)
 
 > **Naming convention from Phase 9:** Use `WF-repo-onboarding.md`, NOT `repo-onboarding-RepoOnboarding.md`.
 
@@ -151,7 +151,7 @@ Activates marketplace hooks in any repository so it can receive agent-driven wor
 
 | Step | Agent | Input | Output |
 |------|-------|-------|--------|
-| 1 | marketplace-contributor | Target repo path | .marketplace-hooks.md + activation config |
+| 1 | asset-builder | Target repo path | .marketplace-hooks.md + activation config |
 | 2 | project-board-manager-ProjectBoardAgent | GH integration link | Project board sync if board exists |
 
 ## Output Artifacts (in target repo root)
@@ -159,7 +159,9 @@ Activates marketplace hooks in any repository so it can receive agent-driven wor
 - `.agent.md` — auto-mode behavior declarations for this workspace
 ```
 
-### 5. project-board-manager-ProjectBoardAgent Spec (`orchestration/subagents/project-board-manager.agent.md`)
+### 5. github-integration-agent Agent (`plugins/plugin-github-integration/agents/github-integration-agent.agent.md`)
+
+Project-board-manager functionality (board ops via ProjectProvider) folds into this agent — see Phase D2.
 
 > **Naming convention from Phase 9:** Use `project-board-manager.agent.md`, NOT `project-board-manager-ProjectBoardAgent.md`.
 
@@ -185,9 +187,9 @@ Maintains GitHub Projects board awareness and synchronization with marketplace w
 - Conflicts between marketplace state and board state must be reported to user, never resolved silently
 ```
 
-### 6. Update catalog.json
+### 6. Update marketplace.json
 
-Add issue-lifecycle through repo-onboarding workflow entries and project-board-manager agent entry with id, type, name, packagePath, sourcePath, usage, installTo, howUsed.
+After creating the `plugin-github-integration` plugin (Phase 04), add it to `marketplace.json`'s `plugins` array.
 
 ## Acceptance Criteria
 
@@ -202,5 +204,5 @@ Add issue-lifecycle through repo-onboarding workflow entries and project-board-m
 
 - These workflows are most valuable when agents have been validated individually first
 - project-board-manager (ProjectBoardAgent) is the simplest to build first — reads + reports board status
-- repo-onboarding (RepoOnboarding) can be built independently using marketplace-contributor's existing scaffold capability
+- repo-onboarding (RepoOnboarding) can be built independently using asset-builder's existing scaffold capability
 - Consider adding a "confidence" scale to auto-mode: none, review-only, delegated-approve, full-autonomy-with-checks

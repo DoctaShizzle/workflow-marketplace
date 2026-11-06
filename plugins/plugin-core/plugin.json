@@ -1,0 +1,9 @@
+{
+  "name": "plugin-core",
+  "version": "0.3.0",
+  "description": "Core constraint mitigation skills and thin-layer workflow agents for both local and cloud modes.",
+  "repository": "https://github.com/stijn/workflow-marketplace",
+  "publisher": "workflow-marketplace",
+  "agents": "agents/",
+  "skills": "skills/"
+}
