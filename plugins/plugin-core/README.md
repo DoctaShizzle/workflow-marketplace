@@ -22,10 +22,10 @@ Install this plugin for:
 - chunking-strategy
 - core-constraints
 - consistency-check
-- design-orchestration *(NEW - end-to-end design workflow)*
-- design-documentation *(NEW - structured historical decision logging)*
-- brainstorming-strategy *(NEW - creativity frameworks)*
-- requirement-elicitation *(NEW - systematic requirement gathering)*
+- design-orchestration
+- design-documentation
+- brainstorming-strategy
+- requirement-elicitation
 - diff-based-edit
 - phased-planning
 - requirements-coverage
