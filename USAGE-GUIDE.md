@@ -97,6 +97,36 @@ Copy-Item "$source\plugins\plugin-asset-builder\agents\*" -Destination "$dest\ag
 
 ---
 
+## Cloud Mode Installation
+
+**For cloud-based models (GPT, Claude Opus, GPT Solo, Luna, etc.):**
+
+### Required Plugins
+- `plugin-core` — Core constraint mitigation skills (auto-detected)
+
+### Recommended Plugins
+- `plugin-github-integration` — GitHub workflows via MCP/CLI
+- `plugin-safety-gates` — CHK-010 safety checklist (auto-loads before auto-mode actions)
+- `plugin-asset-builder` — Create/update marketplace assets
+
+### ⚠️ DO NOT INSTALL for Cloud Mode
+- `plugin-local` — Contains local-only subagents that are NOT needed in cloud mode
+
+### Why This Works for Cloud
+- Skills **auto-detect** based on trigger conditions (no manual selection needed)
+- All skills are **environment-agnostic** (work identically in both modes)
+- Thin-layer agents (issue-triage) provide workflow guidance without containing core logic
+- No hidden subagents needed — cloud models reliably auto-detect skills
+
+### Cloud Model Compatibility
+| Model Tier | Plugins | Notes |
+|------------|---------|-------|
+| Premium (GPT-4, Opus, GPT Solo) | plugin-core (+ optional) | Full auto-detection, larger context windows |
+| Standard (Claude 3, GPT-3.5) | plugin-core (+ optional) | Standard auto-detection |
+| Light (Luna, Haiku) | plugin-core (+ optional) | Conservative chunking, more checkpoints |
+
+---
+
 ## Asset Usage Types
 
 | Usage | Meaning | Example |

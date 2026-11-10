@@ -25,8 +25,11 @@ usage: hybrid
 | Task involves architectural decisions (multiple valid approaches) | Use phased planning for option evaluation |
 | Any chunk depends on a prior chunk's OUTPUT (not just input) | Phase boundaries needed |
 | User mentions "step by step", "phased", "incremental" | Auto-detect phased planning intent |
+| GitHub milestones defined | Map milestones to phases |
+| PR requires multi-step deployment | Create phase per deployment step |
+| Cross-service changes | Phase by service dependency order |
 
-**Keywords:** `phase`, `step by step`, `phased planning`, `incremental`, `multi-phase`, "phase decomposition"
+**Keywords:** `phase`, `step by step`, `phased planning`, `incremental`, `multi-phase`, "phase decomposition", "milestone", "deployment phase"
 
 ## Purpose
 Decompose large tasks into phased execution plans with explicit checkpoints, state transfers, and validation gates. Ensures large tasks survive across limited memory sessions and each phase stays within local-LLM context limits.

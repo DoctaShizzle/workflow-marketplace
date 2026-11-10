@@ -24,8 +24,11 @@ usage: hybrid
 | Requirements list available (from issue-triage) | Generate traceability matrix |
 | Implementation artifacts exist | Map requirements to code/tests/docs |
 | User says "check coverage", "verify requirements", "what's missing" | Run coverage check |
+| GitHub issue with acceptance criteria | Map criteria to PR changes |
+| ADR with requirements section | Trace to implementation |
+| Auto-mode PR created | Verify all issue requirements are addressed |
 
-**Keywords:** `coverage`, "check requirements", "trace", "verify coverage", "what's missing", "requirements traceability"
+**Keywords:** `coverage`, "check requirements", "trace", "verify coverage", "what's missing", "requirements traceability", "acceptance criteria", "PR coverage"
 
 ## Purpose
 Verify that all requirements from the original issue (or design doc) map to implementation artifacts (code, tests, documentation). Detects:

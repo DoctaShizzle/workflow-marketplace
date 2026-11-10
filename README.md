@@ -37,6 +37,21 @@ This marketplace provides a **three-layer architecture** to mitigate these issue
 
 See [USAGE-GUIDE.md](./USAGE-GUIDE.md) for detailed Local/Cloud setup instructions.
 
+## Cloud Workflow Examples
+
+Your marketplace is optimized for auto-detection. Here's how workflows trigger automatically:
+
+| User Request | Auto-Detected Skills | Workflow Outcome |
+|--------------|---------------------|-----------------|
+| "Triage this issue" | issue-triage, chunking-strategy, consistency-check | Structured triage form with complexity estimate |
+| "Design X" | bounded-context, phased-planning, templates | ADR with clear phases and scope boundaries |
+| "Implement Y" | diff-based-edit, chunking-strategy, checkpoint-pattern | Chunked implementation with state persistence |
+| "Refactor auth module across 5 files" | diff-based-edit, chunking-strategy, consistency-check, phased-planning | Multi-file refactoring with cross-file validation |
+| GitHub issue opened (with .marketplace-hooks.md) | github-integration, issue-triage, CHK-010 | Auto-triage → feature branch → PR with changes |
+| "Is my design complete?" | design-readiness-gate, templates, consistency-check | Completeness validation with specific gap identification |
+
+**Key Insight:** Skills auto-detect based on trigger conditions, not model type. Cloud models benefit from full context while skills enforce safe boundaries.
+
 ## Roadmap
 
 With the core infrastructure now in place — including asset building and workflow optimization for both local and cloud LLMs — we are expanding to **domain-specific knowledge**:

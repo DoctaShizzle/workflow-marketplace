@@ -25,8 +25,11 @@ usage: hybrid
 | More than 3 files involved | Activate chunking before processing |
 | Work spans multiple architectural domains | Use vertical slicing approach |
 | Model shows signs of context degradation | Chunk into smaller units |
+| GitHub issue involves multiple components | Chunk by feature/user story (vertical slicing) |
+| PR touches >3 files | Apply dependency-ordered chunking |
+| Cross-repo changes detected | Use vertical slicing per repository |
 
-**Keywords:** `chunk`, `split`, `break down`, `bounded scope`, "large task", "big task"
+**Keywords:** `chunk`, `split`, `break down`, `bounded scope`, "large task", "big task", "multi-file", "cross-cutting"
 
 ## Purpose
 The method for splitting large tasks, documents, or codebases into bounded chunks that fit within local LLM context window limits.

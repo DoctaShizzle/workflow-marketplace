@@ -25,8 +25,11 @@ usage: hybrid
 | Editing files without full surrounding context | Use edit_spec with preserved_context |
 | Multiple related changes across files | Follow multiple-file edit protocol |
 | High-risk edits (config, infrastructure) | Add pre-check step before applying |
+| GitHub PR file changes | Apply safe edit protocol per file |
+| Cross-repo file edits | Use separate passes per repository |
+| Config file modifications | Add validation step before commit |
 
-**Keywords:** `diff`, `edit`, `patch`, "safe change", `isolated edit`, `rollback`
+**Keywords:** `diff`, `edit`, `patch`, "safe change", `isolated edit`, `rollback`, "file edit", "change set"
 
 ## Purpose
 Safe file modification strategy that works within local LLM context limits. Ensures edits are precise, verifiable, and recoverable.

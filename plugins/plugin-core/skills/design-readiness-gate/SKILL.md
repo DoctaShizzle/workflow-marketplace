@@ -24,8 +24,11 @@ usage: hybrid
 | User says "this is ready", "I'm done with this section", "let's code" | Run readiness check before proceeding |
 | Design doc has all sections filled in (no empty headings) | Auto-validate structural completeness |
 | Transition from design phase to implementation phase detected | Gate activates automatically |
+| GitHub PR references design doc | Validate design before PR review |
+| ADR approved and ready for implementation | Run readiness gate on ADR |
+| Auto-mode code-implementer triggered | Must pass gate before coding |
 
-**Keywords:** `ready`, `let's code`, "is this ready", "ready to implement", "design complete"
+**Keywords:** `ready`, `let's code`, "is this ready", "ready to implement", "design complete", "ADR ready", "ready for review"
 
 ## Purpose
 Ensure each design document reaches a "ready to code" state before the user attempts to implement from it. This prevents the common failure mode where incomplete design docs produce broken or hallucinated code because the LLM had to guess missing details.

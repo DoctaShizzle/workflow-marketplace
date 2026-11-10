@@ -25,8 +25,11 @@ usage: hybrid
 | User says "check for consistency" | Run on current workspace files |
 | Multi-session work detected | Verify consistency across session artifacts |
 | Before any auto-mode write operation | Run via CHK-010 or directly (cloud + local) |
+| GitHub PR with multiple files | Check cross-file consistency before review |
+| Design docs reference code that doesn't exist | Flag broken implementation references |
+| Multiple ADRs in workspace | Verify no conflicting architectural decisions |
 
-**Keywords:** `check consistency`, "check for contradictions", "verify", "check for duplicates", "cross-check"
+**Keywords:** `check consistency`, "check for contradictions", "verify", "check for duplicates", "cross-check", "cross-file", "cross-reference"
 
 ## Purpose
 Detect contradictions, duplicated content, and broken cross-references across workspace files. Prevents the common failure mode where design artifacts diverge or become inconsistent across sessions, leading to broken implementation.

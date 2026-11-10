@@ -25,8 +25,11 @@ usage: hybrid
 | Expanding on existing design docs | Apply context anchor pattern |
 | Writing or reviewing code beyond simple changes | Set section lock with scope boundaries |
 | Model shows context degradation signals | Reduce active scope, establish anchor |
+| GitHub workflow context detected | Apply repository-wide scope boundaries |
+| Multi-service architecture work | Set explicit service boundaries as section locks |
+| Cross-file refactoring | Define affected modules as bounded context |
 
-**Keywords:** `bounded`, `scope limit`, `context window`, "working memory", `section lock`, `anchor`
+**Keywords:** `bounded`, `scope limit`, `context window`, "working memory", `section lock`, `anchor`, "module boundary", "service boundary"
 
 ## Purpose
 Define clear boundaries for what an LLM can reliably work on in a single context window. Prevents the "context loss" failure mode by enforcing explicit scope limits, regardless of model type or context window size.

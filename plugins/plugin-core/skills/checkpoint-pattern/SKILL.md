@@ -25,8 +25,11 @@ usage: hybrid
 | After completing each major phase | Save state snapshot |
 | Switching between design docs (large context switch) | Record anchor point with line ranges |
 | Session boundary approaching | Save CurrentProjectState.md update |
+| GitHub workflow with long-running tasks | Checkpoint between jobs |
+| Multi-session feature implementation | Save state after each file pass |
+| Before auto-mode execution | Save pre-execution state for rollback |
 
-**Keywords:** `checkpoint`, `save state`, `pause`, "session end", `restore`, `resume`
+**Keywords:** `checkpoint`, `save state`, `pause`, "session end", `restore`, `resume`, "workflow state", "execution checkpoint"
 
 ## Purpose
 Define how to save and restore state between phases of work. Critical for surviving session boundaries when context is lost.

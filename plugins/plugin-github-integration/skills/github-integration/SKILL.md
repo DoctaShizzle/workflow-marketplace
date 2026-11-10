@@ -30,8 +30,11 @@ usage: hybrid
 | User requests GitHub operation (e.g., "triage this issue", "create PR") | Auto-detect if running in VS Code with GitHub MCP extension |
 | Agent needs to fetch GitHub data | Auto-invoke via provider interface |
 | `github-integration-agent` is active | Always loaded as dependency |
+| `.marketplace-hooks.md` exists in workspace root | Auto-mode GitHub workflows enabled |
+| GitHub event triggers (issue opened, PR created) | Auto-load for event processing |
+| Cloud-based VS Code session detected | Prefer MCP primary implementation |
 
-**Keywords:** `github`, `issue`, `pr`, `pull request`, `repository`, `gh`, `mcp`
+**Keywords:** `github`, `issue`, `pr`, `pull request`, `repository`, `gh`, `mcp`, "GitHub workflow", "auto-mode"
 
 ## Provider Interfaces
 
