@@ -16,31 +16,31 @@
     {
       "name": "plugin-core",
       "version": "0.4.0",
-      "source": "./plugins/plugin-core",
+      "source": "plugin-core",
       "readme": "README.md"
     },
     {
       "name": "plugin-local",
       "version": "0.3.0",
-      "source": "./plugins/plugin-local",
+      "source": "plugin-local",
       "readme": "README.md"
     },
     {
       "name": "plugin-safety-gates",
       "version": "0.1.0",
-      "source": "./plugins/plugin-safety-gates",
+      "source": "plugin-safety-gates",
       "readme": "README.md"
     },
     {
       "name": "plugin-asset-builder",
       "version": "0.2.0",
-      "source": "./plugins/plugin-asset-builder",
+      "source": "plugin-asset-builder",
       "readme": "README.md"
     },
     {
       "name": "plugin-github-integration",
       "version": "0.2.0",
-      "source": "./plugins/plugin-github-integration",
+      "source": "plugin-github-integration",
       "readme": "README.md"
     }
   ]
