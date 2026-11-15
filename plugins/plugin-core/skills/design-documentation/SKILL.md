@@ -14,7 +14,7 @@ usage: hybrid
 | Status | ready |
 | Created | 2026-11-06 |
 | Category | Integration |
-| Dependencies | [design-orchestration, templates, checkpoint-pattern] |
+| Dependencies | [design-orchestration, templates, checkpoint-pattern, markdown-quality-gate] |
 | KnowledgePacks | [] |
 
 ### Trigger Conditions
@@ -136,7 +136,8 @@ project/
 - ADR-002: [Decision title](docs/adr/ADR-002.md)
 ```
 
-**Rules for Design Documents:**
+### Rules for Design Documents
+
 - ✅ Always current state only
 - ✅ No historical thinking or superseded decisions
 - ✅ Clean, concise, readable
@@ -197,7 +198,8 @@ Proposed | Accepted | Rejected | Superseded | Deprecated
 **Effort Estimate:** [time/lines]
 ```
 
-**Rules for ADR Files:**
+### Rules for ADR Files
+
 - ✅ Always preserved (never deleted, only Superseded)
 - ✅ Full context and rationale
 - ✅ All options considered documented
@@ -305,6 +307,7 @@ User: "Change auth mechanism from JWT to OAuth2"
 ## ADR Directory Management
 
 ### Initialization
+
 - When first ADR is created, ensure `docs/adr/` directory exists
 - Create `docs/adr/README.md` with index of all ADRs
 
@@ -341,14 +344,15 @@ User: "Change auth mechanism from JWT to OAuth2"
 
 ## Agentic Follow-Up
 
-**ADR files are designed for machine consumption by other agents:**
+### ADR files are designed for machine consumption by other agents
 
 - **Issue Triage:** Can query ADRs to understand architectural constraints
 - **Code Implementation:** Can reference ADRs for decision context
 - **PR Review:** Can validate implementation against ADR decisions
 - **Refactoring:** Can review ADRs to understand why decisions were made
 
-**Example:**
+### Example
+
 ```
 Agent: "Why does auth use OAuth2?"
 → Query ADR-004: "Switch to OAuth2"
@@ -376,6 +380,7 @@ This skill supports multiple types of current-state documents:
 ## Maintenance Rules
 
 ### For Design Documents
+
 1. **ALWAYS** keep current state only
 2. **NEVER** include historical thinking or superseded designs
 3. **ALWAYS** reference relevant ADRs
@@ -383,6 +388,7 @@ This skill supports multiple types of current-state documents:
 5. **REMOVE** outdated information
 
 ### For ADR Files
+
 1. **NEVER** delete an ADR file
 2. **NEVER** modify an Accepted ADR (create new one with Supersedes instead)
 3. **ALWAYS** include full context and rationale
@@ -391,9 +397,14 @@ This skill supports multiple types of current-state documents:
 
 ---
 
+## Final Markdown Quality Gate
+
+After all design-document, ADR, and ADR-index edits for the current workflow are complete, invoke `markdown-quality-gate` on only the Markdown files created or edited by that workflow. Include any ADR or index changed by the workflow; exclude only files that were read but not edited. Run the gate before marking a new ADR as Accepted or handing off the documentation; rerun it if any Markdown file changes afterward. Report its status, exact scope, limitations, and any remaining diagnostics. Do not claim the documentation is finalized while diagnostics remain or the gate is blocked.
+
 ## Quality Metrics
 
 ### Design Documents
+
 - [ ] Current state only (no history)
 - [ ] Clean, readable format
 - [ ] References to ADRs for decisions
@@ -401,6 +412,7 @@ This skill supports multiple types of current-state documents:
 - [ ] Up-to-date with latest design
 
 ### ADR Files
+
 - [ ] Full context documented
 - [ ] All alternatives considered
 - [ ] Clear decision statement

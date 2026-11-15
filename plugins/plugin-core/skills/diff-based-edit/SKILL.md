@@ -14,7 +14,7 @@ usage: hybrid
 | Status | ready |
 | Created | 2026-11-05 |
 | Category | Constraints |
-| Dependencies | [] |
+| Dependencies | [markdown-quality-gate] |
 | Knowledge Packs | [KP-002] (safe-refactoring patterns in `references/KP-002.md`) |
 
 ### Trigger Conditions
@@ -35,6 +35,7 @@ usage: hybrid
 Safe file modification strategy that works within local LLM context limits. Ensures edits are precise, verifiable, and recoverable.
 
 ## When to Use
+
 - Any file edit >50 lines
 - Editing files where you don't have full context of the surrounding code
 - Multiple related changes across files
@@ -70,6 +71,7 @@ edit_spec:
 ### Step 3: Verify Post-Edit Consistency
 
 After each edit, check:
+
 - [ ] No broken imports remain in the file
 - [ ] No orphaned comments reference old names  
 - [ ] Related functions still compile (if language supports this)
@@ -92,6 +94,10 @@ Pass 2: Edit file B only
 
 Final: Cross-reference check across all edited files
 ```
+
+### Final Markdown Quality Gate
+
+After all edit passes, if the current workflow created or edited Markdown files, invoke `markdown-quality-gate` on exactly those paths before reporting completion. Exclude files that were only read and do not lint the whole repository. If any Markdown changes after the gate, rerun it. Report the status and touched-file scope; do not claim a clean result if diagnostics remain or validation is blocked. If no Markdown file was touched, report that the gate is not applicable.
 
 ## Size Limits (Hard Constraints)
 

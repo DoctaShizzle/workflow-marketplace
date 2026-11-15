@@ -14,7 +14,7 @@ usage: hybrid
 | Status | ready |
 | Created | 2026-11-05 |
 | Category | Constraints |
-| Dependencies | [] |
+| Dependencies | [markdown-quality-gate] |
 | Knowledge Packs | [] |
 
 ### Trigger Conditions
@@ -37,6 +37,7 @@ The method for splitting large tasks, documents, or codebases into bounded chunk
 ## When to Use
 
 This skill applies whenever:
+
 - A task involves more than 500 lines of content total
 - More than 3 files are involved
 - The work spans multiple architectural domains
@@ -154,8 +155,11 @@ manifest:
 ## Chunking Checklist
 
 Before chunking a large task:
+
 - [ ] All sections/units identified
 - [ ] Dependencies mapped
 - [ ] Manifest created with summaries
 - [ ] Each chunk sized within limits above
 - [ ] Each chunk has independent verification criteria
+
+If this workflow creates or edits Markdown documents or persisted Markdown manifests, invoke `markdown-quality-gate` on only those touched files before handoff. YAML-only manifests and Markdown returned only in chat are not touched Markdown files. Report the gate status, scope, limitations, and remaining diagnostics; do not claim a clean handoff if diagnostics remain or validation is blocked.

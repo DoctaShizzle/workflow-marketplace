@@ -14,7 +14,7 @@ usage: hybrid
 | Status | ready |
 | Created | 2026-11-06 |
 | Category | Constraints |
-| Dependencies | [design-documentation, design-orchestration, requirements-coverage] |
+| Dependencies | [design-documentation, design-orchestration, requirements-coverage, markdown-quality-gate] |
 | KnowledgePacks | [] |
 
 ### Trigger Conditions
@@ -34,6 +34,7 @@ usage: hybrid
 Systematically identify, document, and validate requirements to ensure all design decisions are grounded in actual needs and constraints. Prevents scope creep, missed requirements, and implementation that doesn't solve the real problem.
 
 ## When to Use
+
 - Starting a new project or feature
 - Refining scope of existing work
 - Identifying who is affected by a decision
@@ -43,9 +44,11 @@ Systematically identify, document, and validate requirements to ensure all desig
 ## Requirement Types
 
 ### 1. Functional Requirements
-**What the system should do**
 
-**Template:**
+#### What the system should do
+
+#### Template
+
 ```
 FR-[ID]: [Brief description]
 - **Description:** [Detailed description of functionality]
@@ -55,7 +58,8 @@ FR-[ID]: [Brief description]
 - **Acceptance Criteria:** [How we know it's satisfied]
 ```
 
-**Example for Factorio:**
+#### Example for Factorio
+
 ```
 FR-001: Automated ore smelting
 - Description: System should automatically smelt iron ore into iron plates
@@ -77,9 +81,11 @@ FR-002: Power supply
 ```
 
 ### 2. Non-Functional Requirements
-**How the system should perform**
 
-**Categories:**
+#### How the system should perform
+
+#### Categories
+
 - **Performance:** Speed, throughput, latency
 - **Scalability:** Capacity, growth handling
 - **Reliability:** Uptime, error handling
@@ -87,7 +93,8 @@ FR-002: Power supply
 - **Maintainability:** Code quality, documentation
 - **Compatibility:** Integration with other systems
 
-**Template:**
+#### Template
+
 ```
 NFR-[Category]-[ID]: [Brief description]
 - **Category:** Performance / Scalability / Reliability / etc.
@@ -97,7 +104,8 @@ NFR-[Category]-[ID]: [Brief description]
 - **Priority:** Must / Should / Could
 ```
 
-**Example for Factorio Mod:**
+#### Example for Factorio Mod
+
 ```
 NFR-PERF-001: Processing throughput
 - Category: Performance
@@ -122,15 +130,18 @@ NFR-REL-001: Error recovery
 ```
 
 ### 3. Constraints
-**Limitations that must be respected**
 
-**Types:**
+#### Limitations that must be respected
+
+#### Types
+
 - **Technical:** Existing systems, platforms, standards
 - **Business:** Budget, timeline, organizational
 - **Legal:** Compliance, licensing, regulations
 - **Physical:** Hardware, environment, resources
 
-**Template:**
+#### Template
+
 ```
 CON-[Type]-[ID]: [Brief description]
 - **Type:** Technical / Business / Legal / Physical
@@ -139,7 +150,8 @@ CON-[Type]-[ID]: [Brief description]
 - **Non-Negotiable:** Yes / No
 ```
 
-**Example:**
+#### Example
+
 ```
 CON-TECH-001: Factorio mod API
 - Type: Technical
@@ -168,7 +180,8 @@ CON-BIZ-001: Development timeline
 
 ### Stakeholder Interviews (for elicitation)
 
-**Template:**
+#### Template
+
 ```
 Stakeholder: [Name/Role]
 Date: [Date]
@@ -201,7 +214,8 @@ Interviewer: [Name]
 ### 1. The 5 Whys
 **Purpose:** Find root causes and true requirements
 
-**Example:**
+#### Example
+
 ```
 User: "We need faster ore processing"
 1. Why? → "Because players get bored waiting"
@@ -216,7 +230,8 @@ True Requirement: "Need guidance on optimizing smelting speed"
 ### 2. Use Case Analysis
 **Purpose:** Understand how the system will be used
 
-**Template:**
+#### Template
+
 ```
 Use Case: [Name]
 - **Primary Actor:** [Who initiates]
@@ -228,9 +243,12 @@ Use Case: [Name]
 ```
 
 ### 3. User Stories
-**Template:** `As a [role], I want [feature] so that [benefit]`.
+#### Template
 
-**Examples:**
+`As a [role], I want [feature] so that [benefit]`.
+
+#### Examples
+
 ```
 As a Factorio player, I want automated ore processing so that I don't have to manually insert items.
 
@@ -241,7 +259,8 @@ As a server admin, I want configurable performance settings so that I can optimi
 
 ## Output Format
 
-**Requirements Document:**
+### Requirements Document
+
 ```markdown
 # Requirements Document: [Project Name]
 
@@ -280,13 +299,17 @@ As a server admin, I want configurable performance settings so that I can optimi
 | FR-001 | Must | Medium | Low | High |
 ```
 
+If this requirements document is saved to or edited in a Markdown file, invoke `markdown-quality-gate` on only the file(s) created or edited by this workflow before handoff. Markdown returned only in chat is not a touched file. Report the gate status, exact scope, limitations, and remaining diagnostics; do not claim a clean handoff if diagnostics remain or validation is blocked.
+
 ## Integration Points
+
 - **design-documentation:** Requirements should be logged in decision history
 - **design-orchestration:** Requirements feed into design scope
 - **requirements-coverage:** Validate implementation against requirements
 - **bounded-context:** Ensure requirements fit within context limits
 
 ## Quality Metrics
+
 - [ ] All stakeholder groups identified
 - [ ] Functional requirements have acceptance criteria
 - [ ] Non-functional requirements have measurable targets

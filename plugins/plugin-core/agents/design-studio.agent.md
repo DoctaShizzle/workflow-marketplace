@@ -26,11 +26,13 @@ Provide a **guided, interactive design workflow** that helps users move from vag
 ## When to Use
 
 ### Direct Invocation
+
 - User explicitly requests: "start design studio", "open design mode", "design workflow"
 - User wants guided design process
 - User is unsure how to structure their design work
 
 ### Auto-Detection
+
 - User says "design X" or "plan Y" with unclear scope
 - User is brainstorming without structure
 - User is gathering requirements without documentation
@@ -54,7 +56,8 @@ Provide a **guided, interactive design workflow** that helps users move from vag
 
 **When active:** User invokes directly or auto-detection suggests guidance needed.
 
-**Behavior:**
+#### Behavior
+
 ```
 1. GREETING: "Welcome to Design Studio. Let's turn your idea into a structured design."
 
@@ -74,14 +77,15 @@ Provide a **guided, interactive design workflow** that helps users move from vag
    - Structuring → "Now let's work through the details"
    - Details → "Now let's validate your design is ready"
 
-6. COMPLETION: "Your design is ready for implementation!"
+6. COMPLETION: Before declaring the design ready, ensure `markdown-quality-gate` has validated every Markdown file created or edited by the current workflow (including files produced by routed skills). Reuse its report only if it covers the exact current scope and no Markdown changed afterward; otherwise invoke it. Report the status, limitations, and touched-file paths. Do not claim completion while diagnostics remain or validation is blocked.
 ```
 
 ### MODE: Auto-Orchestration
 
 **When active:** User's request auto-triggers the appropriate skill without explicit agent invocation.
 
-**Behavior:**
+#### Behavior
+
 - Skills auto-detect based on trigger conditions
 - Agent provides lightweight guidance if user seems stuck
 - Agent monitors for phase transitions
@@ -115,6 +119,7 @@ For each phase, the agent routes to the appropriate skill:
 | Documentation | design-documentation | Ensure structured format |
 
 **Important:** The agent does NOT contain the logic for these phases. It only:
+
 - Provides context to the skill
 - Tracks progress
 - Handles transitions between phases
@@ -137,7 +142,8 @@ session_state:
 
 When a phase completes, the agent guides the transition:
 
-**From Brainstorming to Requirements:**
+#### From Brainstorming to Requirements
+
 ```
 "You've generated some great options for [project]. 
 Now let's identify what you need from this solution.
@@ -145,7 +151,8 @@ This will help us evaluate which option is best."
 → Route to requirement-elicitation
 ```
 
-**From Requirements to Design:**
+#### From Requirements to Design
+
 ```
 "You've documented [N] requirements for [project]. 
 Now let's structure the design to meet these needs.
@@ -153,7 +160,8 @@ We'll work through it section by section."
 → Route to design-orchestration
 ```
 
-**From Design to Validation:**
+#### From Design to Validation
+
 ```
 "Your design is taking shape. 
 Before we finalize, let's make sure it's ready for implementation.
@@ -166,38 +174,48 @@ I'll run a readiness check."
 ## Integration with Core Skills
 
 ### brainstorming-strategy
+
 - **Agent Role:** Provides initial context and prompts
 - **Skill Role:** Generates and evaluates options
 - **Transition:** Agent tracks top options for requirement gathering
 
 ### requirement-elicitation
+
 - **Agent Role:** Identifies stakeholder groups to consider
 - **Skill Role:** Gathers and structures requirements
 - **Transition:** Agent ensures requirements are linked to brainstormed options
 
 ### design-orchestration
+
 - **Agent Role:** Guides through the 6 phases
 - **Skill Role:** Provides structured design methodology
 - **Transition:** Agent monitors phase completion
 
 ### design-documentation (Dual-Mode)
+
 - **Agent Role:** Guides dual-mode documentation
-- **Skill Role:** 
-  - Maintains clean design docs (current state only)
-  - Creates separate ADR files (historical decisions for agents)
+- **Skill Role:** Maintains clean design docs (current state only) and creates separate ADR files (historical decisions for agents)
 - **Transition:** Agent prompts for both design doc updates AND ADR creation at each significant decision
+
+### markdown-quality-gate
+
+- **Agent Role:** Routes the final documentation handoff through the quality gate
+- **Skill Role:** Lints and fixes only Markdown files touched by the current workflow, then reports validation
+- **Transition:** Run after all routed skills finish writing Markdown
 
 ---
 
 ## Dual Mode Behavior
 
 ### Manual Mode (User-Driven)
+
 - Agent provides interactive guidance
 - User controls pace and direction
 - Agent offers suggestions and reminders
 - Full conversational experience
 
 ### Auto Mode (Autonomous)
+
 - Skills auto-detect and apply
 - Agent provides minimal guidance
 - User can override at any time
@@ -225,6 +243,7 @@ I'll run a readiness check."
 | requirement-elicitation | Gathers and structures requirements |
 | design-orchestration | Provides end-to-end design workflow |
 | design-documentation | Ensures structured historical decision logging |
+| markdown-quality-gate | Validates current-workflow Markdown files before completion |
 | templates | Provides design document templates |
 | checkpoint-pattern | Handles state persistence between sessions |
 

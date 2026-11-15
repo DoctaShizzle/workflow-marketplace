@@ -25,6 +25,7 @@ created: 2026-11-05
 Classify issues, estimate complexity based on concrete constraints (not guesses), identify dependencies, and recommend which workflow to execute. This is the **entry point** for any GitHub-connected marketplace activation — everything downstream depends on its output.
 
 Supports dual-mode operation:
+
 - **Manual:** Reads issue text (copied or linked), produces a persistent triage form as MD file in workspace
 - **Auto:** Reads GitHub issue via GH integration layer, fills out triage form, creates PR with changes
 
@@ -50,6 +51,7 @@ The agent uses the `TPL-issue-triage-form.md` template (located in `skills/templ
 Reads issue data from GitHub via GH integration layer (MCP primary + `gh CLI` fallback), fills out the triage form, and creates a PR with the triage changes to a feature branch.
 
 **Never writes directly to main.** Auto mode output feeds downstream agents:
+
 - Complexity → `chunk-processor` (if >5 files or >500 lines)
 - Workflow recommendation → `phased-planner` for execution planning
 - Risk assessment → loads `CHK-010-AutonomySafetyChecklist` before any auto-mode execution
@@ -88,9 +90,16 @@ Each triage produces a structured form (see `skills/templates/references/TPL-iss
 - **Risk Assessment** — `high` / `medium` / `low` with justification
 - **Suggested Branch Strategy** — `feature/fix/docs/etc` + naming convention
 
+## Final Markdown Quality Gate
+
+- **Manual mode:** After writing the persistent triage form, invoke `markdown-quality-gate` on only the Markdown file(s) created or edited by this triage before returning the result.
+- **Auto mode:** Run the gate on only the triage Markdown file(s) before creating the PR. If validation fails or is blocked, do not create the PR or claim successful completion; report the exact diagnostics and scope.
+- If no Markdown file was touched, report the gate as not applicable with an empty scope. Always report the status and any limitation.
+
 ## When This Agent Is Active
 
 This agent automatically activates when you detect ANY of these in the user's request:
+
 - Issue classification ("triage this", "what is this issue about")
 - User pastes a GitHub issue or description
 - Auto mode triggers from GitHub events (issue opened, PR needs review)
@@ -109,6 +118,7 @@ This agent automatically activates when you detect ANY of these in the user's re
 - [ ] Dual-mode behavior declared explicitly
 - [ ] Manual mode: produces persistent triage form (MD file) the user can review and edit
 - [ ] Auto mode: reads from GitHub, writes to PR/branch (never directly to main)
+- [ ] Runs `markdown-quality-gate` on the exact triage Markdown files before completion or PR creation
 - [ ] Complexity estimation grounded in KP-001 constraints (not guesses)
 - [ ] Workflow recommendation uses explicit decision matrix
 - [ ] CHK-010 safety check loads before any auto-mode execution
@@ -118,3 +128,9 @@ This agent automatically activates when you detect ANY of these in the user's re
 - Auto-mode triage output can trigger architect-and-adrs / implementation-planner automatically if mode is "auto" and user confidence is set to "delegate"
 - The triage form is the artifact that bridges manual and auto modes — both modes produce identical structure
 - Complexity estimates from this agent feed into phased-planner; shared data contract is critical
+
+## Dependencies
+
+| Dependency | Role |
+|------------|------|
+| `markdown-quality-gate` | Validates and safely fixes only the Markdown files touched by the current triage |

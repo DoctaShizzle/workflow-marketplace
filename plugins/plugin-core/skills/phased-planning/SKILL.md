@@ -14,7 +14,7 @@ usage: hybrid
 | Status | ready |
 | Created | 2026-11-05 |
 | Category | Orchestration |
-| Dependencies | [chunk-processor] (agent), [chunking-strategy, checkpoint-pattern] (skills) |
+| Dependencies | [chunk-processor] (agent), [chunking-strategy, checkpoint-pattern, markdown-quality-gate] (skills) |
 | Knowledge Packs | [KP-001] (constraints in `../core-constraints/references/KP-001.md`) |
 
 ### Trigger Conditions
@@ -35,6 +35,7 @@ usage: hybrid
 Decompose large tasks into phased execution plans with explicit checkpoints, state transfers, and validation gates. Ensures large tasks survive across limited memory sessions and each phase stays within local-LLM context limits.
 
 ## When to Use
+
 - Any chunk-processor plan with >5 chunks
 - Cross-chunk dependencies exist
 - User wants a structured, multi-phase approach
@@ -42,37 +43,47 @@ Decompose large tasks into phased execution plans with explicit checkpoints, sta
 ## Phased Decomposition Workflow
 
 ### Step 1 — Requirement Mapping
+
 1. Assign stable IDs to explicit user requirements and capture relevant implicit requirements.
 2. Map each requirement to one or more chunks from the chunk-processor output. Record the expected evidence that will demonstrate completion.
 3. Map each requirement to the execution phase that implements it and, when needed, the phase that validates it. Keep a requirement-to-phase traceability matrix and resolve every uncovered requirement before proceeding.
 
 ### Step 2 — Phase Decomposition
+
 4. Inventory the chunks, their requirement IDs, and their dependencies. Assign every chunk to a primary execution phase; call out any chunk intentionally reused across phases.
 5. Group chunks in dependency order into bounded phases. State each phase's entry boundary (what must be true before it starts) and exit boundary (what it hands off).
 6. For every phase, define:
+
    - **Objectives:** What the phase accomplishes.
    - **Chunks:** Which chunk IDs are performed in the phase.
    - **Prerequisites:** Inputs, decisions, completed phases, or workspace conditions required before starting.
    - **Outputs:** Files, decisions, test results, or other artifacts produced or changed.
    - **Exit criteria:** Observable checks that must pass before the phase is complete.
+
 7. Describe state transfer at every boundary: what the next phase needs, where that state is recorded, and what remains open.
 
 ### Step 3 — Checkpoint Design
+
 8. Insert an explicit checkpoint at every phase boundary, including the final handoff when work may be resumed later.
 9. For each checkpoint, specify:
+
    - **Save:** Completed work, changed artifact paths, decisions and constraints, open questions, validation results, current phase, and next actions.
    - **Restore:** How to reload the snapshot and recover the listed files and decisions without overwriting unrelated work.
    - **Verify:** How to confirm the restored workspace and state match the snapshot before resuming.
    - **Rollback:** How to return to the last known-good checkpoint if the phase cannot be completed.
+
 10. Use the repository's established checkpoint convention where one exists. Record the checkpoint location or state snapshot contents in the plan.
 
 ### Step 4 — Validation Gate Design
+
 11. Define a pre-flight gate before each phase. Check that prerequisites and prior-phase exit criteria are satisfied, required inputs are available, and the workspace is safe to modify.
 12. Define post-phase checks that verify outputs, exit criteria, and requirement coverage.
 13. Specify failure behavior for every gate: stop before advancing, record the failed check and evidence, then remediate within the phase or mark the plan blocked. If recovery is needed, follow the checkpoint's rollback steps; never silently bypass a failed gate.
 
 ## Output Format
 Return the execution plan as readable Markdown, not as a fenced YAML or JSON block. Use a short scope statement, tables for traceability and dependencies, and ordered phase sections with headings, bullets, and checklists.
+
+If this workflow creates or edits a persisted Markdown plan or checkpoint file, invoke `markdown-quality-gate` on only those touched files before final handoff and report the gate status, scope, limitations, and any remaining diagnostics. Do not mark the handoff clean or complete if diagnostics remain or the gate is blocked. Markdown returned only in chat is not a touched file and does not change the required output format above.
 
 Every plan must include:
 
@@ -126,27 +137,32 @@ Use the following example as a model; adapt its requirements, chunks, checks, an
 
 **Chunks:** C1 and C2.
 
-**Prerequisites:**
+### Prerequisites
+
 - The `GET /orders` handler and its service/data access path are located.
 - The existing ordering key and focused test command are identified.
 - The starting workspace state is recorded so phase changes can be distinguished from unrelated work.
 
-**Outputs:**
+### Outputs
+
 - A documented cursor/order/error contract.
 - Endpoint/service changes that implement that contract.
 - Focused implementation-check results and a list of changed files.
 
-**Exit criteria:**
+### Exit Criteria
+
 - [ ] The contract specifies stable ordering, cursor meaning, the inclusive limit range, and invalid-input behavior.
 - [ ] The implementation follows that contract and rejects out-of-range limits and malformed cursors.
 - [ ] Focused implementation checks pass, and the changed-file list is recorded.
 
-**Validation gate:**
+### Validation Gate
+
 - **Before:** Confirm all prerequisites, the baseline workspace state, and the existing ordering key.
 - **After:** Compare the implementation to the C1 contract and run the focused implementation checks.
 - **If a check fails:** Stop Phase 1 completion, record the failing check and evidence, and remediate. If it cannot be resolved, save a blocked checkpoint and do not start Phase 2.
 
-**Checkpoint — Phase 1 to Phase 2:**
+### Checkpoint — Phase 1 to Phase 2
+
 - **Save:** C1 contract, changed-file list, decisions, open questions, check command/results, and remaining C3/C4 work.
 - **Restore:** Reload the checkpoint and recover only the listed Phase 1 state; do not overwrite unrelated workspace changes.
 - **Verify:** Confirm the contract and files match the snapshot, then rerun the focused implementation checks.
@@ -162,27 +178,32 @@ Use the following example as a model; adapt its requirements, chunks, checks, an
 
 **Chunks:** C3 and C4.
 
-**Prerequisites:**
+### Prerequisites
+
 - The Phase 1 checkpoint restores and verifies successfully.
 - C1 and C2 are complete, and no unresolved contract decision affects the tests or documentation.
 
-**Outputs:**
+### Outputs
+
 - Automated tests for the required pagination scenarios.
 - Updated endpoint documentation.
 - Final validation results and a completed requirement-to-phase matrix.
 
-**Exit criteria:**
+### Exit Criteria
+
 - [ ] Tests cover first page, next page, empty results, invalid limits/cursors, and duplicate-free traversal across pages.
 - [ ] All focused tests pass.
 - [ ] Documentation accurately describes cursor and limit behavior.
 - [ ] Every requirement R1–R4 has recorded completion evidence.
 
-**Validation gate:**
+### Validation Gate
+
 - **Before:** Restore and verify the Phase 1 checkpoint; confirm the focused test target and all required inputs are available.
 - **After:** Run the pagination tests, inspect the documentation against C1, and confirm the traceability matrix is complete.
 - **If a check fails:** Stop the final handoff, record the failure, and remediate in Phase 2. If unresolved, mark the plan blocked and preserve a checkpoint rather than reporting completion.
 
-**Checkpoint — Phase 2 completion:**
+### Checkpoint — Phase 2 Completion
+
 - **Save:** Final changed-file list, requirement evidence, test command/results, documentation status, and any remaining issues.
 - **Restore:** Reload the final snapshot before resuming follow-up work; restore only the recorded task state.
 - **Verify:** Confirm saved artifacts are present and rerun the focused tests if the workspace changed after the checkpoint.
@@ -195,6 +216,7 @@ Use the following example as a model; adapt its requirements, chunks, checks, an
 If a gate fails, stop progression and save the failure evidence. Return to the most recent verified checkpoint, reverting only changes owned by the failed phase and preserving pre-existing or unrelated work. Verify the restored state and rerun the relevant pre-flight checks before resuming. If the checkpoint cannot be restored or the gate still fails, mark the plan blocked and report the evidence instead of advancing.
 
 ## Safety Rules
+
 1. NEVER produce a plan without explicit phase boundaries
 2. ALWAYS include exit criteria for every phase
 3. ALWAYS design state transfer between phases explicitly
@@ -202,6 +224,7 @@ If a gate fails, stop progression and save the failure evidence. Return to the m
 5. If requirements >8, defer to local-orchestrator for RequirementsTraceability
 
 ## Quality Metrics
+
 - Every requirement traced to at least one phase
 - No phase has more than 3 dependencies on prior phases, unless the plan explains why
 - Every phase has verifiable exit criteria

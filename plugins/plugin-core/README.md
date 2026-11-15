@@ -1,7 +1,7 @@
 # Plugin: Core
 
 **ID:** `plugin-core`  
-**Version:** 0.4.1
+**Version:** 0.4.2
 **Status:** Ready ✅
 
 ## Purpose
@@ -11,12 +11,14 @@ Core constraint mitigation and **design workflow support** for both local and cl
 ## When to Install
 
 Install this plugin for:
+
 - **Local Mode:** As the foundation, then add plugin-local for local-specific support
 - **Cloud Mode:** As the complete solution (skills auto-detect, thin-layer agents optional)
 
 ## Assets
 
 ### Skills (Core Logic/Knowledge — Auto-Detected)
+
 - bounded-context
 - checkpoint-pattern
 - chunking-strategy
@@ -27,11 +29,13 @@ Install this plugin for:
 - brainstorming-strategy
 - requirement-elicitation
 - diff-based-edit
+- markdown-quality-gate
 - phased-planning
 - requirements-coverage
 - templates *(NEW template: TPL-structured-design-log.md)*
 
 ### Thin-Layer Agents (Workflow Guides — Visible in VS Code Dropdown)
+
 - issue-triage
 - design-studio *(NEW - guided design workflow orchestrator)*
 
@@ -44,7 +48,8 @@ brainstorming-strategy → requirement-elicitation → design-orchestration → 
                    design-studio (orchestrates all)
 ```
 
-**Use Cases:**
+### Use Cases
+
 - Turn vague ideas into structured designs (Factorio mods, features, architectures)
 - Maintain historical decision logs for all design documents
 - Guided workflow via design-studio agent

@@ -1,6 +1,6 @@
 {
   "name": "plugin-core",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Core constraint mitigation and design workflow skills with thin-layer agents for both local and cloud modes. Includes Design Studio ecosystem (brainstorming, requirements, orchestration, documentation).",
   "repository": "https://github.com/stijn/workflow-marketplace",
   "publisher": "workflow-marketplace",

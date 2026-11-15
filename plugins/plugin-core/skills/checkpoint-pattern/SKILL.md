@@ -14,7 +14,7 @@ usage: hybrid
 | Status | ready |
 | Created | 2026-11-05 |
 | Category | Constraints |
-| Dependencies | [] |
+| Dependencies | [markdown-quality-gate] |
 | Knowledge Packs | [] |
 
 ### Trigger Conditions
@@ -35,6 +35,7 @@ usage: hybrid
 Define how to save and restore state between phases of work. Critical for surviving session boundaries when context is lost.
 
 ## When to Use
+
 - Before ending a work session on an active task
 - After completing each major phase
 - When switching between design docs (large context switch)
@@ -125,3 +126,4 @@ For individual large files being worked on:
 2. ALWAYS read checkpoint when returning to a task
 3. Never proceed on an active task without loading its checkpoint first
 4. If no checkpoint exists, warn: "No checkpoint found for this task — starting fresh"
+5. After creating or updating a Markdown checkpoint or state file, invoke `markdown-quality-gate` on only those files before ending the session or handing off. YAML checkpoints are not in scope. Report the gate status, touched-file scope, limitations, and exact remaining diagnostics; do not report a successful handoff if diagnostics remain or the gate is blocked.
