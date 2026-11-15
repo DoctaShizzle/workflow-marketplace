@@ -205,29 +205,41 @@ The design process follows **6 structured phases**. Each phase builds on the pre
 
 ---
 
-## Integration with Documentation
+## Integration with Documentation (Dual-Mode)
 
-**Critical:** All design work MUST use `design-documentation` skill's structured format.
+**Critical:** All design work uses `design-documentation` skill's **dual-mode** approach:
 
-**Document Structure (via design-documentation):**
-```
-# [Project] Design Document
+### Mode 1: Design Documents (Current State)
+- Clean, readable documentation
+- Current state only - **no historical data**
+- References ADRs for decision context
+- Template: `TPL-design-doc.md`
 
-## Decision Log
-### [Date] - [Decision Title]
-- Context: [Problem being solved]
-- Options Considered: [List with pros/cons]
-- Decision: [Chosen option]
-- Rationale: [Why this option]
-- Consequences: [Expected impacts]
-- Related Decisions: [Links]
-```
+### Mode 2: ADR Files (Historical Records)
+- Separate files in `docs/adr/` directory
+- Full historical decision records
+- For agentic follow-up and reasoning
+- Template: `TPL-adr.md`
 
 **design-orchestration ensures:**
-- Every phase's output is captured in the decision log
-- All decisions have explicit rationale
-- Cross-references between decisions are maintained
-- Historical evolution is preserved
+- Significant decisions trigger ADR creation (Mode 2)
+- Design documents remain clean (Mode 1)
+- ADRs are linked from design documents
+- All historical data is preserved in ADRs for agent use
+
+**Example Workflow:**
+```
+Phase 2 (BRAINSTORM): User generates options
+→ design-documentation: Updates design doc (current state)
+
+Phase 3 (REQUIREMENTS): User defines constraints  
+→ design-documentation: Updates design doc (current state)
+
+Phase 2-3 Decision: User chooses Option B
+→ design-documentation: 
+   - Creates: docs/adr/ADR-N.md (historical record)
+   - Updates: docs/design/[name].md (current state + ADR link)
+```
 
 ---
 
@@ -235,11 +247,11 @@ The design process follows **6 structured phases**. Each phase builds on the pre
 
 | Skill | Integration Point |
 |-------|-------------------|
-| `brainstorming-strategy` | Phase 2: Option generation |
-| `requirement-elicitation` | Phase 3: Requirement gathering |
-| `design-documentation` | All phases: Structured logging |
-| `templates` | Phase 4: ADR and design doc templates |
-| `checkpoint-pattern` | Between phases: State persistence |
+| `brainstorming-strategy` | Phase 2: Option generation → feeds ADR alternatives |
+| `requirement-elicitation` | Phase 3: Requirement gathering → feeds ADR context |
+| `design-documentation` | All phases: Dual-mode (design doc + ADR files) |
+| `templates` | All phases: `TPL-design-doc.md` + `TPL-adr.md` templates |
+| `checkpoint-pattern` | Between phases: State persistence for both docs and ADRs |
 | `chunking-strategy` | If scope too large: Split into chunks |
 | `bounded-context` | All phases: Context boundary enforcement |
 | `design-readiness-gate` | Phase 6: Readiness validation |

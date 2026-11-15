@@ -180,10 +180,12 @@ I'll run a readiness check."
 - **Skill Role:** Provides structured design methodology
 - **Transition:** Agent monitors phase completion
 
-### design-documentation
-- **Agent Role:** Ensures all decisions are documented
-- **Skill Role:** Provides structured format and templates
-- **Transition:** Agent prompts for decision logging at each milestone
+### design-documentation (Dual-Mode)
+- **Agent Role:** Guides dual-mode documentation
+- **Skill Role:** 
+  - Maintains clean design docs (current state only)
+  - Creates separate ADR files (historical decisions for agents)
+- **Transition:** Agent prompts for both design doc updates AND ADR creation at each significant decision
 
 ---
 
@@ -272,16 +274,17 @@ Agent: "Your design is shaping up. Let's document the key decisions."
 
 → Routes to design-documentation
 
-[ design-documentation creates structured decision log ]
+[ design-documentation: Updates design doc (current state) + Creates ADR files (historical) ]
 
 Agent: "Your Factorio ore processing mod design is ready! 
 Here's what we've created:
 - Idea Matrix with 3 evaluated options
 - Requirements Document with stakeholder analysis
-- Design Document with complete structure
-- Historical Decision Log tracking all choices
+- Design Document: docs/design/ore-processing.md (clean, current state)
+- ADR Files: docs/adr/ADR-001.md, ADR-002.md (historical decisions for agent follow-up)
 
-You can now start implementation, or would you like to refine anything?"
+You can now start implementation. The design doc is clean for human reading, and ADR files contain all historical data for agentic reasoning.
+Would you like to refine anything?"
 ```
 
 ---
