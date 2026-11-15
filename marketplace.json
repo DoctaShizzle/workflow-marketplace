@@ -1,7 +1,9 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/marketplace.schema.json",
   "name": "workflow-marketplace",
-  "owner": "DoctaShizzle",
+  "owner": {
+    "name": "DoctaShizzle"
+  },
   "repository": "https://github.com/stijn/workflow-marketplace",
   "publisher": "workflow-marketplace",
   "metadata": {
