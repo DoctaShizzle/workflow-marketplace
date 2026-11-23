@@ -37,6 +37,12 @@
       "version": "1.0.0",
       "source": "./plugins/plugin-github-integration",
       "readme": "README.md"
+    },
+    {
+      "name": "plugin-home-assistant",
+      "version": "0.2.0",
+      "source": "./plugins/plugin-home-assistant",
+      "readme": "README.md"
     }
   ]
 }

@@ -31,6 +31,7 @@ This marketplace provides a **three-layer architecture** to mitigate these issue
 | `plugin-safety-gates` | ✅ Ready | Safety checklists (CHK-010) | Both |
 | `plugin-asset-builder` | ✅ Ready | Create/update marketplace assets | Both |
 | `plugin-github-integration` | ✅ Ready | GitHub workflows with [bundled remote MCP tools](plugins/plugin-github-integration/README.md#github-mcp-server) | Both, subject to host support |
+| `plugin-home-assistant` | ✅ Ready | [Home Assistant](plugins/plugin-home-assistant/README.md) read-only diagnostics (your own MCP connection) and generic YAML configuration management with packages | Both, subject to host support |
 
 ## Setup Guide
 
