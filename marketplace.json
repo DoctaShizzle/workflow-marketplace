@@ -1,46 +1,41 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/marketplace.schema.json",
   "name": "workflow-marketplace",
   "owner": {
     "name": "DoctaShizzle"
   },
-  "repository": "https://github.com/stijn/workflow-marketplace",
-  "publisher": "workflow-marketplace",
   "metadata": {
     "description": "Agent plugin marketplace for bounded design-to-code workflows with skills as core logic, thin agents for workflows, and hidden local subagents.",
-    "author": "Stijn Taelman",
-    "version": "0.4.0",
-    "pluginRoot": "plugins"
+    "version": "1.0.0"
   },
   "plugins": [
     {
       "name": "plugin-core",
-      "version": "0.4.2",
-      "source": "plugin-core",
+      "version": "1.0.0",
+      "source": "./plugins/plugin-core",
       "readme": "README.md"
     },
     {
       "name": "plugin-local",
-      "version": "0.3.0",
-      "source": "plugin-local",
+      "version": "1.0.0",
+      "source": "./plugins/plugin-local",
       "readme": "README.md"
     },
     {
       "name": "plugin-safety-gates",
-      "version": "0.1.0",
-      "source": "plugin-safety-gates",
+      "version": "1.0.0",
+      "source": "./plugins/plugin-safety-gates",
       "readme": "README.md"
     },
     {
       "name": "plugin-asset-builder",
-      "version": "0.2.0",
-      "source": "plugin-asset-builder",
+      "version": "1.0.0",
+      "source": "./plugins/plugin-asset-builder",
       "readme": "README.md"
     },
     {
       "name": "plugin-github-integration",
-      "version": "0.2.0",
-      "source": "plugin-github-integration",
+      "version": "1.0.0",
+      "source": "./plugins/plugin-github-integration",
       "readme": "README.md"
     }
   ]

@@ -1,9 +1,7 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "plugin-safety-gates",
-  "version": "0.1.0",
-  "description": "Safety checklists including CHK-010 autonomy safety gate that loads before any auto-mode action.",
-  "repository": "https://github.com/stijn/workflow-marketplace",
-  "publisher": "workflow-marketplace",
-  "agents": "",
-  "skills": "skills/"
+  "version": "1.0.0",
+  "description": "Safety checks for autonomous actions and for adding or changing plugin MCP servers.",
+  "repository": "https://github.com/DoctaShizzle/workflow-marketplace"
 }

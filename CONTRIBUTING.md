@@ -13,17 +13,18 @@ This file is a condensed reference — point your agent here instead of duplicat
 
 ## Plugin Structure
 
-Every plugin in `plugins/` MUST have this flat layout. **Only agents and skills are native components** — everything else is a reference file bundled inside a skill's `references/` folder:
+Each plugin targets Agent Plugins 1.0. Skills and MCP servers are portable; agents use the Copilot namespace. Include only the component locations you need:
 
 ```text
 plugins/plugin-{name}/
 ├── plugin.json          ← REQUIRED by VS Code for discovery
 ├── README.md            ← Human-readable description, installation instructions
-├── agents/              ← Agent spec files (*.agent.md)
+├── mcp.json             ← Optional portable MCP server definitions
+├── com.github.copilot/agents/  ← Copilot agent spec files (*.agent.md)
 │   └── <agent-name>.agent.md
 └── skills/              ← SKILL.md in kebab-case subfolders
     └── <skill-name>/
-        ├── SKILL.md     ← Skill definition (registered in plugin.json)
+        ├── SKILL.md     ← Auto-discovered skill definition
         └── references/  ← Reference files only (no standalone lifecycle)
             ├── CHK-010.md      ← checklist
             ├── prompt.md         ← template/custom prompt
@@ -31,9 +32,26 @@ plugins/plugin-{name}/
             └── ...               ← other reference files
 ```
 
-> ⚠️ **Only agents and skills are native plugin components.** Checklists, prompts/templates, knowledge packs, and workflows are reference files bundled inside a skill's `references/` folder. They only exist as artifacts attached to a skill.
+`plugin.json` declares the 1.0.0 package schema and metadata, not paths. The marketplace catalog uses repository-relative sources (`./plugins/<name>`) without `pluginRoot`.
 
-> ⚠️ **`plugin.json` is mandatory** — registers both agents AND skills. Without it, VS Code cannot discover or install your plugin. See the [plugin authoring reference](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference) for the complete schema.
+### Contributing an MCP server
+
+Identify the external capability and its consuming skill. Follow the [MCP format and dependency rules](plugins/plugin-asset-builder/ASSETS-SPECIFICATIONS.md#mcp-servers) and complete the [server review checklist](plugins/plugin-safety-gates/skills/agent-safety-gate/references/CHK-mcp-server.md). Document setup, client-managed auth, minimum permissions, duplicate handling and a read-only smoke test in the plugin README. Do not start a server to validate JSON.
+
+To repeat the schema check from the repository root (PowerShell 7.4+), fetch the two published schemas once and validate the files locally:
+
+```powershell
+foreach ($kind in 'plugin', 'mcp') {
+    $schema = (Invoke-WebRequest "https://agent-plugins.org/schemas/1.0.0/$kind.schema.json" -ErrorAction Stop).Content
+    Get-ChildItem ".\plugins\*\$kind.json" | ForEach-Object {
+        if (-not (Test-Json -Json (Get-Content $_.FullName -Raw) -Schema $schema)) {
+            throw "Invalid $($_.FullName)"
+        }
+    }
+}
+```
+
+Also resolve each catalog `source` from the repository root and compare the manifest name/version with the entry. A valid schema alone does not verify the transport, permissions, or client sign-in.
 
 ## Canonical Schema (Enforced by asset-builder)
 
@@ -97,18 +115,16 @@ description: "..."             # Required
 | MINOR — New plugins, new asset types, structural changes | 0.1.0 → 0.2.0 |
 | MAJOR — Breaking changes to install paths or conventions | 0.1.0 → 1.0.0 |
 
-> **Note:** Current version target is **0.3.0** (MINOR) for structural changes in the optimization plan.
-
 ## Adding a Plugin or Asset
 
 1. Follow the standards in [ASSETS-SPECIFICATIONS.md](plugins/plugin-asset-builder/ASSETS-SPECIFICATIONS.md)
 2. Use the **asset-builder** agent to scaffold new assets — it enforces the canonical schema automatically
 3. Update `plugin.json` with version bump
-4. Update root `marketplace.json` if adding a new plugin entry
+4. Update root `marketplace.json` for both new plugins and version changes
 5. **Validate against canonical schema** before committing
 6. Reload VS Code or use "Plugins → Check for Updates"
 
-> ⚠️ Agent `name` in frontmatter must be kebab-case and match the filename pattern. Paths are relative to plugin root: `agents/<agent-name>.agent.md`.
+> Agent `name` in frontmatter must be kebab-case and match `com.github.copilot/agents/<agent-name>.agent.md`.
 
 ## Before Creating New Assets
 

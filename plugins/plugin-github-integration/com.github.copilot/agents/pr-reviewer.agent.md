@@ -84,6 +84,8 @@ review_request:
 
 ## Dependencies
 
+- `mcp: [workflow-github]` — GitHub review data via the `github-integration` skill; its fallback and approval rules apply.
+
 ### Skills
 - `github-integration` — REQUIRED: GitHub provider interfaces
 - `design-readiness-gate` — REQUIRED: Design validation patterns

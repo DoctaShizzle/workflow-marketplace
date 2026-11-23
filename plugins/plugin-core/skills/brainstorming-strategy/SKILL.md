@@ -1,7 +1,6 @@
 ---
 name: brainstorming-strategy
 description: "Core logic skill: Structured creativity frameworks for ideation, option generation, and creative problem-solving. Can be loaded directly for brainstorming sessions, or orchestrated by agents like design-studio."
-usage: hybrid
 ---
 
 # Skill: Brainstorming Strategy

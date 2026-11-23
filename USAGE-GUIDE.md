@@ -6,15 +6,7 @@ This guide covers installing marketplace plugins and understanding usage types.
 
 ## Prerequisites: Enabling the Agent Plugin Marketplace
 
-The "Browse Agent Plugins" command requires the latest GitHub Copilot extension.
-
-**1. Open VS Code and press `Ctrl+Shift+X` (Extensions)**
-
-**2. Search for "GitHub Copilot"** — install/update the official Microsoft extension
-
-**3. Verify the command is available:**
-- Press `Ctrl+Shift+P` and search for "Browse Agent Plugins"
-- You should see `Agent: Browse Agent Plugins` in the results
+Use a VS Code/Copilot version with [Agent Plugins 1.0 support](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference). Add `"chat.plugins.marketplaces": ["DoctaShizzle/workflow-marketplace"]` to your VS Code settings, preserving any existing marketplaces. This checkout already includes the setting.
 
 ---
 
@@ -22,15 +14,14 @@ The "Browse Agent Plugins" command requires the latest GitHub Copilot extension.
 
 **1. Press `Ctrl+Shift+P` (Command Palette)**
 
-**2. Search for "Browse Agent Plugins"** — select `Agent: Browse Agent Plugins`
+**2. Select “Chat: Open Customizations” → Plugins** and browse the marketplace.
 
 **3. Browse plugins:**
    - `plugin-core` — Core constraint mitigation (both modes)
    - `plugin-local` — Local LLM support (local mode only)
    - `plugin-safety-gates` — Safety checklists
    - `plugin-asset-builder` — Create/update assets
-
-> Planned: `plugin-github-integration`
+   - `plugin-github-integration` — GitHub workflow skill and hosted MCP tools
 
 **4. Click "Install"** on any plugin to install it into your workspace
 
@@ -40,60 +31,21 @@ The "Browse Agent Plugins" command requires the latest GitHub Copilot extension.
 
 ---
 
-## Method 2: Manual Installation (Terminal)
+## Method 2: Install whole packages with Copilot CLI
 
-For reproducible installs, multiple workspaces, or CI/CD.
-
-### Local LLM Mode (GeForce 3090, etc.)
-
-Installs plugin-core + plugin-local for full local LLM support.
-
-```powershell
-$source = "C:\path\to\workflow-marketplace"
-$dest = "$PWD\.agents"
-
-mkdir -Force $dest\agents,$dest\skills
-
-# plugin-core (skills + thin-layer agents)
-Copy-Item "$source\plugins\plugin-core\agents\*" -Destination "$dest\agents" -Recurse
-Copy-Item "$source\plugins\plugin-core\skills\*" -Destination "$dest\skills" -Recurse
-
-# plugin-local (local-orchestrator + hidden subagents)
-Copy-Item "$source\plugins\plugin-local\agents\*" -Destination "$dest\agents" -Recurse
-Copy-Item "$source\plugins\plugin-local\skills\*" -Destination "$dest\skills" -Recurse
-
-# plugin-safety-gates (skills only)
-Copy-Item "$source\plugins\plugin-safety-gates\skills\*" -Destination "$dest\skills" -Recurse
-
-# plugin-asset-builder (agent only)
-Copy-Item "$source\plugins\plugin-asset-builder\agents\*" -Destination "$dest\agents" -Recurse
+```console
+copilot plugin marketplace add DoctaShizzle/workflow-marketplace
+copilot plugin marketplace browse workflow-marketplace
+copilot plugin install plugin-core@workflow-marketplace
 ```
 
-### Cloud Mode
+Add `plugin-local@workflow-marketplace` for local LLM workflows. For GitHub workflows install `plugin-safety-gates@workflow-marketplace` and, after reviewing its MCP definition, `plugin-github-integration@workflow-marketplace`. Manage plugins in the interface where you installed them.
 
-Installs plugin-core only. Skills auto-detect; no local-orchestrator or hidden subagents.
+**Upgrading from 0.x:** refresh the catalog and update the installed plugins. For a development checkout, register the *whole plugin directory* with VS Code's `chat.pluginLocations` instead of copying files. If you previously copied agents or skills into a workspace, review those copies and retire only redundant ones; they can shadow installed assets. Do not copy bundled `mcp.json` into workspace or user MCP settings.
 
-```powershell
-$source = "C:\path\to\workflow-marketplace"
-$dest = "$PWD\.agents"
+### Verify the GitHub MCP connection
 
-mkdir -Force $dest\agents,$dest\skills
-
-# plugin-core (skills + thin-layer agents)
-Copy-Item "$source\plugins\plugin-core\agents\*" -Destination "$dest\agents" -Recurse
-Copy-Item "$source\plugins\plugin-core\skills\*" -Destination "$dest\skills" -Recurse
-
-# plugin-safety-gates (skills only)
-Copy-Item "$source\plugins\plugin-safety-gates\skills\*" -Destination "$dest\skills" -Recurse
-
-# plugin-asset-builder (agent only)
-Copy-Item "$source\plugins\plugin-asset-builder\agents\*" -Destination "$dest\agents" -Recurse
-
-# Optional: thin-layer agents from plugin-core are already included
-# Optional: plugin-github-integration (when available)
-# Copy-Item "$source\plugins\plugin-github-integration\agents\*" -Destination "$dest\agents" -Recurse
-# Copy-Item "$source\plugins\plugin-github-integration\skills\*" -Destination "$dest\skills" -Recurse
-```
+In the intended session open **Chat: Open Customizations → MCP Servers**, review `workflow-github` and sign in through the host. Choose one approved connection if GitHub already appears. Ask the agent to **read** a known issue and check that the tool call used the selected server. See [GitHub MCP setup](plugins/plugin-github-integration/README.md#github-mcp-server) for permissions, disabling the server and fallback behavior.
 
 ---
 
@@ -146,6 +98,7 @@ Invoke **asset-builder** directly:
 ```
 "create a new skill for X"
 "add a thin-layer agent for Y workflow"
+"add an MCP tool provider for this skill"
 ```
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md) and [ASSETS-SPECIFICATIONS.md](./plugins/plugin-asset-builder/ASSETS-SPECIFICATIONS.md) for conventions.
@@ -156,9 +109,10 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md) and [ASSETS-SPECIFICATIONS.md](./plugin
 
 | Problem | Solution |
 |---------|----------|
-| "Browse Agent Plugins" not in Command Palette | Update Copilot extension (`Ctrl+Shift+X` → GitHub Copilot) |
+| Marketplace not visible | Check the repository slug in `chat.plugins.marketplaces`, update VS Code/Copilot and refresh the catalog |
 | Copilot Chat doesn't show agents | Close all sessions and start fresh |
-| Skill not auto-triggering | Verify correct path in `.agents/skills/` |
+| Skill not auto-triggering | Verify the plugin is enabled and `skills/<skill-name>/SKILL.md` exists inside the package |
+| Server or tools missing | Check the plugin and server are enabled, host transport support, sign-in and organization policy. A denied operation must not be retried with the CLI. |
 | Asset not loaded | Check plugin README for install path |
 
 ---

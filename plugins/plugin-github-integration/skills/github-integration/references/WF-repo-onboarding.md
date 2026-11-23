@@ -14,7 +14,7 @@ Onboards a new repository into the workflow marketplace system. Configures marke
 ### Phase 1: Prerequisites
 
 - [ ] Repository cloned locally
-- [ ] GitHub authentication configured (`gh auth status`)
+- [ ] Host-managed GitHub authentication available (`gh auth status` only for CLI fallback)
 - [ ] VS Code with GitHub Copilot extension installed
 - [ ] `.vscode/` directory exists or can be created
 - [ ] User has write access to repository
@@ -30,7 +30,6 @@ Onboards a new repository into the workflow marketplace system. Configures marke
 
 # asset-builder creates:
 - .vscode/settings.json (marketplace configuration)
-- .agents/ directory structure
 - marketplace-hooks.md (repo-specific activation)
 ```
 
@@ -39,17 +38,9 @@ Onboards a new repository into the workflow marketplace system. Configures marke
 #### `.vscode/settings.json`
 ```json
 {
-  "workflowMarketplace.enabled": true,
-  "workflowMarketplace.plugins": [
-    "plugin-core",
-    "plugin-safety-gates"
-  ],
-  "workflowMarketplace.mode": "cloud" // or "local"
+  "chat.plugins.marketplaces": ["DoctaShizzle/workflow-marketplace"]
 }
 ```
-
-#### `.agents/.gitkeep`
-Marker file to ensure directory is tracked
 
 #### `marketplace-hooks.md`
 ```markdown
@@ -68,23 +59,13 @@ Marker file to ensure directory is tracked
 ### Phase 3: Plugin Installation
 
 **Method 1: VS Code Marketplace (Recommended)**
-1. `Ctrl+Shift+P` → "Browse Agent Plugins"
+1. `Ctrl+Shift+P` → "Chat: Open Customizations" → Plugins
 2. Install `plugin-core` (required)
 3. Install `plugin-safety-gates` (recommended)
 4. Install `plugin-github-integration` (if GitHub workflows needed)
 5. Install `plugin-local` (if local mode needed)
 
-**Method 2: Manual Copy**
-```bash
-# For cloud mode
-Copy-Item "workflow-marketplace/plugins/plugin-core/skills/*" -Destination ".agents/skills" -Recurse
-Copy-Item "workflow-marketplace/plugins/plugin-core/agents/*" -Destination ".agents/agents" -Recurse
-Copy-Item "workflow-marketplace/plugins/plugin-safety-gates/skills/*" -Destination ".agents/skills" -Recurse
-
-# For local mode (adds plugin-local)
-Copy-Item "workflow-marketplace/plugins/plugin-local/skills/*" -Destination ".agents/skills" -Recurse
-Copy-Item "workflow-marketplace/plugins/plugin-local/agents/*" -Destination ".agents/agents" -Recurse
-```
+**Local development:** Register the complete plugin directories with `chat.pluginLocations`. Do not copy individual assets: doing so omits the package manifest and any bundled MCP configuration.
 
 ### Phase 4: Validation
 
@@ -95,13 +76,13 @@ Copy-Item "workflow-marketplace/plugins/plugin-local/agents/*" -Destination ".ag
 4. Test: "help me plan a feature" → local-orchestrator or implementation-planner should activate
 
 **Manual Mode:**
-1. Check `.agents/skills/` contains all expected skill directories
-2. Check `.agents/agents/` contains all expected agent files
-3. Verify `plugin.json` files are valid
+1. Check the enabled package's `skills/` and `com.github.copilot/agents/` for the expected components.
+2. For GitHub workflows, check the session lists the approved `workflow-github` or equivalent connection.
+3. Verify sign-in with a read-only issue lookup before attempting writes.
 
 ### Phase 5: Initial Workflow Setup
 
-**For GitHub Integration:**
+**Only if using the authorized CLI fallback instead of MCP:**
 ```bash
 # Install gh CLI if not present
 winget install --id GitHub.cli
@@ -156,23 +137,14 @@ jobs:
 | Problem | Solution |
 |---------|----------|
 | Agents not showing in Copilot Chat | Close all Copilot sessions, reopen |
-| Missing skills | Verify `.agents/skills/` directory structure |
-| GitHub auth failures | Run `gh auth login` and verify scopes |
-| MCP not available | Install latest GitHub Copilot extension |
+| Missing skills | Verify enabled plugin contains `skills/<name>/SKILL.md` |
+| GitHub auth failures | Verify the selected provider's account and scopes; stop on denied access |
+| MCP not available | Check host transport support, plugin/server enablement and policy |
 | Plugin not detected | Check `plugin.json` exists and is valid |
 
 ## Rollback
 
-To remove marketplace integration:
-```bash
-# Remove marketplace files
-rm -rf .agents/
-rm -f .vscode/settings.json
-rm -f marketplace-hooks.md
-
-# Clear Copilot Chat cache
-# Restart VS Code
-```
+Disable or uninstall the plugins in the interface used for installation. Remove only the marketplace entry and activation hooks added during onboarding, preserving unrelated settings and customizations.
 
 ---
 

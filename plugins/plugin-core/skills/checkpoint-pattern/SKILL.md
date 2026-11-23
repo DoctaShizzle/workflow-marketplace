@@ -1,7 +1,6 @@
 ---
 name: checkpoint-pattern
 description: "Core logic skill: Define how to save and restore state between phases of work. Can be loaded directly for state management, or orchestrated by agents like context-preservation and memory-librarian."
-usage: hybrid
 ---
 
 # Skill: CheckpointPattern

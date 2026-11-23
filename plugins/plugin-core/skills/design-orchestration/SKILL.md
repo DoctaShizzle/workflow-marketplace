@@ -1,7 +1,6 @@
 ---
 name: design-orchestration
 description: "Core logic skill: End-to-end design workflow from vague idea to implementation-ready specification. Can be loaded directly for design work, or orchestrated by agents like design-studio. Environment-agnostic - works in both local and cloud modes."
-usage: hybrid
 ---
 
 # Skill: Design Orchestration

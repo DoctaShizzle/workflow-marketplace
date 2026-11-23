@@ -1,9 +1,7 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "plugin-github-integration",
-  "version": "0.2.0",
-  "description": "GitHub integration layer with MCP primary and CLI fallback. Provides Issue, Project, Repo, PR provider interfaces for auto-mode operations.",
-  "repository": "https://github.com/stijn/workflow-marketplace",
-  "publisher": "workflow-marketplace",
-  "agents": "agents/",
-  "skills": "skills/"
+  "version": "1.0.0",
+  "description": "GitHub workflow agents and provider skill with GitHub's hosted MCP server and an optional gh CLI fallback.",
+  "repository": "https://github.com/DoctaShizzle/workflow-marketplace"
 }

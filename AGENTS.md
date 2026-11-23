@@ -10,6 +10,8 @@ This workspace is an **agent plugin marketplace** implementing a **three-layer a
 
 ## Plugin Structure
 
+Packages target Agent Plugins 1.0. Keep skills in `skills/`, MCP tool providers in root `mcp.json`, and Copilot agents in `com.github.copilot/agents/`. Skills own provider selection; agent body Dependencies document the required tools without granting permissions.
+
 ### plugin-core (Both Modes)
 
 - **Skills:** bounded-context, checkpoint-pattern, chunking-strategy, consistency-check, core-constraints, design-readiness-gate, diff-based-edit, markdown-quality-gate, phased-planning, requirements-coverage, templates
@@ -25,7 +27,7 @@ This workspace is an **agent plugin marketplace** implementing a **three-layer a
 
 ### plugin-safety-gates
 
-- **Skills:** agent-safety-gate (with CHK-010 reference)
+- **Skills:** agent-safety-gate (CHK-010 for autonomous actions and CHK-mcp-server for server review)
 
 ### plugin-asset-builder
 
@@ -34,6 +36,7 @@ This workspace is an **agent plugin marketplace** implementing a **three-layer a
 ### plugin-github-integration
 
 - **Skills:** github-integration
+- **MCP:** `workflow-github` (GitHub-hosted; client-managed auth, optional `gh` fallback)
 - **Thin-Layer Agents:** github-integration-agent
 - **Hidden Subagents:** code-implementer, pr-reviewer
 
@@ -51,10 +54,10 @@ The asset-builder enforces the canonical schema defined in [ASSETS-SPECIFICATION
 
 | Plugin | Version | Description | Status |
 |--------|---------|-------------|--------|
-| `plugin-core` | 0.4.2 | Core constraint mitigation (both modes) | ✅ Ready |
-| `plugin-local` | 0.3.0 | Local LLM support (local mode only) | ✅ Ready |
-| `plugin-safety-gates` | 0.1.0 | Safety checklists | ✅ Ready |
-| `plugin-asset-builder` | 0.2.0 | Create/update marketplace assets | ✅ Ready |
-| `plugin-github-integration` | 0.2.0 | GitHub workflow guidance | ✅ Ready |
+| `plugin-core` | 1.0.0 | Core constraint mitigation (both modes) | ✅ Ready |
+| `plugin-local` | 1.0.0 | Local LLM support (local mode only) | ✅ Ready |
+| `plugin-safety-gates` | 1.0.0 | Autonomy and MCP review checklists | ✅ Ready |
+| `plugin-asset-builder` | 1.0.0 | Create/update marketplace assets | ✅ Ready |
+| `plugin-github-integration` | 1.0.0 | GitHub workflows and MCP tools | ✅ Ready |
 
 > Planned plugins are tracked separately.

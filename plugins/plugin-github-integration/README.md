@@ -1,7 +1,7 @@
 # Plugin: GitHub Integration
 
 **ID:** `plugin-github-integration`  
-**Version:** 0.2.0  
+**Version:** 1.0.0
 **Status:** Ready ✅
 
 ## Purpose
@@ -14,7 +14,15 @@ Install this plugin for:
 - **Cloud Mode:** Enables auto-mode GitHub operations
 - **Local Mode:** Optional, for GitHub-integrated workflows
 
-**Prerequisite:** Install `plugin-core` first for foundational skills.
+**Prerequisites:** Install `plugin-core` for foundational skills and `plugin-safety-gates` for CHK-010 before auto-mode writes.
+
+## GitHub MCP server
+
+The plugin ships [`workflow-github`](mcp.json), a Streamable HTTP connection to [GitHub's hosted MCP server](https://github.com/github/github-mcp-server#remote-github-mcp-server) at `https://api.githubcopilot.com/mcp/`. No local server process or workspace MCP configuration is needed. The client must support this transport, permit the endpoint, and handle GitHub sign-in. Authenticate in the host; never paste credentials into this plugin.
+
+In VS Code open **Chat: Open Customizations → MCP Servers** in the intended Copilot session. Review the publisher, enabled tools and GitHub account/scopes before use; allow only the repositories and operations you need. If a personal, workspace or managed GitHub connection already exists, choose **one** approved connection and disable the redundant one using the client controls. Don't copy this definition into personal settings or remove a managed entry.
+
+**Smoke test:** In a new session, select the approved connection and ask the GitHub integration agent to read a known issue in a repository you can access. Inspect the tool call to confirm it used MCP, not `gh`. No write permission is necessary for this check. To stop using the bundled connection, disable the server where supported or disable this plugin. If MCP is unavailable, the skill can offer an authorized `gh` fallback, never to bypass denied access.
 
 ## Architecture
 
@@ -27,7 +35,7 @@ Install this plugin for:
 - `PullRequestProvider` — PR lifecycle management
 
 **Implementation Strategy:**
-- **Primary:** GitHub MCP tools (via VS Code)
+- **Primary:** GitHub tools advertised by the selected MCP connection
 - **Fallback:** `gh` CLI when MCP unavailable
 - **Safety:** CHK-010 enforced at abstraction layer
 

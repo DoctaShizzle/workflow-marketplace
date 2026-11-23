@@ -1,7 +1,6 @@
 ---
 name: github-integration
 description: "Integration skill: GitHub abstraction layer with provider interfaces (Issue, Project, Repo, PR). Primarily orchestrated by github-integration-agent, but can be loaded directly for GitHub operations with proper authentication."
-usage: hybrid
 ---
 
 # Skill: GitHub Integration
@@ -15,6 +14,7 @@ usage: hybrid
 | Created | 2026-11-06 |
 | Category | Integration |
 | Dependencies | agent-safety-gate |
+| MCP | `mcp: [workflow-github]` (provided by `plugin-github-integration`; preferred, optional when using `gh`) |
 | KnowledgePacks | [] |
 
 ## Purpose
@@ -27,7 +27,7 @@ usage: hybrid
 
 | Condition | Behavior |
 |-----------|----------|
-| User requests GitHub operation (e.g., "triage this issue", "create PR") | Auto-detect if running in VS Code with GitHub MCP extension |
+| User requests GitHub operation (e.g., "triage this issue", "create PR") | Discover available GitHub capabilities in the current session |
 | Agent needs to fetch GitHub data | Auto-invoke via provider interface |
 | `github-integration-agent` is active | Always loaded as dependency |
 | `.marketplace-hooks.md` exists in workspace root | Auto-mode GitHub workflows enabled |
@@ -83,12 +83,10 @@ Methods:
 
 ### MCP Implementation (Primary)
 
-- Uses VS Code's GitHub MCP tools (`mcp_github_*` namespace)
-- Handles authentication via VS Code's existing GitHub auth (no additional config)
-- Respects GitHub API rate limits; queues requests if needed
-- Falls back to CLI when MCP endpoint unavailable
-
-**Required VS Code Extensions:** GitHub Copilot with MCP support, GitHub extension
+- Prefer `workflow-github` from this plugin's root `mcp.json`, or the user's selected, equivalent trusted GitHub connection. Use only one connection per operation.
+- Discover tool names and input schemas advertised by that connection and select the capability needed for the provider method. Do not infer tool names from a server ID, assume every method is available, or expand permissions automatically.
+- Use the client's auth flow; verify account and repository scope. On denied approval, auth, policy or tool restriction, stop and report it. Never switch credentials or providers to bypass restrictions.
+- When the client lacks transport support or the endpoint is unreachable **before execution**, offer `gh` if authorized for this task. Do not replay a write after an ambiguous result; check state first. Respect rate limits with either provider.
 
 ### CLI Fallback Implementation
 
@@ -112,8 +110,8 @@ Methods:
 
 | Provider | Type | Priority | Status | Fallback To |
 |----------|------|----------|--------|-------------|
-| mcp-github | primary | 1 | Active | gh-cli-fallback |
-| gh-cli-fallback | fallback | 2 | Active | — |
+| workflow-github | primary | 1 | If enabled and authorized | gh-cli-fallback on transport unavailability only |
+| gh-cli-fallback | fallback | 2 | If installed and authorized | — |
 
 ## Input/Output Contract
 
@@ -129,8 +127,8 @@ Methods:
   "error": true,
   "code": "PROVIDER_UNAVAILABLE",
   "message": "GitHub MCP not available",
-  "provider": "mcp-github",
-  "suggestion": "Install GitHub Copilot extension or use gh CLI"
+  "provider": "workflow-github",
+  "suggestion": "Check server enablement, client transport support and sign-in."
 }
 ```
 

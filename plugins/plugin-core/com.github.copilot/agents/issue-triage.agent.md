@@ -131,6 +131,8 @@ This agent automatically activates when you detect ANY of these in the user's re
 
 ## Dependencies
 
+Auto-mode GitHub operations only: `mcp: [workflow-github]` from optional `plugin-github-integration`, via its provider skill and fallback rules. Manual triage has no MCP dependency.
+
 | Dependency | Role |
 |------------|------|
 | `markdown-quality-gate` | Validates and safely fixes only the Markdown files touched by the current triage |

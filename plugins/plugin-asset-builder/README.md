@@ -2,7 +2,7 @@
 
 **ID:** `plugin-asset-builder`  
 **Category:** Marketplace operations and asset generation  
-**Version:** 0.2.0  
+**Version:** 1.0.0
 **Dependencies:** None (standalone — but used by all other plugins)  
 **Install Order:** 3 (install after core plugin; provides the meta-tool for growing the marketplace)  
 **Status:** Ready ✅
@@ -11,7 +11,7 @@
 
 asset-builder is the harness for growing the Workflow Marketplace. It enables:
 
-- Creating new assets (agents, skills, templates, checklists, knowledge packs)
+- Creating agents, skills, MCP tool providers and bundled skill references
 - Extending marketplace conventions (adding new artifact types or schemas)
 - Generating repo-specific activation hooks (`.instructions.md`, `.agent.md`)
 - Enforcing asset creation standards via `ASSETS-SPECIFICATIONS.md`
@@ -28,7 +28,7 @@ Install this if you:
 
 | Asset | Type | Install To | How Used |
 |-------|------|-----------|----------|
-| asset-builder | agent | `.agents/` | **Direct** — invoked to create/update marketplace assets. Not auto-detected. |
+| asset-builder | Copilot agent | `com.github.copilot/agents/` | **Direct** — invoked to create/update marketplace assets. Not auto-detected. |
 
 ## Usage Examples
 
@@ -37,6 +37,7 @@ Invoke asset-builder directly in Copilot Chat:
 ```
 > create a new agent spec for code review
 > add a skill that detects when the user asks about performance
+> add an MCP server for this skill; review the endpoint and permissions before enabling it
 > extend the marketplace conventions with a new artifact type called "workflow"
 > Use asset-builder to create/update a marketplace asset
 > Invoke the asset-builder for this PLUGIN spec
@@ -48,6 +49,7 @@ asset-builder will guide you through its workflow and enforce the **canonical sc
 - Skills: frontmatter contains only name + description; all metadata goes in body
 - Visibility rule: `usage: orchestrated` ⇒ MUST also set `user-invocable: false`
 - Skill-pinning rule: every orchestrated agent MUST list `skills: [...]` in Dependencies
+- MCP: validate the root `mcp.json` and resolve server dependencies; never embed credentials or run a server as part of scaffolding
 
 ## Asset Creation Standards
 
@@ -58,4 +60,4 @@ asset-builder will guide you through its workflow and enforce the **canonical sc
 - Agent categories and when to use each `usage` type
 - Agent-to-agent communication protocol
 
-asset-builder follows these standards automatically when creating assets. See [CONTRIBUTING.md](../CONTRIBUTING.md) for the canonical schema details.
+See [Asset Creation Standards](ASSETS-SPECIFICATIONS.md) for package layout, schema links and the MCP authoring contract.

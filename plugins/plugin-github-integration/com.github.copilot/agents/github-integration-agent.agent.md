@@ -95,6 +95,8 @@ Call this agent when ANY of these apply:
 
 ## Dependencies
 
+- `mcp: [workflow-github]` — preferred GitHub tools from `plugin-github-integration`; use the skill's provider selection and fallback rules.
+
 ### Skills
 - `github-integration` — REQUIRED: Provides all provider interfaces
 - `agent-safety-gate` — REQUIRED: CHK-010 enforcement

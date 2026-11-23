@@ -1,9 +1,7 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "plugin-asset-builder",
-  "version": "0.2.0",
-  "description": "asset-builder — the harness for creating and updating marketplace assets (agents, skills, templates, checklists). Enforces canonical schema.",
-  "repository": "https://github.com/stijn/workflow-marketplace",
-  "publisher": "workflow-marketplace",
-  "agents": "agents/",
-  "skills": "skills/"
+  "version": "1.0.0",
+  "description": "Create and validate marketplace agents, skills, MCP server definitions, and skill references.",
+  "repository": "https://github.com/DoctaShizzle/workflow-marketplace"
 }

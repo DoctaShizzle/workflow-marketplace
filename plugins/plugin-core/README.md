@@ -1,7 +1,7 @@
 # Plugin: Core
 
 **ID:** `plugin-core`  
-**Version:** 0.4.2
+**Version:** 1.0.0
 **Status:** Ready ✅
 
 ## Purpose

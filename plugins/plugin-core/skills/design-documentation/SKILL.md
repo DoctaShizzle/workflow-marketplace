@@ -1,7 +1,6 @@
 ---
 name: design-documentation
 description: "Core logic skill: Dual-mode documentation - maintains clean current-state design docs AND creates separate ADR files with historical decisions for agentic follow-up. Can be loaded directly or orchestrated by agents like design-studio and design-orchestration."
-usage: hybrid
 ---
 
 # Skill: Design Documentation (Dual-Mode)

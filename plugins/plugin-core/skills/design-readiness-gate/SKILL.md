@@ -1,7 +1,6 @@
 ---
 name: design-readiness-gate
 description: "Core logic skill: Validates that design documents reach a 'ready-to-code' state before implementation begins. Can be loaded directly for design validation, or orchestrated by agents like refining-gate and pr-reviewer."
-usage: hybrid
 ---
 
 # Skill: Design Readiness Gate

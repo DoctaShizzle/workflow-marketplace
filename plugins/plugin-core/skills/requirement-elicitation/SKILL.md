@@ -1,7 +1,6 @@
 ---
 name: requirement-elicitation
 description: "Core logic skill: Systematic requirement gathering, analysis, and documentation. Can be loaded directly for requirement sessions, or orchestrated by agents like design-studio."
-usage: hybrid
 ---
 
 # Skill: Requirement Elicitation

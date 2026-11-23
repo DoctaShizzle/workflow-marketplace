@@ -1,7 +1,6 @@
 ---
 name: phased-planning
 description: "Core logic skill: Method for decomposing large tasks into phased execution plans with checkpoints. Can be loaded directly for planning, or orchestrated by agents like phased-planner."
-usage: hybrid
 ---
 
 # Skill: Phased Planning

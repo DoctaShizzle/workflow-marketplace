@@ -14,10 +14,12 @@ This marketplace provides a **three-layer architecture** to mitigate these issue
 - **Thin agents** — Workflow guides (visible in VS Code dropdown)
 - **Hidden subagents** — Local-only procedures that pin skills for local LLM context
 
+**MCP servers supply tools beneath the skills.** Packages use [Agent Plugins 1.0](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.0.0.md): skills and server definitions are portable, while custom agents are discovered by Copilot clients.
+
 ## Quick Start
 
 1. **Prerequisites** — See [USAGE-GUIDE.md — Prerequisites](./USAGE-GUIDE.md#prerequisites-enabling-the-agent-plugin-marketplace)
-2. **Install** — Via VS Code marketplace (`Ctrl+Shift+P` → "Browse Agent Plugins") or manual copy (see [USAGE-GUIDE.md](./USAGE-GUIDE.md))
+2. **Install** — Register `DoctaShizzle/workflow-marketplace` and install the whole plugin from **Chat: Open Customizations → Plugins** or with Copilot CLI (see [installation guide](USAGE-GUIDE.md)).
 3. **Verify** — Open a new Copilot Chat session; agents load automatically
 
 ## Available Plugins
@@ -28,7 +30,7 @@ This marketplace provides a **three-layer architecture** to mitigate these issue
 | `plugin-local` | ✅ Ready | Local orchestrator + hidden subagents for local LLMs | Local only |
 | `plugin-safety-gates` | ✅ Ready | Safety checklists (CHK-010) | Both |
 | `plugin-asset-builder` | ✅ Ready | Create/update marketplace assets | Both |
-| `plugin-github-integration` | ✅ Ready | GitHub integration layer (auto-mode agents) | Both |
+| `plugin-github-integration` | ✅ Ready | GitHub workflows with [bundled remote MCP tools](plugins/plugin-github-integration/README.md#github-mcp-server) | Both, subject to host support |
 
 ## Setup Guide
 

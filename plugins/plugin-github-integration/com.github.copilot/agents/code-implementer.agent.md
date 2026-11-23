@@ -87,6 +87,8 @@ implementation_plan:
 
 ## Dependencies
 
+- `mcp: [workflow-github]` — GitHub operations via the `github-integration` skill; its fallback and approval rules apply.
+
 ### Skills
 - `github-integration` — REQUIRED: GitHub provider interfaces
 - `diff-based-edit` — REQUIRED: Safe file editing patterns

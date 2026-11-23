@@ -1,9 +1,7 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "plugin-core",
-  "version": "0.4.2",
+  "version": "1.0.0",
   "description": "Core constraint mitigation and design workflow skills with thin-layer agents for both local and cloud modes. Includes Design Studio ecosystem (brainstorming, requirements, orchestration, documentation).",
-  "repository": "https://github.com/stijn/workflow-marketplace",
-  "publisher": "workflow-marketplace",
-  "agents": "agents/",
-  "skills": "skills/"
+  "repository": "https://github.com/DoctaShizzle/workflow-marketplace"
 }

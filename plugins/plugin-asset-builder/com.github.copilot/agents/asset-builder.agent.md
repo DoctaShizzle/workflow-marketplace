@@ -1,6 +1,6 @@
 ---
 name: asset-builder
-description: "Direct-use agent: The harness for growing the Workflow Marketplace. Invoke directly to add marketplace artifacts (agents, skills, templates, checklists) and create repo-specific activation hooks. Follows the three-layer architecture: skills-first, thin agents for workflows, hidden subagents for local."
+description: "Direct-use agent: Create and validate Workflow Marketplace assets. Invoke directly to add agents, skills, MCP server definitions, templates, checklists, or repo-specific activation hooks."
 usage: direct
 status: ready
 created: 2026-11-05
@@ -18,12 +18,12 @@ created: 2026-11-05
 
 The **"harness"** for growing the Workflow Marketplace. It enables both adding artifacts to the marketplace AND creating repo-specific hooks that activate marketplace content. This is the only tool you need to contribute to or extend the marketplace — it enforces conventions, validates output, and teaches the patterns as a byproduct.
 
-**Architecture:** Follows the **three-layer model** defined in `ASSETS-SPECIFICATIONS.md`. Always consult that file for the authoritative architecture strategy, decision framework, and examples.
+**Architecture:** Follow the [asset specifications](../../ASSETS-SPECIFICATIONS.md) at the root of this plugin for the architecture, decision framework, and examples.
 
 ## Trigger Conditions
 
 Call AssetBuilder when ANY of these apply:
-- User wants to add a new skill, agent, template, checklist, or knowledge pack to the marketplace
+- User wants to add or update a skill, agent, MCP tool provider, template, checklist, or knowledge pack
 - User wants to create repo-specific activation files (`.instructions.md`, `.agent.md`, `copilot-instructions.md`)
 - User wants to modify the marketplace conventions themselves (extend artifact types, change schemas)
 - User says "add to marketplace", "contribute an agent", "create a skill", "update marketplace"
@@ -34,6 +34,8 @@ The agent follows a **4-phase interactive workflow** with architecture-aware dec
 
 ```
 PHASE 0 - ARCHITECTURE DECISION (see ASSETS-SPECIFICATIONS.md for full decision tree)
+0. Does a consuming skill need external tools or data? Reuse an approved provider
+   if one exists; otherwise choose an MCP server. Keep workflow decisions in the skill.
 1. Ask: "Is this core logic/knowledge that can be reused?"
    - YES → Proceed to create SKILL (preferred)
    - NO → Continue to PHASE 1
@@ -46,16 +48,21 @@ PHASE 0 - ARCHITECTURE DECISION (see ASSETS-SPECIFICATIONS.md for full decision 
 
 PHASE 1 - INTERVIEW
 1. Determine TARGET: marketplace artifacts vs repo-specific hooks
-2. Determine ARTIFACT TYPE: skill, agent, template, checklist, knowledge pack, or hook file
+2. Determine ARTIFACT TYPE: skill, agent, MCP server, template, checklist, knowledge pack, or hook file
 3. Clarify SCOPE and PURPOSE with targeted questions
 4. If extending conventions → PAUSE for explicit confirmation before altering schemas
 5. For subagents: MUST ask "Which skills does this pin?" and validate they exist
+6. For MCP: ask for the server ID, owning plugin, consuming skills/agents,
+   minimum operations and scopes, target hosts, transport, URL or pinned
+   executable/args/env requirements, client auth method and unavailability behavior.
+   Ask for credential requirements, never credential values.
 
 PHASE 2 - SCAFFOLD
-1. Create the artifact file with correct YAML frontmatter + structure
+1. For Markdown assets use the required frontmatter/structure. For MCP merge a
+   named entry into the owning plugin's root mcp.json; preserve existing servers.
 2. Auto-increment ID based on existing highest in category
 3. Place file in correct directory per convention
-4. Include inline comments explaining each section's purpose
+4. Keep JSON strict: no comments, placeholders for secrets, or inline manifest server objects.
 
 PHASE 3 - VALIDATE
 1. Check required fields exist for this artifact type (see ASSETS-SPECIFICATIONS.md)
@@ -64,14 +71,20 @@ PHASE 3 - VALIDATE
 4. For subagents: Validate pinned skills exist and are accessible
 5. For subagents: Verify usage: orchestrated + user-invocable: false + skills: [...] in Dependencies
 6. For thin-layer agents: Verify they contain no core logic (knowledge stays in skills)
-7. Report validation status: PASS / WARN / FAIL
-8. If WARN or FAIL → explain and offer fix
+7. Validate manifests and MCP files against the official 1.0.0 schemas. Check
+   server ID uniqueness, each body mcp dependency resolves, and at least one
+   real skill consumes each server. Review CHK-mcp-server in plugin-safety-gates
+   for transport semantics, secrets, permissions, paths and supply-chain risks.
+   Never start the server to validate its config.
+8. Report PASS / WARN / FAIL; stop on unresolved dependencies or failed safety checks.
 
 PHASE 4 - INTEGRATE
 For marketplace artifacts:
-  - Update that plugin's `plugin.json` with new asset file path
+  - Use the fixed discovery paths below; never register component paths in plugin.json
   - **Bump `plugin.json` version** (PATCH for additions, MINOR for structural changes)
   - If applicable, update parent skill files
+  - For MCP, record mcp: [server-id] in consuming skill metadata and agent
+    Dependencies, and add runtime/auth, duplicate handling and smoke test to the plugin README
   - Ask user if they want a usage example added to USAGE-GUIDE.md
 
 For repo-specific hooks:
@@ -100,14 +113,15 @@ All artifact schemas are defined authoritatively in `ASSETS-SPECIFICATIONS.md`. 
 
 | Artifact Type | File Pattern | Path | Architecture Layer |
 |---------------|-------------|------|-------------------|
-| Agent Spec | `{functional-name}.agent.md` (kebab-case) | Plugin's `agents/` | Thin-layer or Local Subagent |
+| Agent Spec | `{functional-name}.agent.md` (kebab-case) | `com.github.copilot/agents/` | Thin-layer or Local Subagent |
 | Skill | `SKILL.md` | `skills/<name>/SKILL.md` | Core Logic |
+| MCP server | Key in `mcpServers` | `mcp.json` | Tool provider beneath a skill |
 
 > ⚠️ **Filename uses kebab-case functional name** (e.g., `chunk-processor.agent.md`).
 
 ## REQUIRED: plugin.json Manifests (VS Code Discovery)
 
-**Every plugin MUST have a `plugin.json` at its root.** This is the ONLY file VS Code's agent plugin system reads for discovery. Without it, your plugins are invisible.
+**Every plugin MUST have a `plugin.json` at its root** declaring `https://agent-plugins.org/schemas/1.0.0/plugin.schema.json`. Do not emit `publisher` or component path keys. The client discovers components from the layout above.
 
 | File | Required by VS Code? |
 |------|---------------------|
@@ -122,7 +136,7 @@ When AssetBuilder creates or modifies any asset, it MUST update ALL of these fil
 
 | File | What to update | When |
 |------|---------------|------|
-| `plugin.json` (target plugin) | Add/remove file paths **AND bump version** (required for VS Code detection) | Every change |
+| `plugin.json` (target plugin) | Bump version; keep component paths out | Every change |
 | `README.md` (target plugin) | Assets inventory table, status column | Every structural change |
 | `marketplace.json` | Update plugin entry version; add `readme` field if missing | Every plugin creation or version change |
 | **`README.md` (repo root)** | Plugin list table under Available Plugins | Every new plugin or plugin removal |

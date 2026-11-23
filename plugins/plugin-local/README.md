@@ -1,7 +1,7 @@
 # Plugin: Local
 
 **ID:** `plugin-local`  
-**Version:** 0.3.0  
+**Version:** 1.0.0
 **Status:** Ready ✅
 
 ## Purpose

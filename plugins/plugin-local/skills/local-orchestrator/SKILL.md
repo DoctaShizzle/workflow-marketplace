@@ -1,7 +1,6 @@
 ---
 name: local-orchestrator
 description: "Orchestration skill: Handles bounded design-to-code workflows including brainstorming, research, feature development, and documentation. Primarily orchestrated by architect-and-adrs and implementation-planner agents, but can be loaded directly for local workflow orchestration if needed. In cloud setups, do not install this skill."
-usage: orchestrated
 ---
 
 # Skill: Local Orchestrator
@@ -15,6 +14,7 @@ usage: orchestrated
 | Created | 2026-11-05 |
 | Category | Orchestration |
 | Dependencies | [chunk-processor, phased-planner, context-preservation, memory-librarian, design-chunker, refining-gate] (local subagents) |
+| MCP | `mcp: [workflow-github]` only for auto-mode GitHub operations delegated to `plugin-github-integration`; manual local work needs no server. |
 | Knowledge Packs | [KP-001, KP-002] (KP-001 in `references/KP-001.md` (local-specific), KP-002 in `plugins/plugin-core/skills/diff-based-edit/references/KP-002.md`, KP-001 general in `plugins/plugin-core/skills/core-constraints/references/KP-001.md`) |
 | Skills | [chunking-strategy, checkpoint-pattern, diff-based-edit, phased-planning, design-readiness-gate, consistency-check] |
 
