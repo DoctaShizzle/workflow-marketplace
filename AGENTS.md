@@ -42,7 +42,7 @@ Packages target Agent Plugins 1.0. Keep skills in `skills/`, MCP tool providers 
 
 ### plugin-home-assistant
 
-- **Skills:** home-assistant-diagnostics (read-only, over MCP), home-assistant-config (generic YAML audit and management, packages first, changes files only with approval)
+- **Skills:** home-assistant-diagnostics (read-first, approval-gated action debugging over MCP), home-assistant-config (generic YAML audit and management, packages first, file changes only after exact approval)
 - **MCP:** none packaged; the endpoint is per-install, so the operator registers their own Home Assistant connection for diagnostics (guided by the skill, see the plugin README). The config skill needs no MCP
 
 ## AssetBuilder
@@ -64,6 +64,6 @@ The asset-builder enforces the canonical schema defined in [ASSETS-SPECIFICATION
 | `plugin-safety-gates` | 1.0.0 | Autonomy and MCP review checklists | ✅ Ready |
 | `plugin-asset-builder` | 1.0.0 | Create/update marketplace assets | ✅ Ready |
 | `plugin-github-integration` | 1.0.0 | GitHub workflows and MCP tools | ✅ Ready |
-| `plugin-home-assistant` | 0.2.0 | Home Assistant diagnostics and YAML config management | ✅ Ready |
+| `plugin-home-assistant` | 0.2.1 | Home Assistant diagnostics with approval-gated action debugging and YAML config management | ✅ Ready |
 
 > Planned plugins are tracked separately.

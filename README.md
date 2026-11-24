@@ -5,11 +5,13 @@
 ## What This Solves
 
 Local and cloud LLMs both suffer from fundamental constraints that break workflows:
+
 - **Context overflow** — losing track of information when sessions grow too large
 - **Lost state** — failing to remember critical decisions across sessions
 - **Dropped requirements** — missing requirements when lists get long
 
 This marketplace provides a **three-layer architecture** to mitigate these issues:
+
 - **Skills** — Core logic/knowledge (auto-detected in both modes)
 - **Thin agents** — Workflow guides (visible in VS Code dropdown)
 - **Hidden subagents** — Local-only procedures that pin skills for local LLM context
@@ -31,7 +33,7 @@ This marketplace provides a **three-layer architecture** to mitigate these issue
 | `plugin-safety-gates` | ✅ Ready | Safety checklists (CHK-010) | Both |
 | `plugin-asset-builder` | ✅ Ready | Create/update marketplace assets | Both |
 | `plugin-github-integration` | ✅ Ready | GitHub workflows with [bundled remote MCP tools](plugins/plugin-github-integration/README.md#github-mcp-server) | Both, subject to host support |
-| `plugin-home-assistant` | ✅ Ready | [Home Assistant](plugins/plugin-home-assistant/README.md) read-only diagnostics (your own MCP connection) and generic YAML configuration management with packages | Both, subject to host support |
+| `plugin-home-assistant` | ✅ Ready | [Home Assistant](plugins/plugin-home-assistant/README.md) read-first diagnostics with approval-gated action debugging (your own MCP connection) and generic YAML configuration management with packages | Both, subject to host support |
 
 ## Setup Guide
 

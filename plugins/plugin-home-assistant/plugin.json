@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "plugin-home-assistant",
-  "version": "0.2.0",
-  "description": "Home Assistant skills: read-only diagnostics through your own MCP connection, and generic YAML configuration review and management (packages, includes, secrets).",
+  "version": "0.2.1",
+  "description": "Home Assistant skills: read-first diagnostics with approval-gated action debugging through your own MCP connection, and generic YAML configuration review and management (packages, includes, secrets).",
   "repository": "https://github.com/DoctaShizzle/workflow-marketplace"
 }

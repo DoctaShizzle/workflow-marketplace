@@ -13,7 +13,7 @@ description: "Core logic skill: Audit and safely manage Home Assistant YAML conf
 | Status | ready |
 | Created | 2026-11-23 |
 | Category | Integration |
-| Dependencies | home-assistant-diagnostics (optional, read-only follow-up after the user deploys a change) |
+| Dependencies | home-assistant-diagnostics (optional runtime follow-up after the user deploys a change) |
 | Host prerequisite | Read access to the configuration folder (workspace, git checkout or mounted share). Edits need write access. No MCP connection is required |
 | KnowledgePacks | [KP-ha-yaml-structure](references/KP-ha-yaml-structure.md), [KP-ha-yaml-authoring](references/KP-ha-yaml-authoring.md) |
 
@@ -25,7 +25,8 @@ description: "Core logic skill: Audit and safely manage Home Assistant YAML conf
 | User asks to add or change a package, automation, script, helper or template in YAML, to split or slim `configuration.yaml`, or to migrate into packages | Change: run every step of [WF-manage-ha-config](references/WF-manage-ha-config.md). New configuration goes into a package |
 | User asks how or where something should be configured (best practice, packages, secrets, include directives) | Answer from the knowledge packs; no file access needed |
 | User reports `Invalid config`, a duplicate key, a missing include or a failed configuration check | Audit scoped to the reported file and line; use the diagnostics skill for runtime logs |
-| User asks to restart or reload Home Assistant, call an action, read `secrets.yaml` values or edit `.storage/` | Decline; give the manual step. This skill changes files only |
+| User asks to call an action or script for live debugging | Hand off to `home-assistant-diagnostics`; this skill does not operate the live system |
+| User asks to restart or reload Home Assistant, read `secrets.yaml` values or edit `.storage/` | For deployment reloads/restarts, give the user the scoped manual step. Decline secret-value and `.storage/` access |
 | User asks for live state, logs or integration health | Hand off to `home-assistant-diagnostics` |
 
 **Keywords:** `configuration.yaml`, `packages`, `!include`, `secrets.yaml`, `automations.yaml`, `home assistant yaml`, `split configuration`, `check configuration`, "home assistant config", "invalid config"
@@ -53,7 +54,7 @@ Details, rules and their sources are in the knowledge packs.
 4. **Off limits.** `.storage/`, `.cloud/`, `deps/`, database and log files. UI-managed files (`automations.yaml`, `scripts.yaml`, `scenes.yaml`) only on an explicit request for that edit, with the warning that the UI can overwrite it.
 5. **Smallest change that works.** Follow the repository's style, preserve comments and formatting, and list unrequested improvements as follow-ups.
 6. **Never call a change valid** until Home Assistant's own configuration check has passed on it. Say `static_review: done`, `ha_config_check: not_run` otherwise.
-7. **Never operate the running system.** The user reloads or restarts. Never use `Call action` or `Reload config entry`, even if an MCP connection exposes them.
+7. **This skill changes files only; it does not operate the running system.** For a deployment after a passing configuration check, the user performs the scoped reload or restart. Never use an action or config-entry reload tool from this configuration workflow, even if an MCP connection exposes one. For a separate, bounded debugging action request, hand off to `home-assistant-diagnostics`, which has its own discovery, approval and safety gates.
 8. **Stay in the configuration root** the user named. Do not search the disk for it.
 9. **Minimise data.** Configuration holds coordinates, device IDs, hostnames and network layout, and file content reaches the model provider. Read only the files the task needs and quote the minimum.
 10. **Do not invent options.** Check integration options against the documentation for the user's Home Assistant version. Mark anything you could not verify as `unverified`.

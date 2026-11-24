@@ -7,8 +7,8 @@ Guided, approval-gated setup for the Home Assistant MCP connection used by [home
 Ask whether these are done; point to the [README](../../../README.md#configure-home-assistant) if not. Do not ask for credentials.
 
 - The **Model Context Protocol** integration is enabled (*Settings → System → AI*).
-- **Read-only** is on for the Main URL.
-- An administrator account exists for the Home Assistant tool set, ideally a dedicated one.
+- The operator has selected an access level appropriate to the task: read-only access for read-only diagnosis; optional, least-privilege action access only when bounded action debugging is needed and the installed server/version supports it.
+- A dedicated account is preferred. Check current Home Assistant and provider documentation for the permissions actually required; do not assume an account role guarantees read-only behavior or action support.
 
 ## 2. Ask for the URL
 
@@ -19,7 +19,7 @@ Ask: *"What address do you use to open Home Assistant from this machine?"* Accep
 | Check | Rule |
 |-------|------|
 | Shape | Absolute `http`/`https` URL. No user info, query or fragment. No token anywhere in the URL |
-| Path | Strip a trailing `/`; append `/api/mcp` when missing. Use this main URL, not a per-set URL, so Read-only applies |
+| Path | Strip a trailing `/`; append `/api/mcp` when missing. Use the main URL, not a per-set URL, following provider documentation for how access settings apply |
 | Scheme | Public hostnames: `https` only. `http` only for loopback, private-range (`10/8`, `172.16/12`, `192.168/16`), link-local, `.local` or single-label hosts |
 | Plain HTTP | Say that sign-in and Home Assistant data then cross the network unencrypted. Require an explicit yes, and recommend HTTPS when the path crosses untrusted networks |
 | Hostname | It must match the **Internal URL** or **External URL** in *Settings → System → Network*, or OAuth discovery fails |
@@ -32,7 +32,7 @@ Run `copilot mcp list` (and `copilot mcp get <name>` when something looks simila
 
 ## 5. Review
 
-Walk the user through the CHK-mcp-server items that apply (from `plugin-safety-gates`, when installed): who controls the endpoint (the operator), minimum access (read-only, dedicated admin), transport (HTTPS, or acknowledged LAN HTTP), no secrets in files, and how to disable it. Stop on any unresolved item.
+Walk the user through the CHK-mcp-server items that apply (from `plugin-safety-gates`, when installed): who controls the endpoint (the operator), minimum access (read-only unless action debugging is needed; then only the least privilege documented as supported), transport (HTTPS, or acknowledged LAN HTTP), no secrets in files, and how to disable it. Stop on any unresolved item. If the provider cannot bound its access or explain its action permissions, keep the connection read-only or do not use it for action debugging.
 
 ## 6. Register, with explicit approval
 
@@ -64,7 +64,7 @@ If sign-in fails, the client may not support Home Assistant's client-ID metadata
 
 ## 8. Verify
 
-If tools do not appear, reopen `/mcp` or start a new session. Then run a read-only smoke test: read Home Assistant system info and the current time, and inspect the tool call to confirm it used this connection. Check that no `Call action` or `Reload config entry` tool is listed; if one is, Read-only is off (see the README).
+If tools do not appear, reopen `/mcp` or start a new session. Run a read-only smoke test: read Home Assistant system info and the current time, and inspect the tool call to confirm it used this connection. Review the actual tool list and schemas. A search/catalog tool is not an invocation tool; do not assume action or script execution is supported, and do not infer safety from a tool being absent or from a server setting. For action debugging, confirm the provider's current documentation and the exact exposed invocation capability; the skill still requires explicit approval for each bounded plan.
 
 ## 9. Disable or remove
 

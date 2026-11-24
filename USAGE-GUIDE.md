@@ -12,21 +12,23 @@ Use a VS Code/Copilot version with [Agent Plugins 1.0 support](https://code.visu
 
 ## Method 1: Browse & Install via VS Code Agent Plugin Marketplace
 
-**1. Press `Ctrl+Shift+P` (Command Palette)**
+### 1. Press `Ctrl+Shift+P` (Command Palette)
 
-**2. Select “Chat: Open Customizations” → Plugins** and browse the marketplace.
+### 2. Select “Chat: Open Customizations” → Plugins and browse the marketplace
 
-**3. Browse plugins:**
+### 3. Browse plugins:
+
    - `plugin-core` — Core constraint mitigation (both modes)
    - `plugin-local` — Local LLM support (local mode only)
    - `plugin-safety-gates` — Safety checklists
    - `plugin-asset-builder` — Create/update assets
    - `plugin-github-integration` — GitHub workflow skill and hosted MCP tools
-   - `plugin-home-assistant` — Home Assistant diagnostics (you register your own MCP connection) and generic YAML configuration management with packages
+   - `plugin-home-assistant` — Home Assistant read-first diagnostics with approval-gated action debugging (you register your own MCP connection) and generic YAML configuration management with packages
 
-**4. Click "Install"** on any plugin to install it into your workspace
+### 4. Click "Install" on any plugin to install it into your workspace
 
-**5. Verify installation:**
+### 5. Verify installation:
+
    - Open a new Copilot Chat session
    - Ask "what agents do you have?" — installed agents should appear
 
@@ -52,20 +54,24 @@ In the intended session open **Chat: Open Customizations → MCP Servers**, revi
 
 ## Cloud Mode Installation
 
-**For cloud-based models (GPT, Claude Opus, GPT Solo, Luna, etc.):**
+This section is for cloud-based models (GPT, Claude Opus, GPT Solo, Luna, etc.).
 
 ### Required Plugins
+
 - `plugin-core` — Core constraint mitigation skills (auto-detected)
 
 ### Recommended Plugins
+
 - `plugin-github-integration` — GitHub workflows via MCP/CLI
 - `plugin-safety-gates` — CHK-010 safety checklist (auto-loads before auto-mode actions)
 - `plugin-asset-builder` — Create/update marketplace assets
 
 ### ⚠️ DO NOT INSTALL for Cloud Mode
+
 - `plugin-local` — Contains local-only subagents that are NOT needed in cloud mode
 
 ### Why This Works for Cloud
+
 - Skills **auto-detect** based on trigger conditions (no manual selection needed)
 - All skills are **environment-agnostic** (work identically in both modes)
 - Thin-layer agents (issue-triage) provide workflow guidance without containing core logic

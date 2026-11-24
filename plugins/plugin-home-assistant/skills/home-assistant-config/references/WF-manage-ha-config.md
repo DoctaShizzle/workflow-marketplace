@@ -1,6 +1,6 @@
 # WF: Manage Home Assistant Configuration
 
-Workflow for auditing and changing Home Assistant YAML safely. It works on any install type (Operating System, Container, Supervised, Core) and any way of reaching the files: a workspace folder, a git checkout, or a mounted share. It never touches the running system. The user reloads or restarts.
+Workflow for auditing and changing Home Assistant YAML safely. It works on any install type (Operating System, Container, Supervised, Core) and any way of reaching the files: a workspace folder, a git checkout, or a mounted share. This file-management workflow does not operate the running system; after deployment, the user performs the scoped reload or restart.
 
 Pick a mode first. **Audit** (steps 0 to 3) needs no approval. **Change** and **Migrate** (a change that moves configuration, for example into packages) run every step.
 
@@ -78,9 +78,9 @@ Run a command only after the user approves it and only where it is clearly safe.
 
 ## 10. Deploy
 
-Tell the user what to do, using the guidance in KP-ha-yaml-structure section 8: reload which domain, or restart. The skill never restarts or reloads, and never uses `Call action` or `Reload config entry` even if the MCP server exposes them.
+Tell the user what to do, using the guidance in KP-ha-yaml-structure section 8: reload which domain, or restart. The user performs this deployment step. This workflow never performs a reload/restart or uses an action/config-entry reload tool. A separate live debugging request belongs to `home-assistant-diagnostics`, whose approval and safety rules apply.
 
-If the diagnostics connection exists, offer a read-only follow-up after the user deploys: look for new errors and warnings in the system log, and confirm the new entities exist and are not `unavailable`.
+If the diagnostics connection exists, offer a read-first follow-up after the user deploys: look for new errors and warnings in the system log, and confirm the new entities exist and are not `unavailable`. Any action or script test is a separate request and requires the diagnostics skill's explicit bounded-plan approval.
 
 ## 11. Report
 
