@@ -35,6 +35,8 @@ This marketplace provides a **three-layer architecture** to mitigate these issue
 | `plugin-github-integration` | ✅ Ready | GitHub workflows with [bundled remote MCP tools](plugins/plugin-github-integration/README.md#github-mcp-server) | Both, subject to host support |
 | `plugin-home-assistant` | ✅ Ready | [Home Assistant](plugins/plugin-home-assistant/README.md) diagnostics, YAML configuration and automation scripting | Both, subject to host support |
 | `plugin-shelly` | ✅ Ready | [Shelly Pro device scripting](plugins/plugin-shelly/README.md); no Home Assistant dependency | Both |
+| `plugin-dotnet` | ✅ Ready | [.NET conventions](plugins/plugin-dotnet/README.md) for C# design, object mapping, runtime behavior and testing | Both |
+| `plugin-code-review` | ✅ Ready | [Code review](plugins/plugin-code-review/README.md) for diffs, PRs and scoped code across stacks | Both |
 
 ## Setup Guide
 For device-side JavaScript, install [Shelly scripting](plugins/plugin-shelly/README.md) independently of Home Assistant. For Home Assistant YAML scripts and automations, use the [HA scripting guide](plugins/plugin-home-assistant/skills/home-assistant-config/references/KP-ha-scripting.md).

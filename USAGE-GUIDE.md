@@ -23,6 +23,8 @@ Use a VS Code/Copilot version with [plugin support](https://code.visualstudio.co
    - `plugin-safety-gates` — Safety checklists
    - `plugin-asset-builder` — Create/update assets
    - `plugin-shelly` — Standalone Shelly Pro JavaScript authoring and review
+   - `plugin-dotnet` — [.NET conventions](plugins/plugin-dotnet/README.md) for .NET 8+ and C# 12+, including [manual, hybrid and Mapperly mapping](plugins/plugin-dotnet/skills/dotnet-mapping/SKILL.md)
+   - `plugin-code-review` — [Code reviewer](plugins/plugin-code-review/README.md) for any stack; add `plugin-dotnet` for eligible C# changes
    - `plugin-github-integration` — GitHub workflow skill and hosted MCP tools
    - `plugin-home-assistant` — Home Assistant read-first diagnostics with approval-gated action debugging (you register your own MCP connection) and generic YAML configuration management with packages
 

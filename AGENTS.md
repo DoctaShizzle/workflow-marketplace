@@ -49,6 +49,16 @@ Use the Copilot manifest format. Declare shipped `skills/`, `agents/` and `.mcp.
 
 - **Skills:** shelly-pro-scripting (offline authoring; optional read-only inspection with an operator-managed ShellyLanMan bridge)
 
+### plugin-dotnet
+
+- **Skills:** dotnet-conventions (C# design, runtime and testing guidance for .NET 8+ and C# 12+)
+- **Skill:** dotnet-mapping (manual, hybrid and Mapperly projections)
+
+### plugin-code-review
+
+- **Skill:** code-review (stack-neutral review, with optional dotnet-conventions for eligible changes)
+- **Thin-Layer Agent:** code-reviewer (direct review; does not post PR comments)
+
 ## AssetBuilder
 
 When you need to create or update marketplace assets, invoke **asset-builder**:
@@ -70,5 +80,7 @@ The asset-builder enforces the canonical schema defined in [ASSETS-SPECIFICATION
 | `plugin-github-integration` | 2.0.0 | GitHub workflows and MCP tools | ✅ Ready |
 | `plugin-home-assistant` | 1.0.2 | Home Assistant diagnostics, YAML configuration and scripting guidance | ✅ Ready |
 | `plugin-shelly` | 0.1.1 | Standalone Shelly Pro scripting and optional read-only inspection | ✅ Ready |
+| `plugin-dotnet` | 0.2.0 | Standalone .NET engineering and mapping conventions | ✅ Ready |
+| `plugin-code-review` | 0.1.0 | Stack-neutral code reviews with optional .NET guidance | ✅ Ready |
 
 > Planned plugins are tracked separately.

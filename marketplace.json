@@ -49,6 +49,18 @@
       "version": "0.1.1",
       "source": "./plugins/plugin-shelly",
       "readme": "README.md"
+    },
+    {
+      "name": "plugin-dotnet",
+      "version": "0.2.0",
+      "source": "./plugins/plugin-dotnet",
+      "readme": "README.md"
+    },
+    {
+      "name": "plugin-code-review",
+      "version": "0.1.0",
+      "source": "./plugins/plugin-code-review",
+      "readme": "README.md"
     }
   ]
 }

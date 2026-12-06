@@ -1,0 +1,9 @@
+{
+  "name": "plugin-code-review",
+  "version": "0.1.0",
+  "description": "Review code and diffs against expected behavior, repository conventions and test evidence.",
+  "repository": "https://github.com/DoctaShizzle/workflow-marketplace",
+  "author": { "name": "DoctaShizzle" },
+  "skills": "skills/",
+  "agents": "agents/"
+}

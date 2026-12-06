@@ -1,0 +1,8 @@
+{
+  "name": "plugin-dotnet",
+  "version": "0.2.0",
+  "description": "C# design, mapping, runtime and testing conventions for modern .NET applications and libraries.",
+  "repository": "https://github.com/DoctaShizzle/workflow-marketplace",
+  "author": { "name": "DoctaShizzle" },
+  "skills": "skills/"
+}
