@@ -53,6 +53,7 @@ Use the Copilot manifest format. Declare shipped `skills/`, `agents/` and `.mcp.
 
 - **Skills:** dotnet-conventions (C# design, runtime and testing guidance for .NET 8+ and C# 12+)
 - **Skill:** dotnet-mapping (manual, hybrid and Mapperly projections)
+- **Skill:** dotnet-api (standalone ASP.NET Core 10+ Minimal APIs, DDD boundaries and OpenAPI 3.1)
 
 ### plugin-code-review
 
@@ -80,7 +81,7 @@ The asset-builder enforces the canonical schema defined in [ASSETS-SPECIFICATION
 | `plugin-github-integration` | 2.0.0 | GitHub workflows and MCP tools | ✅ Ready |
 | `plugin-home-assistant` | 1.0.2 | Home Assistant diagnostics, YAML configuration and scripting guidance | ✅ Ready |
 | `plugin-shelly` | 0.1.1 | Standalone Shelly Pro scripting and optional read-only inspection | ✅ Ready |
-| `plugin-dotnet` | 0.2.0 | Standalone .NET engineering and mapping conventions | ✅ Ready |
+| `plugin-dotnet` | 0.3.0 | Standalone .NET engineering, mapping and API authoring | ✅ Ready |
 | `plugin-code-review` | 0.1.0 | Stack-neutral code reviews with optional .NET guidance | ✅ Ready |
 
 > Planned plugins are tracked separately.

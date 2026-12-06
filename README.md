@@ -35,7 +35,7 @@ This marketplace provides a **three-layer architecture** to mitigate these issue
 | `plugin-github-integration` | ✅ Ready | GitHub workflows with [bundled remote MCP tools](plugins/plugin-github-integration/README.md#github-mcp-server) | Both, subject to host support |
 | `plugin-home-assistant` | ✅ Ready | [Home Assistant](plugins/plugin-home-assistant/README.md) diagnostics, YAML configuration and automation scripting | Both, subject to host support |
 | `plugin-shelly` | ✅ Ready | [Shelly Pro device scripting](plugins/plugin-shelly/README.md); no Home Assistant dependency | Both |
-| `plugin-dotnet` | ✅ Ready | [.NET conventions](plugins/plugin-dotnet/README.md) for C# design, object mapping, runtime behavior and testing | Both |
+| `plugin-dotnet` | ✅ Ready | [.NET conventions](plugins/plugin-dotnet/README.md) for standalone Minimal APIs, OpenAPI 3.1, object mapping, runtime behavior and testing | Both |
 | `plugin-code-review` | ✅ Ready | [Code review](plugins/plugin-code-review/README.md) for diffs, PRs and scoped code across stacks | Both |
 
 ## Setup Guide
