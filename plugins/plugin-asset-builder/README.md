@@ -2,9 +2,8 @@
 
 **ID:** `plugin-asset-builder`  
 **Category:** Marketplace operations and asset generation  
-**Version:** 1.0.0
+**Version:** 2.0.1
 **Dependencies:** None (standalone — but used by all other plugins)  
-**Install Order:** 3 (install after core plugin; provides the meta-tool for growing the marketplace)  
 **Status:** Ready ✅
 
 ## Purpose
@@ -28,28 +27,26 @@ Install this if you:
 
 | Asset | Type | Install To | How Used |
 |-------|------|-----------|----------|
-| asset-builder | Copilot agent | `com.github.copilot/agents/` | **Direct** — invoked to create/update marketplace assets. Not auto-detected. |
+| asset-builder | Copilot agent | `agents/` | **Direct** — invoked to create/update marketplace assets. Not auto-detected. |
 
 ## Usage Examples
 
 Invoke asset-builder directly in Copilot Chat:
 
 ```
-> create a new agent spec for code review
-> add a skill that detects when the user asks about performance
-> add an MCP server for this skill; review the endpoint and permissions before enabling it
-> extend the marketplace conventions with a new artifact type called "workflow"
-> Use asset-builder to create/update a marketplace asset
-> Invoke the asset-builder for this PLUGIN spec
-> Create an agent spec using asset-builder
+> Advise only: I want release notes from a list of changes. Do I need an agent?
+> Build a release helper. It should draft notes from my change list, never publish them.
+> Add a rollback-command example to the token-reduction skill.
 ```
 
-asset-builder will guide you through its workflow and enforce the **canonical schema**:
-- Agents: frontmatter contains only VS Code-native fields (name, description, usage, status, created, plus optional fields)
+The first prompt gets a recommendation without edits. For the second, the [builder](agents/asset-builder.agent.md) compares an ordinary prompt and existing assets before proposing anything new. The third is a bounded edit and skips brainstorming. Renames, dependency or permission changes, new conventions and cross-plugin changes require agreement on the affected scope. No separate plan, reviewer or grading agent is needed.
+
+Packaging rules:
+- Agents: frontmatter declares name, description and optional Copilot controls such as `user-invocable`; usage, status and creation date belong in body metadata
 - Skills: frontmatter contains only name + description; all metadata goes in body
 - Visibility rule: `usage: orchestrated` ⇒ MUST also set `user-invocable: false`
 - Skill-pinning rule: every orchestrated agent MUST list `skills: [...]` in Dependencies
-- MCP: validate the root `mcp.json` and resolve server dependencies; never embed credentials or run a server as part of scaffolding
+- MCP: validate the root `.mcp.json` and resolve server dependencies; never embed credentials or run a server as part of scaffolding
 
 ## Asset Creation Standards
 

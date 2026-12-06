@@ -141,7 +141,7 @@ CLOSED
 
 **Validation:** All chunks executed, all verifications pass
 
-**Manual Mode Equivalent:** User implements changes manually using existing agents (chunk-processor, etc.)
+**Manual Mode Equivalent:** Use the core coding and TDD skills to implement and check the change. Chunking produces a plan, not code.
 
 ---
 

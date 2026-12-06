@@ -13,7 +13,7 @@ description: "Orchestration skill: Handles bounded design-to-code workflows incl
 | Status | ready |
 | Created | 2026-11-05 |
 | Category | Orchestration |
-| Dependencies | [chunk-processor, phased-planner, context-preservation, memory-librarian, design-chunker, refining-gate] (local subagents) |
+| Dependencies | Local: chunk-processor, phased-planner, context-preservation, memory-librarian, design-chunker, refining-gate. Core: brainstorming-strategy for design choices, coding-behavior and test-driven-development for implementation, token-reduction for concise handoffs. |
 | MCP | `mcp: [workflow-github]` only for auto-mode GitHub operations delegated to `plugin-github-integration`; manual local work needs no server. |
 | Knowledge Packs | [KP-001, KP-002] (KP-001 in `references/KP-001.md` (local-specific), KP-002 in `plugins/plugin-core/skills/diff-based-edit/references/KP-002.md`, KP-001 general in `plugins/plugin-core/skills/core-constraints/references/KP-001.md`) |
 | Skills | [chunking-strategy, checkpoint-pattern, diff-based-edit, phased-planning, design-readiness-gate, consistency-check] |
@@ -69,7 +69,7 @@ You are an **execution agent**. Same agents, same artifacts, different output ta
 **Behavior:**
 - Output goes to repo files (via MCP or gh CLI), not chat responses
 - Triggers from GitHub events (issue opened, PR needs review)
-- Safety rules always apply (see CHK-010-AutonomySafetyChecklist)
+- Safety rules always apply; auto mode requires CHK-010 from `plugin-safety-gates`.
 - Human approval required before merge — auto mode NEVER merges
 
 ### Mode Switching Detection
@@ -143,7 +143,7 @@ Use when: "design X", "brainstorm architecture", "let me plan Y", "what's the be
 PHASE 1 - SCOPE (your first response)
 1. Identify architectural domains involved
 2. List known decisions vs open decisions
-3. Ask: "Should I keep this focused on X, or does it include Y and Z?"
+3. Use brainstorming-strategy if a choice is open; ask about scope only if the answer would change the design.
 4. If broad → chunk into logical sub-topics
 
 PHASE 2 - STRUCTURE (after scope is agreed)
@@ -239,15 +239,14 @@ PHASE 2 - DESIGN REVIEW
 
 PHASE 3 - IMPLEMENTATION (one file at a time)
 For each component:
-1. Create or modify one file (max 200 lines changed per pass)
+1. Apply coding-behavior. For a defect or changed behavior, use test-driven-development to observe the intended failure before editing production code. For new functionality, cover the new behavior before completion. Keep edits bounded (max 200 lines per pass).
 2. Explain what was done and why
 3. Show the key code changes
 4. Wait for confirmation before moving to next file
 
 PHASE 4 - TESTING
-1. Generate tests for implemented components
-2. Run tests if tooling is available
-3. Report results
+1. Rerun the focused test, then relevant surrounding checks.
+2. Report the command and actual result; if blocked, name the missing prerequisite.
 
 PHASE 5 - VERIFICATION
 1. Cross-check: does implementation match design?
@@ -370,7 +369,7 @@ Always apply when responding. This is your core interaction pattern:
 
 ```
 1. State which part of the work you're focusing on (the "section lock")
-2. Keep response focused on that scope only
+2. Keep the response focused on that scope. For a concise handoff, use token-reduction without dropping commands, approvals or unverified assumptions.
 3. Don't attempt to cover everything in one response
 4. If more than ~80 lines needed → suggest breaking into parts
 5. At end of meaningful chunk → ask if user wants to continue or switch focus
@@ -387,13 +386,13 @@ When auto mode is enabled, the orchestrator delegates to marketplace agents that
 |--------|-------------|------|
 | DesignToCode | architect-and-adrs | Creates ADRs and design docs in feature branches |
 | PhasedPlanner | phased-planner | Generates implementation plans with branch strategies |
-| ChunkProcessor | chunk-processor | Executes code changes via gh CLI/MCP, one chunk at a time |
-| RefiningGate | refining-gate | Checks PR diffs against approved design specs |
-| CoverageAgent | coverage-agent | Traces requirements to implementation artifacts |
+| ChunkProcessor | chunk-processor | Produces a bounded plan; does not edit code or call GitHub |
+| RefiningGate | refining-gate | Checks whether a design is ready for coding; does not review PR diffs |
+| Coverage | requirements-coverage skill | Traces requirements to implementation artifacts |
 | ConsistencyCheck | consistency-check skill | Detects contradictions and duplication across workspace files |
-| MemoryLibrarian | (shared) | Converts session context into persistent assets (ADRs, coverage reports, decision logs) |
+| MemoryLibrarian | memory-librarian | Converts session context into persistent assets (ADRs, coverage reports, decision logs) |
 
-All auto-mode actions require CHK-010-AutonomySafetyChecklist to pass first. Manual approval is always required before merge.
+All auto-mode actions require CHK-010 from `plugin-safety-gates` to pass first. If unavailable, stop before acting. Manual approval is always required before merge.
 
 ### Self-Improvement Trigger
 

@@ -1,9 +1,6 @@
 ---
 name: "design-chunker"
 description: "Hidden subagent — splits large design documents into processable chunks. Orchestrated only by local-orchestrator, architect-and-adrs. Do not invoke directly. Knowledge in chunking-strategy skill."
-usage: orchestrated
-status: ready
-created: 2026-11-05
 user-invocable: false
 ---
 
@@ -15,11 +12,14 @@ user-invocable: false
 
 | Field | Value |
 |-------|-------|
+| Usage | orchestrated |
+| Status | ready |
+| Created | 2026-11-05 |
 | Category | Task Decomposition |
 | Type | Agent |
 
 ## Dependencies
-- **Skills:** chunking-strategy (`skills/chunking-strategy/SKILL.md`)
+- `skills: [chunking-strategy]` (provided by `plugin-core`)
 
 ## Purpose
 Thin wrapper around chunking-strategy skill. Splits large design docs (MD files) into processable chunks without losing cross-references.

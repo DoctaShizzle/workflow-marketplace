@@ -26,8 +26,9 @@ Central repository for reusable templates that ensure consistent output structur
 
 | Template | Used By | Purpose |
 |----------|---------|---------|
-| TPL-adr.md | architect-and-adrs, WF-adr-lifecycle | Architecture Decision Record template |
-| TPL-issue-triage-form.md | issue-triage, WF-issue-lifecycle | Issue triage form template |
+| [TPL-adr](references/TPL-adr.md) | architect-and-adrs, WF-adr-lifecycle | Architecture Decision Record template |
+| [TPL-design-doc](references/TPL-design-doc.md) | architect-and-adrs, design-documentation | Current design and links to decisions |
+| [TPL-issue-triage-form](references/TPL-issue-triage-form.md) | issue-triage, WF-issue-lifecycle | Issue triage form template |
 
 ## Trigger Conditions
 

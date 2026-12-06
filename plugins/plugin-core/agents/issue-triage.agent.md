@@ -1,9 +1,6 @@
 ---
 name: "issue-triage"
 description: "Thin-layer agent that classifies issues, estimates complexity, identifies dependencies, and recommends workflows. Can be invoked directly or orchestrated by auto-mode workflows. Entry point for any GitHub-connected marketplace activation."
-usage: hybrid
-status: ready
-created: 2026-11-05
 ---
 
 # Agent: IssueTriage
@@ -12,6 +9,8 @@ created: 2026-11-05
 
 | Field | Value |
 |-------|-------|
+| Usage | hybrid |
+| Created | 2026-11-05 |
 | Category | Triaging |
 | Type | Agent |
 |-------|-------|
@@ -52,9 +51,9 @@ Reads issue data from GitHub via GH integration layer (MCP primary + `gh CLI` fa
 
 **Never writes directly to main.** Auto mode output feeds downstream agents:
 
-- Complexity → `chunk-processor` (if >5 files or >500 lines)
+- Complexity → `chunking-strategy` (if >5 files or >500 lines)
 - Workflow recommendation → `phased-planner` for execution planning
-- Risk assessment → loads `CHK-010-AutonomySafetyChecklist` before any auto-mode execution
+- Risk assessment → requires `agent-safety-gate` and its CHK-010 checklist before auto-mode execution; stop if unavailable
 
 **Prerequisite:** CHK-010 safety check MUST load and pass before any auto-mode execution begins.
 
@@ -66,7 +65,7 @@ Use **KP-001 constraints** to ground estimates — never guess:
 |---------------|--------------|------------|
 | 1–2 files | <200 lines | low |
 | 3–5 files | <500 lines | medium |
-| >5 files or >500 lines | any | high (requires chunking via chunk-processor) |
+| >5 files or >500 lines | any | high (requires chunking via chunking-strategy) |
 
 ## Workflow Classification Decision Matrix
 
@@ -110,7 +109,7 @@ This agent automatically activates when you detect ANY of these in the user's re
 | Source | Depends On This Output | How |
 |--------|----------------------|-----|
 | `phased-planner` | Complexity estimate + recommended workflow | Drives phase decomposition scope |
-| `chunk-processor` | Complexity = high/xhigh | Triggers automatic chunking |
+| `chunking-strategy` | Complexity = high/xhigh | Split scope using the core skill; no local agent required |
 | Auto-mode orchestrator | Recommended workflow + branch strategy | Creates feature branch, triggers next agent in chain |
 
 ## Acceptance Criteria (for execution)

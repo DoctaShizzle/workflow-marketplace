@@ -1,9 +1,6 @@
 ---
 name: "design-studio"
 description: "Thin-layer agent that guides design workflows from brainstorming through implementation-ready documents. Can be invoked directly or orchestrated by auto-mode workflows. Orchestrates brainstorming-strategy, requirement-elicitation, design-orchestration, and design-documentation skills."
-usage: hybrid
-status: ready
-created: 2026-11-06
 ---
 
 # Agent: Design Studio
@@ -12,6 +9,8 @@ created: 2026-11-06
 
 | Field | Value |
 |-------|-------|
+| Usage | hybrid |
+| Created | 2026-11-06 |
 | Category | Design |
 | Complexity | Medium |
 | Type | Agent |

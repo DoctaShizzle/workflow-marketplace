@@ -1,9 +1,6 @@
 ---
 name: "phased-planner"
 description: "Hidden subagent — decomposes tasks into phased execution plans. Orchestrated only by local-orchestrator. Do not invoke directly. Knowledge in phased-planning skill."
-usage: orchestrated
-status: ready
-created: 2026-11-05
 user-invocable: false
 ---
 
@@ -15,6 +12,8 @@ user-invocable: false
 
 | Field | Value |
 |-------|-------|
+| Usage | orchestrated |
+| Created | 2026-11-05 |
 | Category | Planning |
 | Complexity | Medium |
 | Type | Agent |
@@ -22,7 +21,7 @@ user-invocable: false
 | VRAM Budget | ~2 GB context for plan analysis |
 
 ## Dependencies
-- **Skills:** phased-planning (`skills/phased-planning/SKILL.md`)
+- `skills: [phased-planning]` (provided by `plugin-core`)
 
 ## Purpose
 Thin wrapper around the phased-planning skill. Performs phased execution planning by applying the skill's knowledge to input from chunk-processor.

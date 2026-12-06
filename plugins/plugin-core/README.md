@@ -1,7 +1,7 @@
 # Plugin: Core
 
 **ID:** `plugin-core`  
-**Version:** 1.0.0
+**Version:** 2.0.0
 **Status:** Ready ✅
 
 ## Purpose
@@ -26,13 +26,17 @@ Install this plugin for:
 - consistency-check
 - design-orchestration
 - design-documentation
-- brainstorming-strategy
+- [brainstorming-strategy](skills/brainstorming-strategy/SKILL.md) — clarify a decision, compare options and choose a next experiment
+- [token-reduction](skills/token-reduction/SKILL.md) — shorten an answer without losing exact commands or caveats
+- [coding-behavior](skills/coding-behavior/SKILL.md) — trace, implement and verify a scoped change
+- [test-driven-development](skills/test-driven-development/SKILL.md) — turn a behavior mismatch into a regression test
+- design-readiness-gate
 - requirement-elicitation
 - diff-based-edit
 - markdown-quality-gate
 - phased-planning
 - requirements-coverage
-- templates *(NEW template: TPL-structured-design-log.md)*
+- templates
 
 ### Thin-Layer Agents (Workflow Guides — Visible in VS Code Dropdown)
 

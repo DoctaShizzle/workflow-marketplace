@@ -10,12 +10,12 @@ This workspace is an **agent plugin marketplace** implementing a **three-layer a
 
 ## Plugin Structure
 
-Packages target Agent Plugins 1.0. Keep skills in `skills/`, MCP tool providers in root `mcp.json`, and Copilot agents in `com.github.copilot/agents/`. Skills own provider selection; agent body Dependencies document the required tools without granting permissions.
+Use the Copilot manifest format. Declare shipped `skills/`, `agents/` and `.mcp.json` components in `plugin.json`. Keep both marketplace catalogues identical. Skills own provider selection; agent body Dependencies document required tools without granting permissions.
 
 ### plugin-core (Both Modes)
 
-- **Skills:** bounded-context, checkpoint-pattern, chunking-strategy, consistency-check, core-constraints, design-readiness-gate, diff-based-edit, markdown-quality-gate, phased-planning, requirements-coverage, templates
-- **Thin-Layer Agents:** issue-triage
+- **Skills:** bounded-context, brainstorming-strategy, checkpoint-pattern, chunking-strategy, coding-behavior, consistency-check, core-constraints, design-documentation, design-orchestration, design-readiness-gate, diff-based-edit, markdown-quality-gate, phased-planning, requirement-elicitation, requirements-coverage, templates, test-driven-development, token-reduction
+- **Thin-Layer Agents:** design-studio, issue-triage
 
 ### plugin-local (Local Mode Only)
 
@@ -45,6 +45,10 @@ Packages target Agent Plugins 1.0. Keep skills in `skills/`, MCP tool providers 
 - **Skills:** home-assistant-diagnostics (read-first, approval-gated action debugging over MCP), home-assistant-config (generic YAML audit and management, packages first, file changes only after exact approval)
 - **MCP:** none packaged; the endpoint is per-install, so the operator registers their own Home Assistant connection for diagnostics (guided by the skill, see the plugin README). The config skill needs no MCP
 
+### plugin-shelly
+
+- **Skills:** shelly-pro-scripting (offline authoring and review of on-device scripts; standalone)
+
 ## AssetBuilder
 
 When you need to create or update marketplace assets, invoke **asset-builder**:
@@ -59,11 +63,12 @@ The asset-builder enforces the canonical schema defined in [ASSETS-SPECIFICATION
 
 | Plugin | Version | Description | Status |
 |--------|---------|-------------|--------|
-| `plugin-core` | 1.0.0 | Core constraint mitigation (both modes) | ✅ Ready |
-| `plugin-local` | 1.0.0 | Local LLM support (local mode only) | ✅ Ready |
-| `plugin-safety-gates` | 1.0.0 | Autonomy and MCP review checklists | ✅ Ready |
-| `plugin-asset-builder` | 1.0.0 | Create/update marketplace assets | ✅ Ready |
-| `plugin-github-integration` | 1.0.0 | GitHub workflows and MCP tools | ✅ Ready |
-| `plugin-home-assistant` | 0.2.1 | Home Assistant diagnostics with approval-gated action debugging and YAML config management | ✅ Ready |
+| `plugin-core` | 2.0.0 | Core constraint mitigation (both modes) | ✅ Ready |
+| `plugin-local` | 2.0.0 | Local LLM support (local mode only) | ✅ Ready |
+| `plugin-safety-gates` | 2.0.0 | Autonomy and MCP review checklists | ✅ Ready |
+| `plugin-asset-builder` | 2.0.1 | Advise on, create or update marketplace assets | ✅ Ready |
+| `plugin-github-integration` | 2.0.0 | GitHub workflows and MCP tools | ✅ Ready |
+| `plugin-home-assistant` | 1.0.2 | Home Assistant diagnostics, YAML configuration and scripting guidance | ✅ Ready |
+| `plugin-shelly` | 0.1.0 | Standalone on-device scripting for Shelly Pro | ✅ Ready |
 
 > Planned plugins are tracked separately.

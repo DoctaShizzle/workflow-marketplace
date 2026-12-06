@@ -1,9 +1,6 @@
 ---
 name: "architect-and-adrs"
-description: "Thin-layer agent that creates solution designs, ADRs, and technical specifications from triaged requirements. Can be invoked directly or orchestrated by issue-triage. All core knowledge is in design-chunker skill."
-usage: hybrid
-status: ready
-created: 2026-11-05
+description: "Create solution designs and ADRs from triaged requirements, directly or following issue-triage. Use the design-chunker agent for large designs."
 user-invocable: true
 ---
 
@@ -13,6 +10,8 @@ user-invocable: true
 
 | Field | Value |
 |-------|-------|
+| Usage | hybrid |
+| Created | 2026-11-05 |
 | Category | Architecture |
 | Complexity | High |
 | Status | Ready |
@@ -22,11 +21,11 @@ user-invocable: true
 - **Agents:** design-chunker, issue-triage
 - **Skills:** local-orchestrator
 - **Knowledge Packs:** KP-001 (located in `skills/local-orchestrator/references/KP-001.md`)
-- **Templates:** TPL-adr.md (located in `plugins/plugin-core/skills/templates/references/TPL-adr.md`)
+- **Templates:** Use `TPL-design-doc.md` and `TPL-adr.md` from the `templates` skill in `plugin-core`.
 
 ## Purpose
 
-Create solution designs, ADRs (Architecture Decision Records), and technical specifications from triaged requirements. Extends **design-chunker** (design chunking strategy) + **TPL-001** (design doc structure) with GitHub output capability and standardized ADR generation.
+Create solution designs, ADRs (Architecture Decision Records), and technical specifications from triaged requirements. Extends **design-chunker** (design chunking strategy) + **TPL-design-doc** (design doc structure) with GitHub output capability and standardized ADR generation.
 
 Supports dual-mode operation:
 - **Manual:** Works through DesignToCode phases with user, outputs design docs and ADRs as MD files in workspace, user controls pacing
@@ -61,7 +60,7 @@ issue_data:
 
 1. **Receive** triage form (or raw issue description) from user
 2. **Scope** — Use design-chunker to analyze the problem scope; identify affected components, boundaries, decisions needed
-3. **Structure** — Create design doc outline following TPL-001 structure:
+3. **Structure** — Create design doc outline following TPL-design-doc structure:
    - Problem statement
    - Proposed solution(s)
    - Component architecture
@@ -86,7 +85,7 @@ issue_data:
    - Branch name from issue-triage's `branch_strategy` + classification
    - Example: `feature/add-authentication`, `refactor/database-layer`
 4. **Generate solution design** in feature branch:
-   - Design doc in `docs/designs/` following TPL-001 structure
+   - Design doc in `docs/designs/` following TPL-design-doc structure
    - One ADR per distinct architectural decision (via TPL-adr)
    - If >5 architectural decisions, defer to phased approach
 5. **Create PR** with design artifacts:
@@ -109,7 +108,7 @@ context: object               # Any workspace context the user provides
 
 ```yaml
 # Manual Mode — Files in workspace
-design_doc: {workspace_path}/docs/designs/DESIGN-{issue-id}.md  # TPL-001 structure
+design_doc: {workspace_path}/docs/designs/DESIGN-{issue-id}.md  # TPL-design-doc structure
 adrs: [
   {workspace_path}/docs/ADRs/ADR-{N}.md,   # Filled TPL-adr template
   ...

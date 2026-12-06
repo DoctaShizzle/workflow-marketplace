@@ -1,9 +1,6 @@
 ---
 name: "refining-gate"
 description: "Hidden subagent — validates design documents reach a ready-to-code state before coding begins. Orchestrated only by phased-planner. Do not invoke directly. Knowledge in design-readiness-gate skill."
-usage: orchestrated
-status: ready
-created: 2026-11-05
 user-invocable: false
 ---
 
@@ -15,13 +12,14 @@ user-invocable: false
 
 | Field | Value |
 |-------|-------|
+| Usage | orchestrated |
 | Category | Safety |
 | Type | Agent |
 | Status | Ready |
 | Created | 2026-11-05 |
 
 ## Dependencies
-- **Skills:** design-readiness-gate (`skills/design-readiness-gate/SKILL.md`)
+- `skills: [design-readiness-gate]` (provided by `plugin-core`)
 
 ## Purpose
 Thin wrapper around design-readiness-gate skill. Ensures each MD file reaches a "ready to code" state before the user attempts to code from it.

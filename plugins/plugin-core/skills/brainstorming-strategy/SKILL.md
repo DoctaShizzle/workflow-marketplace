@@ -13,7 +13,7 @@ description: "Core logic skill: Structured creativity frameworks for ideation, o
 | Status | ready |
 | Created | 2026-11-06 |
 | Category | Orchestration |
-| Dependencies | [design-documentation, design-orchestration] |
+| Dependencies | None for standalone brainstorming. Design Studio may pass the result to design-documentation. |
 | KnowledgePacks | [] |
 
 ### Trigger Conditions
@@ -40,6 +40,17 @@ Provide structured creativity frameworks that help generate, evaluate, and selec
 - Any situation where "we need ideas" is stated
 
 ## Creativity Frameworks
+
+Before choosing a technique, agree on the decision to make and what would count
+as a useful outcome. Ask about the largest unknown first; defer questions that
+depend on its answer. If the user has already supplied a constraint, use it
+rather than asking again.
+
+Compare viable options against those constraints, including keeping the current
+approach. Distinguish observed facts from assumptions. End with the preferred
+option (or why the choice remains open), its main trade-off and the cheapest
+next step that could disprove an important assumption. A chat summary is enough
+unless the user asks for a design artifact.
 
 ### Framework 1: SCAMPER
 **Best for:** Improving existing solutions or generating variations
@@ -174,7 +185,7 @@ Possible Combinations:
 
 ## Output Format
 
-When brainstorming completes, output a structured **Idea Matrix**:
+For a quick decision, summarize the options, trade-off and next experiment in chat. For a Design Studio handoff, use the **Idea Matrix**:
 
 ```markdown
 ## Idea Matrix: [Topic]
@@ -205,13 +216,12 @@ See design-documentation skill for integrating into historical log.
 ```
 
 ## Integration Points
-- **design-documentation:** All brainstorming results should be captured in decision log
+- **design-documentation:** Capture the decision when producing a design artifact
 - **design-orchestration:** Brainstorming is typically Phase 1 of design workflow
 - **requirement-elicitation:** Brainstormed options may reveal new requirements
 
 ## Quality Metrics
-- [ ] At least 3 distinct frameworks applied
-- [ ] Minimum 5 options generated
+- [ ] Method and number of options suit the decision
 - [ ] Each option has pros/cons analysis
 - [ ] Options scored against evaluation criteria
-- [ ] Results integrated into decision log
+- [ ] Next experiment identified; decision log updated if requested

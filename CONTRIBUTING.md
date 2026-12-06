@@ -13,14 +13,14 @@ This file is a condensed reference — point your agent here instead of duplicat
 
 ## Plugin Structure
 
-Each plugin targets Agent Plugins 1.0. Skills and MCP servers are portable; agents use the Copilot namespace. Include only the component locations you need:
+Each plugin uses a Copilot manifest. Include only the components you ship:
 
 ```text
 plugins/plugin-{name}/
 ├── plugin.json          ← REQUIRED by VS Code for discovery
 ├── README.md            ← Human-readable description, installation instructions
-├── mcp.json             ← Optional portable MCP server definitions
-├── com.github.copilot/agents/  ← Copilot agent spec files (*.agent.md)
+├── .mcp.json             ← Optional portable MCP server definitions
+├── agents/  ← Copilot agent spec files (*.agent.md)
 │   └── <agent-name>.agent.md
 └── skills/              ← SKILL.md in kebab-case subfolders
     └── <skill-name>/
@@ -32,21 +32,25 @@ plugins/plugin-{name}/
             └── ...               ← other reference files
 ```
 
-`plugin.json` declares the 1.0.0 package schema and metadata, not paths. The marketplace catalog uses repository-relative sources (`./plugins/<name>`) without `pluginRoot`.
+`plugin.json` declares package metadata and explicit component paths. Marketplace sources are relative to the repository root (`./plugins/<name>`).
 
 ### Contributing an MCP server
 
 Identify the external capability and its consuming skill. Follow the [MCP format and dependency rules](plugins/plugin-asset-builder/ASSETS-SPECIFICATIONS.md#mcp-servers) and complete the [server review checklist](plugins/plugin-safety-gates/skills/agent-safety-gate/references/CHK-mcp-server.md). Document setup, client-managed auth, minimum permissions, duplicate handling and a read-only smoke test in the plugin README. Do not start a server to validate JSON.
 
-To repeat the schema check from the repository root (PowerShell 7.4+), fetch the two published schemas once and validate the files locally:
+From the repository root, check catalogue parity and declared exports without fetching schemas or starting servers (PowerShell):
 
 ```powershell
-foreach ($kind in 'plugin', 'mcp') {
-    $schema = (Invoke-WebRequest "https://agent-plugins.org/schemas/1.0.0/$kind.schema.json" -ErrorAction Stop).Content
-    Get-ChildItem ".\plugins\*\$kind.json" | ForEach-Object {
-        if (-not (Test-Json -Json (Get-Content $_.FullName -Raw) -Schema $schema)) {
-            throw "Invalid $($_.FullName)"
-        }
+if ((Get-FileHash marketplace.json).Hash -ne (Get-FileHash .github/plugin/marketplace.json).Hash) {
+    throw "Marketplace mirror is stale"
+}
+foreach ($entry in (Get-Content marketplace.json -Raw | ConvertFrom-Json).plugins) {
+    $manifest = Get-Content (Join-Path $entry.source plugin.json) -Raw -ErrorAction Stop | ConvertFrom-Json
+    if ($entry.name -ne $manifest.name -or $entry.version -ne $manifest.version) {
+        throw "Catalogue mismatch: $($entry.name)"
+    }
+    foreach ($path in @($manifest.agents, $manifest.skills, $manifest.mcpServers) | Where-Object { $_ }) {
+        if (-not (Test-Path -LiteralPath (Join-Path $entry.source $path))) { throw "Missing export: $path" }
     }
 }
 ```
@@ -60,14 +64,11 @@ Also resolve each catalog `source` from the repository root and compare the mani
 ---
 name: kebab-case-name          # Required: matches filename
 description: "..."             # Required
-usage: direct | hybrid | orchestrated  # Required
-status: draft | ready          # Required
-created: YYYY-MM-DD            # Required
 user-invocable: true | false  # Optional: false for hidden subagents
 ---
 ```
 
-**Body metadata (repo-internal):** Category, Type, Complexity, VRAM Budget, Dependencies, Skills, Knowledge Packs
+**Body metadata (repo-internal):** Usage (direct, hybrid or orchestrated), Status, Created, Category, Type, Complexity, VRAM Budget. List skill and provider requirements in Dependencies; these entries do not install other plugins or grant permissions.
 
 ### Skills — Frontmatter (minimal)
 ```yaml
@@ -102,7 +103,7 @@ description: "..."             # Required
 | File | When to update |
 |------|---------------|
 | `plugin.json` | Every asset change + version bump |
-| `marketplace.json` | New plugin or version change |
+| `marketplace.json` and `.github/plugin/marketplace.json` | New plugin or version change; keep byte-identical |
 | `.vscode/settings.json` | Local dev path changes |
 
 > ⚠️ **Version sync is mandatory.** Every plugin's `version` in its own `plugin.json` MUST match the version listed in `marketplace.json`. If they diverge, VS Code may fail to detect updates.
@@ -124,7 +125,7 @@ description: "..."             # Required
 5. **Validate against canonical schema** before committing
 6. Reload VS Code or use "Plugins → Check for Updates"
 
-> Agent `name` in frontmatter must be kebab-case and match `com.github.copilot/agents/<agent-name>.agent.md`.
+> Agent `name` in frontmatter must be kebab-case and match `agents/<agent-name>.agent.md`.
 
 ## Before Creating New Assets
 
@@ -135,7 +136,7 @@ Ask the **asset-builder** agent:
 ```
 
 The asset-builder will:
-1. Ask about category, usage type, triggers
+1. Use an example to clarify new or ambiguous work; recommend reuse or no build when enough. Skip the interview for a precise edit.
 2. Enforce canonical frontmatter schema
 3. Place non-standard fields in body metadata
 4. Validate visibility and skill-pinning rules

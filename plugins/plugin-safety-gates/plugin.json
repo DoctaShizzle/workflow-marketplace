@@ -1,7 +1,10 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "plugin-safety-gates",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "Safety checks for autonomous actions and for adding or changing plugin MCP servers.",
-  "repository": "https://github.com/DoctaShizzle/workflow-marketplace"
+  "repository": "https://github.com/DoctaShizzle/workflow-marketplace",
+  "author": {
+    "name": "DoctaShizzle"
+  },
+  "skills": "skills/"
 }

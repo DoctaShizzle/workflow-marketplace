@@ -13,7 +13,7 @@ description: "Core logic skill: Systematic requirement gathering, analysis, and 
 | Status | ready |
 | Created | 2026-11-06 |
 | Category | Constraints |
-| Dependencies | [design-documentation, design-orchestration, requirements-coverage, markdown-quality-gate] |
+| Dependencies | [design-documentation, requirements-coverage, markdown-quality-gate]. Design-orchestration is a caller, not a prerequisite. |
 | KnowledgePacks | [] |
 
 ### Trigger Conditions

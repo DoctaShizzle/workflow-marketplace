@@ -1,7 +1,7 @@
 # Plugin: Local
 
 **ID:** `plugin-local`  
-**Version:** 1.0.0
+**Version:** 2.0.0
 **Status:** Ready ✅
 
 ## Purpose
@@ -12,7 +12,7 @@ Local LLM support layer. Provides local-orchestrator skill and hidden subagents 
 
 Install this plugin **only for local LLM mode** (e.g., on your GeForce 3090). Do NOT install for cloud mode.
 
-**Prerequisite:** Install `plugin-core` first for the foundational skills.
+**Prerequisite:** Install `plugin-core` first. The local workflow reuses its brainstorming, coding, TDD and concise-handoff skills. For GitHub auto mode, also install `plugin-github-integration` and `plugin-safety-gates`; installing local alone does not supply either.
 
 ## Assets
 

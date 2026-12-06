@@ -1,7 +1,10 @@
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "plugin-asset-builder",
-  "version": "1.0.0",
+  "version": "2.0.1",
   "description": "Create and validate marketplace agents, skills, MCP server definitions, and skill references.",
-  "repository": "https://github.com/DoctaShizzle/workflow-marketplace"
+  "repository": "https://github.com/DoctaShizzle/workflow-marketplace",
+  "author": {
+    "name": "DoctaShizzle"
+  },
+  "agents": "agents/"
 }

@@ -83,7 +83,7 @@ Methods:
 
 ### MCP Implementation (Primary)
 
-- Prefer `workflow-github` from this plugin's root `mcp.json`, or the user's selected, equivalent trusted GitHub connection. Use only one connection per operation.
+- Prefer `workflow-github` from this plugin's root `.mcp.json`, or the user's selected, equivalent trusted GitHub connection. Use only one connection per operation.
 - Discover tool names and input schemas advertised by that connection and select the capability needed for the provider method. Do not infer tool names from a server ID, assume every method is available, or expand permissions automatically.
 - Use the client's auth flow; verify account and repository scope. On denied approval, auth, policy or tool restriction, stop and report it. Never switch credentials or providers to bypass restrictions.
 - When the client lacks transport support or the endpoint is unreachable **before execution**, offer `gh` if authorized for this task. Do not replay a write after an ambiguous result; check state first. Respect rate limits with either provider.

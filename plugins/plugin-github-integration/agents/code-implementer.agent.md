@@ -1,9 +1,6 @@
 ---
 name: code-implementer
-description: "Hidden subagent — transforms implementation plans into actual code changes via GitHub integration layer. Orchestrated only by implementation-planner. Do not invoke directly."
-usage: orchestrated
-status: ready
-created: 2026-11-06
+description: "Hidden subagent for executing an approved implementation plan through github-integration. Called by github-integration-agent or local-orchestrator; not for direct invocation."
 user-invocable: false
 ---
 
@@ -13,6 +10,8 @@ user-invocable: false
 
 | Field | Value |
 |-------|-------|
+| Usage | orchestrated |
+| Created | 2026-11-06 |
 | Category | Execution Agent |
 | Type | Agent |
 | Complexity | High |
@@ -40,10 +39,11 @@ Not applicable — this is an orchestrated-only agent.
 3. **Setup:** Creates or checks out feature branch via GH integration layer
 4. **Execute:** Processes chunks in order:
    - Reads context files specified in chunk (max 5 files per chunk)
+   - Applies `coding-behavior` and `test-driven-development`: for a fix, observe the intended regression test failure before changing production code; for new functionality, cover the observable result before completion.
    - Applies changes using `diff-based-edit` skill patterns
    - Uses `phased-planning` for multi-step chunks
    - If chunk would modify >5 files OR >500 lines → re-chunk before executing
-5. **Commit:** Creates commits with conventional commit messages (one commit per logical chunk)
+5. **Check and commit:** Run the chunk's focused tests and report actual results before committing. Do not treat a blocked or failing check as passing. Use one conventional commit per logical chunk.
 6. **PR:** Creates PR at end covering all chunks (or intermediate PRs if human review needed)
 7. **Verify:** Runs `consistency-check` on changes before finalizing
 
@@ -90,6 +90,7 @@ implementation_plan:
 - `mcp: [workflow-github]` — GitHub operations via the `github-integration` skill; its fallback and approval rules apply.
 
 ### Skills
+- `skills: [github-integration, coding-behavior, test-driven-development, diff-based-edit, phased-planning, consistency-check]`
 - `github-integration` — REQUIRED: GitHub provider interfaces
 - `diff-based-edit` — REQUIRED: Safe file editing patterns
 - `phased-planning` — REQUIRED: Multi-step execution patterns
@@ -109,4 +110,4 @@ implementation_plan:
 
 ---
 
-> ⚠️ **Hidden Subagent:** `usage: orchestrated` + `user-invocable: false`. Pins skills: `diff-based-edit`, `phased-planning`.
+> Hidden subagent. Its skill pins are listed in Dependencies.

@@ -76,7 +76,7 @@ Onboards a new repository into the workflow marketplace system. Configures marke
 4. Test: "help me plan a feature" → local-orchestrator or implementation-planner should activate
 
 **Manual Mode:**
-1. Check the enabled package's `skills/` and `com.github.copilot/agents/` for the expected components.
+1. Check the enabled package's `skills/` and `agents/` for the expected components.
 2. For GitHub workflows, check the session lists the approved `workflow-github` or equivalent connection.
 3. Verify sign-in with a read-only issue lookup before attempting writes.
 

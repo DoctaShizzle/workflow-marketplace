@@ -6,7 +6,7 @@ This guide covers installing marketplace plugins and understanding usage types.
 
 ## Prerequisites: Enabling the Agent Plugin Marketplace
 
-Use a VS Code/Copilot version with [Agent Plugins 1.0 support](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference). Add `"chat.plugins.marketplaces": ["DoctaShizzle/workflow-marketplace"]` to your VS Code settings, preserving any existing marketplaces. This checkout already includes the setting.
+Use a VS Code/Copilot version with [plugin support](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference). Add `"chat.plugins.marketplaces": ["DoctaShizzle/workflow-marketplace"]` to your VS Code settings, preserving any existing marketplaces. This checkout already includes the setting.
 
 ---
 
@@ -22,6 +22,7 @@ Use a VS Code/Copilot version with [Agent Plugins 1.0 support](https://code.visu
    - `plugin-local` — Local LLM support (local mode only)
    - `plugin-safety-gates` — Safety checklists
    - `plugin-asset-builder` — Create/update assets
+   - `plugin-shelly` — Standalone Shelly Pro JavaScript authoring and review
    - `plugin-github-integration` — GitHub workflow skill and hosted MCP tools
    - `plugin-home-assistant` — Home Assistant read-first diagnostics with approval-gated action debugging (you register your own MCP connection) and generic YAML configuration management with packages
 
@@ -42,9 +43,15 @@ copilot plugin marketplace browse workflow-marketplace
 copilot plugin install plugin-core@workflow-marketplace
 ```
 
+For on-device scripts, install `plugin-shelly@workflow-marketplace` on its own.
+For Home Assistant YAML scripts, install `plugin-home-assistant@workflow-marketplace`
+instead. Neither scripting workflow needs a live device connection.
+
 Add `plugin-local@workflow-marketplace` for local LLM workflows. For GitHub workflows install `plugin-safety-gates@workflow-marketplace` and, after reviewing its MCP definition, `plugin-github-integration@workflow-marketplace`. For Home Assistant install `plugin-home-assistant@workflow-marketplace`. Diagnostics needs you to register your own connection (see its [README](plugins/plugin-home-assistant/README.md#register-the-connection)); configuration review and management needs only access to your configuration folder ([details](plugins/plugin-home-assistant/README.md#configuration-management)). Manage plugins in the interface where you installed them.
 
-**Upgrading from 0.x:** refresh the catalog and update the installed plugins. For a development checkout, register the *whole plugin directory* with VS Code's `chat.pluginLocations` instead of copying files. If you previously copied agents or skills into a workspace, review those copies and retire only redundant ones; they can shadow installed assets. Do not copy bundled `mcp.json` into workspace or user MCP settings.
+**Upgrading an existing install:** refresh the catalog and update the installed plugins. Names and install commands are unchanged. For development, register the *whole plugin directory* with VS Code's `chat.pluginLocations`. Old workspace copies can shadow installed skills and agents. Do not copy the bundled `.mcp.json` into workspace or user MCP settings.
+
+With core installed, try "Compare two ways to store offline edits", "Shorten this handoff without losing the rollback command", or "Fix this regression test-first". See the [core skill inventory](plugins/plugin-core/README.md#assets).
 
 ### Verify the GitHub MCP connection
 

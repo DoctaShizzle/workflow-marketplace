@@ -16,7 +16,7 @@ This marketplace provides a **three-layer architecture** to mitigate these issue
 - **Thin agents** — Workflow guides (visible in VS Code dropdown)
 - **Hidden subagents** — Local-only procedures that pin skills for local LLM context
 
-**MCP servers supply tools beneath the skills.** Packages use [Agent Plugins 1.0](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.0.0.md): skills and server definitions are portable, while custom agents are discovered by Copilot clients.
+**MCP servers supply tools beneath the skills.** Each plugin uses a [Copilot manifest](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference#pluginjson) that declares the skills, agents and MCP configuration it ships.
 
 ## Quick Start
 
@@ -28,14 +28,16 @@ This marketplace provides a **three-layer architecture** to mitigate these issue
 
 | Plugin | Status | Purpose | Mode |
 |--------|--------|---------|------|
-| `plugin-core` | ✅ Ready | Core constraint mitigation skills + thin agents | Both |
+| `plugin-core` | ✅ Ready | [Design, brainstorming, concise responses, coding and TDD](plugins/plugin-core/README.md) | Both |
 | `plugin-local` | ✅ Ready | Local orchestrator + hidden subagents for local LLMs | Local only |
 | `plugin-safety-gates` | ✅ Ready | Safety checklists (CHK-010) | Both |
 | `plugin-asset-builder` | ✅ Ready | Create/update marketplace assets | Both |
 | `plugin-github-integration` | ✅ Ready | GitHub workflows with [bundled remote MCP tools](plugins/plugin-github-integration/README.md#github-mcp-server) | Both, subject to host support |
-| `plugin-home-assistant` | ✅ Ready | [Home Assistant](plugins/plugin-home-assistant/README.md) read-first diagnostics with approval-gated action debugging (your own MCP connection) and generic YAML configuration management with packages | Both, subject to host support |
+| `plugin-home-assistant` | ✅ Ready | [Home Assistant](plugins/plugin-home-assistant/README.md) diagnostics, YAML configuration and automation scripting | Both, subject to host support |
+| `plugin-shelly` | ✅ Ready | [Shelly Pro device scripting](plugins/plugin-shelly/README.md); no Home Assistant dependency | Both |
 
 ## Setup Guide
+For device-side JavaScript, install [Shelly scripting](plugins/plugin-shelly/README.md) independently of Home Assistant. For Home Assistant YAML scripts and automations, use the [HA scripting guide](plugins/plugin-home-assistant/skills/home-assistant-config/references/KP-ha-scripting.md).
 
 - **Cloud mode:** Install `plugin-core` + `plugin-github-integration` (optional)
 - **Local mode:** Install `plugin-core` + `plugin-local`

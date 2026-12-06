@@ -2,7 +2,7 @@
 
 These are the conventions for creating **marketplace assets** that asset-builder follows when generating new artifacts. Every asset file goes through this standard to ensure consistency across plugins.
 
-This marketplace supports **agents, skills, and MCP servers** as first-class assets. Agent Plugins 1.0 standardizes two portable components (skills and MCP servers); custom agents are a Copilot client extension. Checklists, templates, workflows, and knowledge packs remain references bundled with a skill.
+This marketplace packages skills, custom agents and MCP servers for Copilot. Checklists, templates, workflows and knowledge packs remain references bundled with a skill.
 
 ---
 
@@ -52,7 +52,7 @@ This marketplace supports **agents, skills, and MCP servers** as first-class ass
 
 ### For Agents
 
-The `description` field in frontmatter MUST follow these patterns based on the `usage` type:
+Examples of descriptions for each usage type:
 
 #### Usage: direct
 ```yaml
@@ -74,7 +74,7 @@ Example: `"Hidden subagent — splits large tasks into bounded chunks. Orchestra
 
 ### For Skills
 
-The `description` field in frontmatter MUST follow these patterns based on the `usage` type (from body metadata):
+Examples of descriptions for each usage type in body metadata:
 
 #### Usage: direct or hybrid
 ```yaml
@@ -96,10 +96,7 @@ Example: `"Integration skill: GitHub abstraction layer with provider interfaces.
 
 ### Validation Rules (enforced by asset-builder)
 
-1. **agent-builder MUST validate** that all visible agents (those with `user-invocable: true` or without it defaulting to true) have descriptions matching their usage type
-2. **agent-builder MUST validate** that all skills have descriptions matching their usage type (from body metadata)
-3. **agent-builder MUST refuse** to create or update an asset with a non-compliant description
-4. **asset-builder MUST prompt** the user with the correct format if a description doesn't match the required pattern
+Asset-builder checks that each description says what the asset does and when to use it, and that its claimed visibility matches the actual controls. Use the examples as guidance; do not interview the user just to match a stock phrase.
 
 ### Decision Tree: What Asset Type Should I Create?
 
@@ -187,14 +184,14 @@ When a user requests to create an asset, asset-builder MUST:
 
 ## Plugin Structure (required)
 
-Use the [published Agent Plugins 1.0.0 specification](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.0.0.md) and [VS Code authoring reference](https://code.visualstudio.com/docs/agents/reference/agent-plugin-reference). Include only components the plugin supplies:
+Use the [Copilot plugin manifest format](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference#pluginjson). Include only components the plugin supplies:
 
 ```text
 plugins/plugin-{name}/
 ├── plugin.json          ← REQUIRED by VS Code for discovery
 ├── README.md            ← Human-readable description, installation instructions
-├── mcp.json             ← Optional portable server definitions
-├── com.github.copilot/agents/  ← Optional Copilot agent specs
+├── .mcp.json             ← Optional portable server definitions
+├── agents/  ← Optional Copilot agent specs
 │   └── {functional-name}.agent.md
 ├── skills/              ← SKILL.md in kebab-case subfolders
 │   └── <skill-name>/
@@ -208,22 +205,23 @@ plugins/plugin-{name}/
 
 ### Plugin Manifest (`plugin.json`)
 
-Every plugin MUST have a root `plugin.json` declaring the exact 1.0.0 schema. Discovery is by convention, not by a registry of paths inside the manifest.
+Every plugin has a root `plugin.json`. Declare each included component explicitly using a path relative to that file.
 
 ```json
 {
-  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "plugin-name",
   "version": "0.1.0",
   "description": "What this plugin does in one sentence.",
-  "repository": "https://github.com/DoctaShizzle/workflow-marketplace"
+  "repository": "https://github.com/DoctaShizzle/workflow-marketplace",
+  "author": { "name": "DoctaShizzle" },
+  "skills": "skills/"
 }
 ```
 
 **Key rules:**
 - Use kebab-case for `name` (lowercase, hyphens only) — no underscores or capital letters
 - The `name` value MUST be unique across all plugins in the marketplace — no two plugins can share the same name
-- Do not emit legacy `publisher`, `agents`, `skills`, or `mcpServers` fields, even empty. Other client-specific manifest data belongs under `extensions` in the client's namespace.
+- Declare `skills: "skills/"`, `agents: "agents/"` and `mcpServers: ".mcp.json"` only when supplied. Omit absent components, not existing exports. Do not add a schema for a different package format.
 - **Always bump version on every change.** Without version bumps, VS Code's update system won't detect changes:
   - PATCH (0.1.0 → 0.1.1): Asset additions, minor docs
   - MINOR (0.1.0 → 0.2.0): New plugins, new asset types, structural changes
@@ -238,9 +236,9 @@ Every plugin MUST have a root `plugin.json` declaring the exact 1.0.0 schema. Di
 
 | Artifact Type | File Pattern | Path |
 |---------------|-------------|------|
-| Agent Spec (Copilot) | `{functional-name}.agent.md` (kebab-case) | `com.github.copilot/agents/` |
+| Agent Spec (Copilot) | `{functional-name}.agent.md` (kebab-case) | `agents/` |
 | Skill | `SKILL.md` | `skills/<skill-name>/SKILL.md` |
-| MCP server | Named entry under `mcpServers` | `mcp.json` |
+| MCP server | Named entry under `mcpServers` | `.mcp.json` |
 
 **Reference files** (bundled inside skill's `references/`, not independently registered):
 
@@ -253,22 +251,22 @@ Every plugin MUST have a root `plugin.json` declaring the exact 1.0.0 schema. Di
 
 ### MCP servers
 
-Use the [portable MCP format](https://agent-plugins.org/plugin-authors/mcp-servers), not VS Code workspace `servers`/`inputs` or legacy `.mcp.json`. The root `mcp.json` contains **only** `$schema` (`https://agent-plugins.org/schemas/1.0.0/mcp.schema.json`) and `mcpServers`. See the [GitHub plugin](../plugin-github-integration/mcp.json) for a complete example.
+Use a root `.mcp.json` with a top-level `mcpServers` object, not workspace `servers`/`inputs`. Link it from the manifest's `mcpServers` field. See the [GitHub configuration](../plugin-github-integration/.mcp.json).
 
 | Transport | Required configuration | Local / cloud prerequisites |
 |-----------|------------------------|-----------------------------|
-| `streamable-http` | `type`, `url`; optional literal `headers` | Client supports this transport, can reach the endpoint and manage auth. Non-loopback requires HTTPS. |
+| `http` | `type`, `url`; optional `headers` | Client supports Streamable HTTP, can reach the endpoint and manage auth. Non-loopback requires HTTPS. |
 | `stdio` | `type`, `command`; optional `args`, `env`, `cwd` | The host running the server (not necessarily the user's PC) must permit processes and have the executable/runtime. |
 | `sse` | `type`, `url`; optional literal `headers` | Legacy HTTP+SSE; use only for an existing endpoint with confirmed host support. |
 
-- `command` is one executable, bare or plugin-relative (`./…`), never a shell command line. Use separate `args`. `${PLUGIN_ROOT}` and `${PLUGIN_DATA}` expand only in args, env values and cwd. Keep packaged paths inside the plugin; use the client-managed data directory for persistent state.
-- Remote URLs must be absolute with no userinfo or fragment. No credentials in URLs, checked-in environment values or headers; there is no portable secret interpolation or OAuth configuration field in 1.0. Use the host's authentication flow.
+- `command` is one executable, never a shell command line. Use separate `args`. Verify paths resolve in the target host; keep packaged files inside the plugin.
+- Remote URLs must be absolute with no userinfo or fragment. No credentials in URLs, checked-in environment values or headers. Use the host's authentication flow.
 - Choose a stable, marketplace-unique server ID and identify its consuming skill. In the skill's body metadata and each consuming agent's **Dependencies**, use `mcp: [server-id]` (body text, not manifest or frontmatter) and state the provider plugin, purpose and fallback. Resolve each ID against a packaged `mcpServers` key. Prefer capability discovery; an optional Copilot `tools` allowlist uses host-recognized names and must not accidentally exclude the documented fallback.
 - Before adding or updating a server, complete the [MCP review checklist](../plugin-safety-gates/skills/agent-safety-gate/references/CHK-mcp-server.md). Document endpoint/command, permissions, auth, duplicate-server handling and a read-only smoke test in the owning README.
 
 ## Marketplace Discovery (required for browsing)
 
-This repo uses a root [Copilot marketplace catalog](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference#marketplacejson). Agent Plugins 1.0 specifies packages, **not** a catalog schema. Example with one entry:
+Edit the root [Copilot marketplace catalog](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-plugin-reference#marketplacejson), then copy it byte-for-byte to `.github/plugin/marketplace.json` for client discovery. Example with one entry:
 
 ```json
 {
@@ -305,24 +303,21 @@ Every agent spec is a single Markdown file with YAML frontmatter followed by sec
 # - usage: hybrid → "Thin-layer agent that <purpose>. Can be invoked directly or orchestrated by <agent-names>."
 # - usage: orchestrated → "Hidden subagent — <purpose>. Orchestrated only by <agent-names>. Do not invoke directly."
 description: "Required. What this agent does and when to use it, following the format above."    # For picker and discovery
-usage: hybrid | direct | orchestrated                                # Required: how the agent is invoked
-status: draft | ready                                                # Required: readiness state
-created: YYYY-MM-DD                                                  # Required: creation date
 name: "chunk-processor"                                              # Required: kebab-case, MUST match filename AND be unique across all plugins in the marketplace
 tools: [search, web, read]                                           # Optional: tool aliases or MCP references
 model: "Claude Sonnet 4"                                             # Optional: model name or array for fallback
 reasoning-effort: "high"                                             # Optional: low | medium | high | xhigh | max
 argument-hint: "Describe the input..."                               # Optional: hint for user invocation
-user-invocable: true                                      # Optional: prevent subagent use (default: false)
+user-invocable: false                                     # Hide this orchestrated agent from the picker
 ---
 ```
 
-> ⚠️ **`name`, `description`, `usage`, `status`, and `created` are all required** — `name` MUST be kebab-case matching the filename (without `.agent.md`) AND be unique across all plugins in the marketplace. Without these fields, the agent is invisible or ambiguous in the VS Code picker. All other fields above are optional.
+Use a unique kebab-case `name` matching the filename without `.agent.md`. Record usage, status and creation date in the body, not the client header.
 
 ### Canonical Frontmatter Schema (enforced by asset-builder)
 
 **Agents** — frontmatter carries ONLY VS Code-native fields:
-- Required: `name` (kebab-case, matches filename), `description`, `usage` (direct|hybrid|orchestrated), `status` (draft|ready), `created` (YYYY-MM-DD)
+- Required: `name` (kebab-case, matches filename), `description`
 - Optional: `tools`, `model`, `reasoning-effort`, `argument-hint`, `user-invocable`, `disable-model-invocation`
 - **All repo-internal metadata** (`category`, `dependencies`, `skills`, `knowledgePacks`, VRAM budgets) goes in body `## Metadata` table / `## Dependencies` section
 
@@ -406,7 +401,7 @@ This is the most common category. Include BOTH:
 
 Use `orchestrated` when the agent is ONLY used by other agents, never directly. **Description MUST follow:** `"Hidden subagent — <purpose>. Orchestrated only by <agent-names>. Do not invoke directly."`
 
-It MUST be referenced by its parent agent(s) in the `dependencies` or `skills` frontmatter fields. Include a note:
+Name the worker in its caller's body Dependencies section. Include a note:
 ```markdown
 > ⚠️ This agent is orchestrated only — it is invoked by another agent and should not be called directly.
 ```
@@ -431,9 +426,6 @@ When agents call other agents, they follow this contract:
 # usage: hybrid → "Thin-layer agent that <purpose>. Can be invoked directly or orchestrated by <agent-names>."
 # usage: orchestrated → "Hidden subagent — <purpose>. Orchestrated only by <agent-names>. Do not invoke directly."
 description: "Thin-layer agent that creates solution designs and ADRs. Can be invoked directly or orchestrated by issue-triage."
-usage: hybrid
-status: ready
-created: 2026-11-05
 name: "architect-and-adrs"
 ---
 
@@ -444,7 +436,9 @@ name: "architect-and-adrs"
 | Field | Value |
 |-------|-------|
 | Category | Task Decomposition\|Planning\|etc. |
-| Status | draft | ready |
+| Usage | hybrid |
+| Status | ready |
+| Created | 2026-11-05 |
 
 ## Purpose
 What this agent does and when to use it.
@@ -569,11 +563,13 @@ The method for splitting large tasks, documents, or codebases into bounded chunk
 
 ## Intake: Asking About Missing Fields
 
-When creating a new asset, ask for the missing information relevant to its type:
+Use these fields as a packaging checklist, not an opening questionnaire. Follow the
+[builder's intake](agents/asset-builder.agent.md) to establish the outcome first. Fill
+fields from the request and existing assets; ask only when an unresolved choice matters.
 
 ### For Agents:
 1. **usage** — should it be `direct`, `hybrid`, or `orchestrated`?
-2. **description** — asset-builder MUST provide the correct format template based on usage type and require the user to follow it
+2. **description** — describe the task and the intended caller
 3. **category** — which category does this agent belong to?
 4. **auto-detection triggers** (if hybrid) — what conditions would cause auto-activation?
 5. **dependencies** — which other agents or skills does this agent depend on?
@@ -582,7 +578,7 @@ When creating a new asset, ask for the missing information relevant to its type:
 ### For Skills:
 1. **category** — which category does this skill belong to? (Constraints / Orchestration / Safety / Integration / Harness)
 2. **usage** — should it be auto-detected (`hybrid`), manually invoked only (`direct`), or orchestrated only (`orchestrated`)?
-3. **description** — asset-builder MUST provide the correct format template based on usage type and require the user to follow it
+3. **description** — state what the skill delivers and when to use it
 4. **auto-detection triggers** — what conditions would cause an agent to invoke this skill? Without these, the skill cannot be auto-discovered.
 5. **dependencies** — which other agents or skills does this skill depend on?
 
@@ -592,7 +588,6 @@ When creating a new asset, ask for the missing information relevant to its type:
 3. What permissions, client-managed authentication and behavior on unavailability does the skill require? Never ask for secret values.
 
 ### Validation Before Proceeding:
-- For agents and skills, asset-builder MUST validate that the description follows the required format for the selected usage type
-- asset-builder MUST provide the correct format template if the user's description doesn't match
+- For agents and skills, check that description, usage and actual caller agree.
 - For MCP servers, validate the JSON schema, dependency declarations and review checklist instead of applying Markdown frontmatter rules
-- If the user provides none of the required fields, asset-builder MUST stop and ask before proceeding. Never guess these fields.
+- If a required decision still cannot be established, ask before making that change. Advice and reuse recommendations do not require a completed packaging checklist.

@@ -1,9 +1,6 @@
 ---
 name: "implementation-planner"
-description: "Thin-layer agent that creates implementation plans from approved designs. Can be invoked directly or orchestrated by architect-and-adrs. All core knowledge is in phased-planner and chunk-processor skills."
-usage: hybrid
-status: ready
-created: 2026-11-05
+description: "Create implementation plans from approved designs, directly or for architect-and-adrs. The local phased-planner and chunk-processor agents apply the core planning and chunking skills."
 user-invocable: true
 ---
 
@@ -13,6 +10,8 @@ user-invocable: true
 
 | Field | Value |
 |-------|-------|
+| Usage | hybrid |
+| Created | 2026-11-05 |
 | Category | Planning |
 | Complexity | Medium-High |
 | Status | Ready |
@@ -21,7 +20,7 @@ user-invocable: true
 ## Dependencies
 - **Agents:** phased-planner, chunk-processor, architect-and-adrs
 - **Skills:** local-orchestrator
-- **Knowledge Packs:** [KP-001](../../skills/local-orchestrator/references/KP-001.md)
+- **Knowledge Packs:** [KP-001](../skills/local-orchestrator/references/KP-001.md)
 
 ## Purpose
 

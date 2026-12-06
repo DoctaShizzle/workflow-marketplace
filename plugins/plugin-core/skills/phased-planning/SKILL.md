@@ -13,7 +13,7 @@ description: "Core logic skill: Method for decomposing large tasks into phased e
 | Status | ready |
 | Created | 2026-11-05 |
 | Category | Orchestration |
-| Dependencies | [chunk-processor] (agent), [chunking-strategy, checkpoint-pattern, markdown-quality-gate] (skills) |
+| Dependencies | [chunking-strategy, checkpoint-pattern, markdown-quality-gate] |
 | Knowledge Packs | [KP-001] (constraints in `../core-constraints/references/KP-001.md`) |
 
 ### Trigger Conditions
@@ -44,7 +44,7 @@ Decompose large tasks into phased execution plans with explicit checkpoints, sta
 ### Step 1 — Requirement Mapping
 
 1. Assign stable IDs to explicit user requirements and capture relevant implicit requirements.
-2. Map each requirement to one or more chunks from the chunk-processor output. Record the expected evidence that will demonstrate completion.
+2. Map each requirement to one or more chunks. Use an existing chunk plan if supplied; otherwise apply `chunking-strategy` directly. No local worker is required. Record the evidence expected for each chunk.
 3. Map each requirement to the execution phase that implements it and, when needed, the phase that validates it. Keep a requirement-to-phase traceability matrix and resolve every uncovered requirement before proceeding.
 
 ### Step 2 — Phase Decomposition

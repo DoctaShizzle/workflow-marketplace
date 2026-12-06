@@ -1,7 +1,7 @@
 # Plugin: GitHub Integration
 
 **ID:** `plugin-github-integration`  
-**Version:** 1.0.0
+**Version:** 2.0.0
 **Status:** Ready ✅
 
 ## Purpose
@@ -18,7 +18,7 @@ Install this plugin for:
 
 ## GitHub MCP server
 
-The plugin ships [`workflow-github`](mcp.json), a Streamable HTTP connection to [GitHub's hosted MCP server](https://github.com/github/github-mcp-server#remote-github-mcp-server) at `https://api.githubcopilot.com/mcp/`. No local server process or workspace MCP configuration is needed. The client must support this transport, permit the endpoint, and handle GitHub sign-in. Authenticate in the host; never paste credentials into this plugin.
+The plugin ships [`workflow-github`](.mcp.json), a Streamable HTTP connection to [GitHub's hosted MCP server](https://github.com/github/github-mcp-server#remote-github-mcp-server) at `https://api.githubcopilot.com/mcp/`. No local server process or workspace MCP configuration is needed. The client must support this transport, permit the endpoint, and handle GitHub sign-in. Authenticate in the host; never paste credentials into this plugin.
 
 In VS Code open **Chat: Open Customizations → MCP Servers** in the intended Copilot session. Review the publisher, enabled tools and GitHub account/scopes before use; allow only the repositories and operations you need. If a personal, workspace or managed GitHub connection already exists, choose **one** approved connection and disable the redundant one using the client controls. Don't copy this definition into personal settings or remove a managed entry.
 
@@ -51,8 +51,8 @@ In VS Code open **Chat: Open Customizations → MCP Servers** in the intended Co
 - github-integration-agent — Visible in VS Code dropdown, orchestrates GitHub workflows
 
 ### Hidden Subagents (Orchestrated Only)
-- code-implementer — Pins: diff-based-edit, phased-planning
-- pr-reviewer — Pins: design-readiness-gate, consistency-check
+- [code-implementer](agents/code-implementer.agent.md) — applies core coding and TDD skills to an approved plan before committing
+- [pr-reviewer](agents/pr-reviewer.agent.md) — checks the diff against design, consistency and requirements coverage
 
 ### Skills (Core Logic)
 - github-integration — Auto-detected, provides provider interfaces

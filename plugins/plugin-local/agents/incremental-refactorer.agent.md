@@ -1,9 +1,6 @@
 ---
 name: "incremental-refactorer"
 description: "Hidden subagent — safely refactors large codebases through bounded incremental passes. Orchestrated only by local-orchestrator. Do not invoke directly. Knowledge in diff-based-edit skill and KP-002."
-usage: orchestrated
-status: draft
-created: 2026-11-05
 user-invocable: false
 ---
 
@@ -15,6 +12,8 @@ user-invocable: false
 
 | Field | Value |
 |-------|-------|
+| Usage | orchestrated |
+| Created | 2026-11-05 |
 | Category | Refactoring |
 | Complexity | High |
 | Type | Agent |
@@ -22,7 +21,7 @@ user-invocable: false
 | VRAM Budget | ~2 GB per pass (max 5 files per pass) |
 
 ## Dependencies
-- **Skills:** diff-based-edit (`skills/diff-based-edit/SKILL.md`)
+- `skills: [diff-based-edit]` (provided by `plugin-core`)
 - **Knowledge Packs:** KP-002 (safe-refactoring patterns)
 
 ## Purpose

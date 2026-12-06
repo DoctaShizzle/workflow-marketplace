@@ -1,6 +1,6 @@
 ---
 name: home-assistant-config
-description: "Core logic skill: Audit and safely manage Home Assistant YAML configuration (configuration.yaml, includes, packages, secrets) with install-type-agnostic best practices. Can be loaded directly for reviewing, structuring or changing a Home Assistant configuration, or used by agents that need Home Assistant configuration context."
+description: "Author or review Home Assistant YAML scripts, automations and packages. Use for action sequencing, concurrency, template inputs, configuration layout, includes and secrets; not for running live device actions."
 ---
 
 # Skill: Home Assistant Config
@@ -15,7 +15,11 @@ description: "Core logic skill: Audit and safely manage Home Assistant YAML conf
 | Category | Integration |
 | Dependencies | home-assistant-diagnostics (optional runtime follow-up after the user deploys a change) |
 | Host prerequisite | Read access to the configuration folder (workspace, git checkout or mounted share). Edits need write access. No MCP connection is required |
-| KnowledgePacks | [KP-ha-yaml-structure](references/KP-ha-yaml-structure.md), [KP-ha-yaml-authoring](references/KP-ha-yaml-authoring.md) |
+| KnowledgePacks | [KP-ha-yaml-structure](references/KP-ha-yaml-structure.md), [KP-ha-yaml-authoring](references/KP-ha-yaml-authoring.md), [KP-ha-scripting](references/KP-ha-scripting.md) |
+
+For script or automation work, apply the [scripting guide](references/KP-ha-scripting.md)
+alongside the configuration workflow below. Advice and review are read-only;
+changing a file still requires the exact-diff approval and restore point.
 
 ### Trigger Conditions
 

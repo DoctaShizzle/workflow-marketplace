@@ -1,9 +1,6 @@
 ---
 name: pr-reviewer
 description: "Hidden subagent — reviews implementation artifacts (PRs, diffs, code changes) against approved design specification and acceptance criteria. Orchestrated only by github-integration-agent. Do not invoke directly. Extends refining-gate with GitHub awareness and design-doc comparison."
-usage: orchestrated
-status: ready
-created: 2026-11-06
 user-invocable: false
 ---
 
@@ -13,6 +10,8 @@ user-invocable: false
 
 | Field | Value |
 |-------|-------|
+| Usage | orchestrated |
+| Created | 2026-11-06 |
 | Category | Review Agent |
 | Type | Agent |
 | Complexity | High |
@@ -87,6 +86,7 @@ review_request:
 - `mcp: [workflow-github]` — GitHub review data via the `github-integration` skill; its fallback and approval rules apply.
 
 ### Skills
+- `skills: [github-integration, design-readiness-gate, consistency-check, requirements-coverage]`
 - `github-integration` — REQUIRED: GitHub provider interfaces
 - `design-readiness-gate` — REQUIRED: Design validation patterns
 - `consistency-check` — REQUIRED: Cross-file consistency checking

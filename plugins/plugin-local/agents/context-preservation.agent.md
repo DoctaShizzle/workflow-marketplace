@@ -1,9 +1,6 @@
 ---
 name: "context-preservation"
 description: "Hidden subagent — maintains state tracking and checkpoint files across phases and sessions. Orchestrated only by local-orchestrator, phased-planner, chunk-processor. Do not invoke directly. Knowledge in checkpoint-pattern skill."
-usage: orchestrated
-status: draft
-created: 2026-11-05
 user-invocable: false
 ---
 
@@ -15,6 +12,8 @@ user-invocable: false
 
 | Field | Value |
 |-------|-------|
+| Usage | orchestrated |
+| Created | 2026-11-05 |
 | Category | Memory |
 | Complexity | Low |
 | Type | Agent |
@@ -22,7 +21,7 @@ user-invocable: false
 | VRAM Budget | ~1 GB context for checkpoint management |
 
 ## Dependencies
-- **Skills:** checkpoint-pattern (`skills/checkpoint-pattern/SKILL.md`)
+- `skills: [checkpoint-pattern]` (provided by `plugin-core`)
 
 ## Purpose
 Thin wrapper around checkpoint-pattern skill. Maintains explicit state tracking across phases and sessions using the skill's checkpoint format.
@@ -45,7 +44,7 @@ remaining_work: [string]  # What is left to do
 
 ## Outputs
 ```yaml
-checkpoint_file: string           # Path to checkpoint file (TPL-004 format)
+checkpoint_file: string           # Path to checkpoint file (format defined by checkpoint-pattern)
 context_bundle:
   session_summary: string
   completed_phase_summaries: [string]

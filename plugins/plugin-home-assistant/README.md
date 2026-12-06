@@ -1,7 +1,7 @@
 # Plugin: Home Assistant
 
 **ID:** `plugin-home-assistant`  
-**Version:** 0.2.1
+**Version:** 1.0.2
 **Status:** Ready ✅ (the MCP connection is not yet verified against a live Home Assistant instance, see [Known limitations](#known-limitations))
 
 ## Purpose
@@ -21,6 +21,11 @@ Install it when you want an agent to inspect your Home Assistant, review or rest
 
 ### What it does
 
+For scripts and automations, the [scripting guide](skills/home-assistant-config/references/KP-ha-scripting.md)
+covers feature packages, grouped installation inputs, shared device logic, unavailable inputs, overlapping runs and restart recovery.
+Try: “Review this automation for two identical triggers followed by a restart.
+Tell me which actions would run; don't change the files.”
+
 
 - **Audit** (read-only): checks structure, includes, packages, secrets, automations, scripts, templates and helpers against [CHK-ha-config-review](skills/home-assistant-config/references/CHK-ha-config-review.md) and reports findings by severity, including how much sits in `configuration.yaml` that could move into packages.
 - **Change**: proposes the smallest diff, and applies it only after you approve the exact edits. New hand-written configuration goes into a package named after the feature; migration of existing configuration happens one feature at a time and only when you ask.
@@ -35,9 +40,9 @@ Install it when you want an agent to inspect your Home Assistant, review or rest
 2. Keep `secrets.yaml` out of git. The skill never views its values; it lists key names only.
 3. Run the configuration check yourself, or approve a command, after each change. The skill cannot reload or restart Home Assistant; you do that.
 
-## Why no `mcp.json`
+## Why no `.mcp.json`
 
-Every Home Assistant installation has its own address (`http://homeassistant.local:8123`, a Nabu Casa or reverse-proxy URL, a VPN name), and Agent Plugins 1.0 cannot template a remote URL or carry credentials. A packaged URL would be wrong for everyone but its author, so you register **your own** connection once. The skill walks you through it ([WF-connect-home-assistant](skills/home-assistant-diagnostics/references/WF-connect-home-assistant.md)). Because nothing is packaged, the skill documents the connection as a host prerequisite instead of an `mcp:` declaration.
+Every Home Assistant installation has its own address (`http://homeassistant.local:8123`, a Nabu Casa or reverse-proxy URL, a VPN name). A shared endpoint would point users at the wrong installation, so register **your own** connection once. The skill walks you through it ([WF-connect-home-assistant](skills/home-assistant-diagnostics/references/WF-connect-home-assistant.md)). The connection is a host prerequisite, not a packaged server.
 
 ## Configure Home Assistant
 

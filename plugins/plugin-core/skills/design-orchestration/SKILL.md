@@ -83,27 +83,19 @@ The design process follows **6 structured phases**. Each phase builds on the pre
 
 #### Behavior
 
-1. **Route to brainstorming-strategy skill** - Apply creativity frameworks
-2. **Generate options** - Use SCAMPER, Mind Mapping, or other frameworks
-3. **Evaluate options** - Score each option against criteria:
-
-   - Feasibility (can it be implemented?)
-   - Impact (does it solve the problem?)
-   - Novelty (how innovative?)
-   - Complexity (implementation effort)
-   - Risk (potential downsides)
-
-4. **Select top candidates** - Identify 2-3 most promising options
+Use `brainstorming-strategy` for option generation and comparison. Supply the
+decision, known constraints and open questions. Do not rerun brainstorming if
+the caller already supplied viable alternatives and their trade-offs.
 
 #### Output
 
 - List of generated options with evaluation
-- Top 2-3 candidates for further exploration
+- Preferred approach or the uncertainty preventing a choice
 - Rationale for each candidate
 
 #### Exit Criteria
 
-- [ ] At least 3 distinct approaches considered
+- [ ] Viable alternatives compared against the decision constraints
 - [ ] Each option has pros/cons analysis
 - [ ] Top candidates identified with rationale
 

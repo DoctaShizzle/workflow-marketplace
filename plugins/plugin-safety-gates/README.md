@@ -2,7 +2,7 @@
 
 **ID:** `plugin-safety-gates`  
 **Category:** Pre-execution safety checks  
-**Version:** 1.0.0
+**Version:** 2.0.0
 **Dependencies:** None (standalone — install anytime)  
 **Install Order:** 4 (or anytime, independent of other plugins)  
 **Status:** Ready ✅

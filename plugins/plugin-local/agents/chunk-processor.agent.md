@@ -1,9 +1,6 @@
 ---
 name: "chunk-processor"
 description: "Hidden subagent — splits large tasks into bounded chunks that fit within local LLM context windows. Orchestrated only by local-orchestrator. Do not invoke directly. Knowledge in chunking-strategy skill."
-usage: orchestrated
-status: ready
-created: 2026-11-05
 user-invocable: false
 ---
 
@@ -15,6 +12,7 @@ user-invocable: false
 
 | Field | Value |
 |-------|-------|
+| Usage | orchestrated |
 | Category | Orchestration |
 | Complexity | Medium |
 | Type | Agent |
@@ -23,7 +21,7 @@ user-invocable: false
 | VRAM Budget | ~1.5 GB context per chunk |
 
 ## Dependencies
-- **Skills:** chunking-strategy (`skills/chunking-strategy/SKILL.md`)
+- `skills: [chunking-strategy]` (provided by `plugin-core`)
 
 ## Purpose
 Thin wrapper around chunking-strategy skill. Splits large tasks into bounded, independently executable chunks that fit within local LLM context window limits.

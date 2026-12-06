@@ -13,7 +13,7 @@ description: "Core logic skill: Dual-mode documentation - maintains clean curren
 | Status | ready |
 | Created | 2026-11-06 |
 | Category | Integration |
-| Dependencies | [design-orchestration, templates, checkpoint-pattern, markdown-quality-gate] |
+| Dependencies | [templates, checkpoint-pattern, markdown-quality-gate]. Accepts input from design-orchestration; does not require the caller. |
 | KnowledgePacks | [] |
 
 ### Trigger Conditions

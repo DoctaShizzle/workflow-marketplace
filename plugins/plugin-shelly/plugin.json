@@ -1,0 +1,8 @@
+{
+  "name": "plugin-shelly",
+  "version": "0.1.0",
+  "description": "Author and review on-device scripts for scripting-capable Shelly Pro devices.",
+  "repository": "https://github.com/DoctaShizzle/workflow-marketplace",
+  "author": { "name": "DoctaShizzle" },
+  "skills": "skills/"
+}

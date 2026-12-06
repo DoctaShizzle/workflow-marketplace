@@ -1,9 +1,6 @@
 ---
 name: "memory-librarian"
 description: "Hidden subagent — converts conversation context into persistent assets. Orchestrated only by local-orchestrator. Do not invoke directly. Knowledge in checkpoint-pattern skill."
-usage: orchestrated
-status: ready
-created: 2026-11-05
 user-invocable: false
 ---
 
@@ -15,6 +12,8 @@ user-invocable: false
 
 | Field | Value |
 |-------|-------|
+| Usage | orchestrated |
+| Created | 2026-11-05 |
 | Category | Context Management |
 | Complexity | Medium |
 | Type | Agent |
@@ -22,7 +21,7 @@ user-invocable: false
 | VRAM Budget | ~1 GB context for context analysis |
 
 ## Dependencies
-- **Skills:** checkpoint-pattern (`skills/checkpoint-pattern/SKILL.md`)
+- `skills: [checkpoint-pattern]` (provided by `plugin-core`)
 - **Templates:** TPL-adr (ADR template), CurrentProjectState.md format
 
 ## Purpose

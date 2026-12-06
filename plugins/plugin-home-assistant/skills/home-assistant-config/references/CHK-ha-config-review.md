@@ -41,6 +41,7 @@ Use this checklist for an audit or to self-review a proposed change. Check each 
 | P-06 | No leftover legacy definition of anything moved into a package (same key, `id` or `unique_id` twice) | major |
 | P-07 | One root key per domain per file; the package has one cohesive purpose; entity IDs carry the feature prefix; the file opens with a purpose comment | minor |
 | P-08 | Physical device entity IDs are referenced in one place (mapping or wrapper), not scattered | minor |
+| P-09 | For multi-device features, installation settings and per-device bindings are grouped separately from runtime state. Adding or disabling one device does not require copying the controller. See [organizing inputs and shared logic](KP-ha-scripting.md#organizing-inputs-and-shared-logic). | minor |
 
 ## Automations and scripts
 

@@ -1,6 +1,6 @@
 # WF: Connect Home Assistant
 
-Guided, approval-gated setup for the Home Assistant MCP connection used by [home-assistant-diagnostics](../SKILL.md). The endpoint is different for every installation, so this plugin ships no `mcp.json`. The connection lives in the operator's **user** configuration (`~/.copilot/mcp-config.json`), which Copilot CLI and the VS Code Copilot harness on the same machine both read. Never write it into a repository file.
+Guided, approval-gated setup for the Home Assistant MCP connection used by [home-assistant-diagnostics](../SKILL.md). The endpoint is different for every installation, so this plugin ships no `.mcp.json`. The connection lives in the operator's **user** configuration (`~/.copilot/mcp-config.json`), which Copilot CLI and the VS Code Copilot harness on the same machine both read. Never write it into a repository file.
 
 ## 1. Check the Home Assistant side
 
