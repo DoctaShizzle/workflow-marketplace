@@ -47,7 +47,7 @@ Use the Copilot manifest format. Declare shipped `skills/`, `agents/` and `.mcp.
 
 ### plugin-shelly
 
-- **Skills:** shelly-pro-scripting (offline authoring and review of on-device scripts; standalone)
+- **Skills:** shelly-pro-scripting (offline authoring; optional read-only inspection with an operator-managed ShellyLanMan bridge)
 
 ## AssetBuilder
 
@@ -69,6 +69,6 @@ The asset-builder enforces the canonical schema defined in [ASSETS-SPECIFICATION
 | `plugin-asset-builder` | 2.0.1 | Advise on, create or update marketplace assets | ✅ Ready |
 | `plugin-github-integration` | 2.0.0 | GitHub workflows and MCP tools | ✅ Ready |
 | `plugin-home-assistant` | 1.0.2 | Home Assistant diagnostics, YAML configuration and scripting guidance | ✅ Ready |
-| `plugin-shelly` | 0.1.0 | Standalone on-device scripting for Shelly Pro | ✅ Ready |
+| `plugin-shelly` | 0.1.1 | Standalone Shelly Pro scripting and optional read-only inspection | ✅ Ready |
 
 > Planned plugins are tracked separately.

@@ -44,6 +44,7 @@ copilot plugin install plugin-core@workflow-marketplace
 ```
 
 For on-device scripts, install `plugin-shelly@workflow-marketplace` on its own.
+For live reads only, see [optional ShellyLanMan setup](plugins/plugin-shelly/README.md#optional-read-only-device-inspection).
 For Home Assistant YAML scripts, install `plugin-home-assistant@workflow-marketplace`
 instead. Neither scripting workflow needs a live device connection.
 
