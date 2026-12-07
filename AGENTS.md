@@ -80,7 +80,7 @@ The asset-builder enforces the canonical schema defined in [ASSETS-SPECIFICATION
 | `plugin-asset-builder` | 2.0.1 | Advise on, create or update marketplace assets | ✅ Ready |
 | `plugin-github-integration` | 2.0.0 | GitHub workflows and MCP tools | ✅ Ready |
 | `plugin-home-assistant` | 1.0.2 | Home Assistant diagnostics, YAML configuration and scripting guidance | ✅ Ready |
-| `plugin-shelly` | 0.1.1 | Standalone Shelly Pro scripting and optional read-only inspection | ✅ Ready |
+| `plugin-shelly` | 0.1.2 | Standalone Shelly Pro scripting and optional read-only inspection | ✅ Ready |
 | `plugin-dotnet` | 0.3.0 | Standalone .NET engineering, mapping and API authoring | ✅ Ready |
 | `plugin-code-review` | 0.1.0 | Stack-neutral code reviews with optional .NET guidance | ✅ Ready |
 

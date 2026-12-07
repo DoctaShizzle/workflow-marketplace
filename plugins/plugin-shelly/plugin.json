@@ -1,6 +1,6 @@
 {
   "name": "plugin-shelly",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Author Shelly Pro scripts offline or inspect devices with an optional operator-managed read-only ShellyLanMan bridge.",
   "repository": "https://github.com/DoctaShizzle/workflow-marketplace",
   "author": { "name": "DoctaShizzle" },

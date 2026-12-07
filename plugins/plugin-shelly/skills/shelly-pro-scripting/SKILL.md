@@ -1,6 +1,6 @@
 ---
 name: shelly-pro-scripting
-description: "Write or review Shelly Pro device scripts offline, or inspect a named device through an optional read-only ShellyLanMan connection. Does not deploy or execute scripts."
+description: "Write, review or optimize Shelly Pro device scripts offline, or inspect a named device through an optional read-only ShellyLanMan connection. Does not deploy or execute scripts."
 ---
 
 # Skill: Shelly Pro Scripting
@@ -22,6 +22,7 @@ description: "Write or review Shelly Pro device scripts offline, or inspect a na
 |-----------|----------|
 | Draft a Shelly Pro device script | Establish the device contract and start with observation |
 | Review existing device JavaScript | Check firmware compatibility, callback lifetime, resource use and effects |
+| Optimize script memory or investigate an out-of-memory error | Reduce retained data and peak allocations; explain how to measure on the target |
 | User requests inspection of a specific device or installed script | Use the optional read-only workflow below |
 
 ## Optional inspection with ShellyLanMan
@@ -86,6 +87,44 @@ presence rather than truthiness when `false` or `0` is a meaningful update.
 - For a control request, identify the exact output, expected effect, failure
   behavior and recovery before drafting a write. Never assume "off" or "on" is
   universally safe. Leave electrical protection and interlocks intact.
+
+## Memory optimization
+
+Apply these techniques when drafting or reviewing scripts, prioritizing the
+largest allocations before sacrificing readability:
+
+- Keep only needed state and limit its lifetime. Avoid retaining complete
+  responses, unused configuration tables or unbounded histories in globals,
+  callbacks or timers. Construct only the selected data when needed; lazy
+  construction of a whole table still incurs a peak allocation, and repeated
+  construction may cost CPU and memory.
+- Reduce large strings, duplicated values and unnecessary temporary objects.
+  Prefer `print` for concise, rate-limited diagnostic output, but keep useful
+  failure messages. Where measurement shows it helps, shorten internal variable,
+  function and object-key names without obscuring their meaning. Do not rename
+  externally defined API fields or change a payload contract.
+- Request or process smaller responses where the API permits. Parse JSON with
+  `JSON.parse` and handle malformed input; searching raw JSON for a key is not
+  a general parser and can misread nesting, repeated keys, escaped text or
+  formatting. If a valid response is too large to parse, change the data source
+  or use a properly bounded parser rather than silently accepting wrong values.
+- Keep functions and named callbacks where they improve correctness or avoid
+  deep anonymous-function nesting. Do not merge functions, reuse identifiers
+  or inline logic solely on the assumption that it saves memory.
+
+The community [memory optimization experiments](https://github.com/LeivoSepp/Shelly-Memory-Optimization)
+report savings from shorter names, shorter strings and deferred data construction.
+Their byte counts and reported script limit are observations, not guarantees for
+every model or firmware. Use the manufacturer's
+[script status documentation](https://shelly-api-docs.shelly.cloud/gen2/ComponentsAndServices/Script/#status)
+to compare `mem_used`, `mem_peak` and shared `mem_free` before and after a
+change. Ask the operator to measure on the target firmware with the same other
+scripts running, exercising startup, typical and worst-case events, and repeated
+callbacks. Compare fresh runs because the peak is since script start; allow
+headroom for other scripts and transient allocations. Report observations and
+trade-offs, not promised savings. Static review cannot establish device memory
+usage, and this skill does not run or inspect a device without the existing
+inspection workflow.
 
 Return the draft or review findings, model/firmware assumptions, and a short
 operator check: expected event, unexpected event, restart and RPC failure if

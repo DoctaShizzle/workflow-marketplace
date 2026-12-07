@@ -1,7 +1,7 @@
 # Shelly scripting
 
 **ID:** `plugin-shelly`  
-**Version:** 0.1.1
+**Version:** 0.1.2
 
 Install `plugin-shelly@workflow-marketplace` for the
 [Shelly Pro scripting skill](skills/shelly-pro-scripting/SKILL.md). It drafts
@@ -12,6 +12,11 @@ does not require Home Assistant, an MCP server or a device connection.
 status changes. Do not switch any outputs.” The skill returns a read-only
 draft and explains what to look for in the device console. For a script that
 uses a specific component, supply the model, firmware and component ID.
+
+For memory issues, try: “Review this Shelly script for peak memory usage and
+suggest safe optimizations; don't deploy it.” Include the model, firmware and
+any available script memory readings. The skill distinguishes static advice
+from measurements made by the operator on the target device.
 
 ## Optional read-only device inspection
 
